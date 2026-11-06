@@ -1,0 +1,13 @@
+{"window_id": "v01", "arm": "voordracht", "source": "fixture", "freq": 40, "window_text": "DE Heer praesideerende heeft voorgedragen", "window_norm": "de heer praesideerende heeft voorgedragen"}
+{"window_id": "v02", "arm": "voordracht", "source": "fixture", "freq": 28, "window_text": "De Heer praeses heeft voorgedragen", "window_norm": "de heer praeses heeft voorgedragen"}
+{"window_id": "v03", "arm": "voordracht", "source": "fixture", "freq": 22, "window_text": "Gedeputeerden van Holland hebben ingebragt", "window_norm": "gedeputeerden van holland hebben ingebragt"}
+{"window_id": "v04", "arm": "voordracht", "source": "fixture", "freq": 15, "window_text": "De Gedeputeerden hebben ingebracht", "window_norm": "de gedeputeerden hebben ingebracht"}
+{"window_id": "v05", "arm": "voordracht", "source": "fixture", "freq": 3, "window_text": "Is gehoort de voordracht van den raad", "window_norm": "is gehoort de voordracht van den raad"}
+{"window_id": "c01", "arm": "conclusie", "source": "fixture", "freq": 35, "window_text": "OP de Conclusie van eisch van den eischer", "window_norm": "op de conclusie van eisch van den eischer"}
+{"window_id": "c02", "arm": "conclusie", "source": "fixture", "freq": 20, "window_text": "DE Conclusie van versoek in handen van", "window_norm": "de conclusie van versoek in handen van"}
+{"window_id": "c03", "arm": "conclusie", "source": "fixture", "freq": 12, "window_text": "Op de Conclusie van antwoord gestelt in handen", "window_norm": "op de conclusie van antwoord gestelt in handen"}
+{"window_id": "c04", "arm": "conclusie", "source": "fixture", "freq": 4, "window_text": "In handen van de Heeren Gedeputeerden van", "window_norm": "in handen van de heeren gedeputeerden van"}
+{"window_id": "r01", "arm": "residual", "source": "fixture", "freq": 25, "window_text": "Houdende advertentie dat den magistraat", "window_norm": "houdende advertentie dat den magistraat"}
+{"window_id": "r02", "arm": "residual", "source": "fixture", "freq": 18, "window_text": "Houdende advertentie wegens de saecken", "window_norm": "houdende advertentie wegens de saecken"}
+{"window_id": "r03", "arm": "residual", "source": "fixture", "freq": 8, "window_text": "Memorie houdende eenige consideratien", "window_norm": "memorie houdende eenige consideratien"}
+{"window_id": "r04", "arm": "residual", "source": "fixture", "freq": 2, "window_text": "Na voorgaende deliberatie is goedgevonden", "window_norm": "na voorgaende deliberatie is goedgevonden"}

@@ -10,6 +10,214 @@ Record durable methodological and architectural decisions here. Keep entries sho
 - **Decision:** What did we decide?
 - **Reason:** Why is this the right tradeoff now?
 
+## 2026-11-06: Park interactive D3 hinge DAG (keep Graphviz)
+
+- **Context:** Colored ortho Graphviz + thickness∝p covers batch report/PDF/notebook skim. Temptation: D3 for hub in/out hover and path highlight.
+- **Decision:** **Park D3.** Keep Graphviz (and matplotlib decide-dist bars) as the report figures. Revisit only if interactive hub-bypass skim becomes routine.
+- **Surfaces without D3:** HTML report inlines TB **SVG** with node `URL=#surf-<id>` + tooltips; catalog surfaces listed under the graph. Notebook FOCUS cell shows the same list.
+- **Also parked (same day):** multi-inpath / seam-bypass probes (e.g. ways into `goedgevonden` other than `waar_op`) — noted, not a step yet.
+- **Reason:** Layout/PDF already work; D3 is a second viewer stack without a clear skim need. Click→surfaces is enough for now.
+
+## 2026-11-06: STEPT_graph_a — peer lexicon → hinge matrix → first DAGs
+
+- **Context:** After-slot ladder closed at STEPT_decision_l. Need cover vs missing on a holdable catalogue; republic-classification has locked FormulaNode v2 phrases useful as peer surfaces. STEPT1z harvest soup polluted empty/edges.
+- **Decision:** Ship **STEPT_graph_a** — (1) read-only `classification_formula_nodes` fixture + [`docs/from-republic-classification.md`](from-republic-classification.md) quarry; (2) seed `decision_positive` (+ polarity) surfaces from mits map + peer; provisional nodes `afgewezen` / `versoeken`; (3) rebuild 1780 P(next|current) on hinge+spine+provisional only; (4) first weighted DAG (`k=5`) + cover/gap xlsx. No auto-mint; no fuzzy-tree typology port; no harvest nodes.
+- **Smoke (limit 400):** path-in-DAG 0.955; trunks missive→houdende/advertentie→waar_op→goedgevonden|geen_resolutie. Full year owed.
+- **Reason:** Peer phrases enrich surfaces without becoming types; matrix+DAG makes cover and gaps readable for the next naming call.
+
+## 2026-11-02: Adopt `docs/PRINCIPLES.md` as the typology model
+
+- **Context:** Locked formula ontology and growth rules lived across the conceptual overview, design questions, and a long decision log. Agents followed the latest step guide; local sieves and bake lists could outrank the redesign pause. `republic_sittings` uses one principles page that wins conflicts.
+- **Decision:** Accept [`PRINCIPLES.md`](PRINCIPLES.md) as the Track T model. Wire `AGENTS.md` to it. Step rules, sieves, bake lists, fold flags, and NOTES calls lose on conflict. Essay stays in [`formula-conceptual-overview.md`](formula-conceptual-overview.md); trail stays in this log; 18c seam strings stay in the 2026-10-27 decide-seam entry.
+- **Reason:** Same governance form as sittings — a holdable model for formula-in-effect, witnesses, human naming, and the decision spine — without folding R/L/S stop decisions into the page.
+
+## 2026-10-28: STEPT_decision_l — mits role skim (mechanism first; human labels last)
+
+- **Context:** STEPT_decision_k closed without bake: `mits_deesen_slot` is a mix of decision stance and sequel action, not one type. Temptation: auto-tag roles from verb lists or dual-cliff before the human locks the cut.
+- **Decision:** Ship **STEPT_decision_l** — emit `spine_mits_role_skim_xlsx` from on-disk `spine_slot_medoids` (`mits_deesen_slot` only) with blank `human_role`. Guide frames **mechanism** (what the fill does after `mits deesen`), not typology. Classification is **human last**; agent may propose in NOTES/chat only. No bake / dual cliff / auto-role / naming.
+- **Review (same day):** human — **assignment verbs are decisions** (`committeeren` / `lasten` / `eligeeren` = decision in the form of an assignment), not sequels. Agent sequel proposals overruled. KEEP `versoeken` = **`defer`** (may also be sequel). True sequel mass thin (2). Unsure pocket: `verklaaren` cluster, `persisteeren`, noise. **No bake / no naming / no dual soup.**
+- **Reason:** Same inventory polarity as j/k — lock what the clause does before naming or remasking; avoid baking a false single mits type.
+
+## 2026-10-28: STEPT_decision_k — skim mits_deesen_slot parks (mix: decision vs sequel)
+
+- **Context:** STEPT_decision_j closed dat parks without bake. Mits KEEP = `consenteeren in` / `versoeken de`; parks under keep-2 include already-baked exec lefts (`committeeren` / `lasten` / `eligeeren`) plus thin content. Temptation: raise cliff keep or re-bake from jsonl ranks.
+- **Decision:** Ship **STEPT_decision_k** — emit `spine_mits_parks_skim_xlsx` from on-disk `spine_slot_medoids` (**`mits_deesen_slot` only**). Same steer vocab as j. Guide notes baked≠KEEP. No bake / measure / promote this step.
+- **Review (same day):** human — band is a **mix of decisions** (`consenteeren` / `accordeeren` / `approbeeren` / …) **and sequel actions** (`versoeken` / `committeeren` / `lasten` / `eligeeren` / …). KEEP already spans both. **No bake / no single mits type.** Next = STEPT_decision_l role skim (mechanism first; human labels).
+- **Reason:** Mirror dat skim polarity; human names before further bake; park under keep-2 is not a remask miss. Mixing decision + sequel in one soup explains why a flat keep/name call stalls.
+
+## 2026-10-28: STEPT_decision_j — skim dat_slot parks (emit + review, no bake)
+
+- **Context:** STEPT_decision_i closed after-slot bake (`slot_extra_lefts=[]`); dat KEEP = slotted dispatch. Parks still hold combination mass (`gerescribeert`, `resolutie gesonden`, …). Temptation: bake from jsonl ranks without human skim.
+- **Decision:** Ship **STEPT_decision_j** — emit `spine_dat_parks_skim_xlsx` from on-disk `spine_slot_medoids` (**`dat_slot` only**; parks = triage, kept = contrast). Steer vocab name/park/merge/split/undecided. No bake / measure / promote / blueprint. Mits parks = separate fork. Jsonl stays machine-only.
+- **Review (same day):** human notes only (gerescribeert pattern sketch; OCR siblings of r04; pasport resilience hint; thin `in conformiteit van`). **`human_steer` blank → no bake / name.** Dat parks stay cliff-parked.
+- **Reason:** Same skim polarity as mid/after inventories — human names before further bake; discovery must not lean on prior polarity typology. Notes without a steer are evidence, not a catalogue write.
+
+## 2026-10-28: STEPT_decision_i — bake dat-dispatch + bare extras
+
+- **Context:** STEPT_decision_h year remask: dat KEEP = `requeste gesonden` / `missive gesteld` (+ pasport leak); `slot_extra_lefts=['versoeken','lasten']` soft debt only.
+- **Decision:** Ship **STEPT_decision_i** — bake dat-dispatch heads + bare `versoeken`/`lasten` into `BAKED_AFTER_SLOT_LEFTS` + named `opener_candidates` (place=after_slot). Do **not** bake pasport. Multi-token de/den forms still win by length. Remask → re-cliff. No mid / measure / promote / blueprint.
+- **Reason:** Clear propose rediscovery of bare extras; lock dat-side dispatch as durable slot lefts (same bake polarity as h).
+
+## 2026-10-28: STEPT_decision_h — bake after slot lefts (remask → re-cliff)
+
+- **Context:** STEPT_decision_g year after slot soup proposed exec lefts (`consenteeren in`, `versoeken de`/`den`, `lasten den`, `committeeren`, `eligeeren`) + OCR; frame extra `dat ten`. Mid proposed none; content leakage (`pasport`) must not bake.
+- **Decision:** Ship **STEPT_decision_h** — durable `BAKED_AFTER_SLOT_LEFTS` in `mask_slot_fill` (after band) + named `opener_candidates` (place=after_slot); bake frame `dat ten` into `BAKED_AFTER_LEFTS`. Remask → re-cliff. No mid bake / measure / promote / blueprint.
+- **Reason:** Same bake polarity as STEPT_decision_f / STEPT1aq — year auto-safe wins become durable lefts so propose does not rediscover them.
+
+## 2026-10-28: STEPT_decision_g — frame lefts → slot-soup (mid + after)
+
+- **Context:** After frames (`dat`/`mits deesen`) and mid carriers (`houdende`) hide execution/content (appointments, advertentie) inside `[slot]`. Need one machine for both bands.
+- **Decision:** Ship **STEPT_decision_g** — shared `spine_slot_soup`: propose/use frame lefts → extract fills → cliff slot soup (second-pass verb/content lefts). Broaden `BAKED_AFTER_LEFTS` (`dat copie van`, `dat aan`/`van`/`in`, `mits deesen`/`te`). No blueprint mint. Year skim optional.
+- **Reason:** Same polarity mid/after; appointments recover as slot-soup keeps, not transition types.
+
+## 2026-10-28: STEPT_decision_f — bake mid + after spine lefts
+
+- **Context:** After-decision year skim and mid residuals need the same left → `[slot]` remask as openings (`apply_left_slots` / `BAKED_SLOT_LEFTS`), not a new pattern finder. User: one bake covering both bands. First mid resolutie left was over-specific (`volgens haar hoog mog. resolutie van`); skim shows many resolutie-/requeste-van citations.
+- **Decision:** Ship **STEPT_decision_f** — durable mid carriers (`houdende`, `waarbij`/`waerby`) + **general** mid refs **`resolutie van`** / **`requeste van`** (any `resolutie(n) van` / `(op de )?requeste van` → whole key collapses to that canonic `[slot]`) + `BAKED_AFTER_LEFTS` (`mits deesen te`, `dat copie van de voorschreeve`); named rows in `opener_candidates` (place=mid/after); drop superseded `volgens_resolutie_van`. Remask → re-cliff. No measure / promote / blueprint.
+- **Reason:** Same slot-cutoff polarity as STEPT1aq / houdende; HHM/volgens/op-de frames are scaffolding around the ref hinge, not types.
+
+## 2026-10-28: STEPT_decision_e — after-decision polarity inventory
+
+- **Context:** Spine stage 3 after mid bake: what follows the decide transition (`, dat` / `, mits deesen`). Temptation: type outcomes from prior polarity pockets (`afgewezen`, Naar Y…) before they bubble.
+- **Decision:** Ship **STEPT_decision_e** — cue-bounded window after `goedgevonden en verstaan` → dual-arm cliff (`dat` / `mits_deesen`) → human skim xlsx. Fixture-first. **Not** an outcome typology; prior polarity cues / hinge pockets = compare later. Light `naar [slot] gestuurt` only; do not slot-cut mits infinitives. No mint / promote.
+- **Reason:** Same unknown-first polarity as decide-start / mid-band; transition seams cut the window; polarity formulas stay unmarked until they bubble.
+
+## 2026-10-28: STEPT_decision_d — bake named mid carrier `houdende`
+
+- **Context:** STEPT_decision_c steer named keep-1 `houdende` (containing; `[slot]`).
+- **Decision:** Ship **STEPT_decision_d** — persist `houdende` as `status=named` / canonic `houdende` in the shared candidates queue (`opener_candidates`, notes: place=mid); lock `BAKED_MID_CARRIERS`. Mask already `houdende → houdende [slot]`. No measure / promote / blueprint. Resolution/requeste-ref residuals remain compare-later.
+- **Reason:** Same bake polarity as `conclusie_handen` after slot mask — name before finding heuristics harden.
+
+## 2026-10-28: STEPT_decision_c steer — name `houdende`; residual refs = compare later
+
+- **Context:** Human skim of `mid_band_skim_xlsx` after year keep-1 `houdende [slot]` (freq 796).
+- **Decision:**
+  1. **Name** keep-1: canonic **`houdende`** (gloss: containing; content → `[slot]`). Ready to bake.
+  2. **Park / residual for later comparison** (do not name or mint this round): rows flagged as **resolution reference** (`volgens … resolutie van [date]` kin, e.g. mid_m15) and **requeste reference** (e.g. mid_m34, m62–63, m69, m91). Same polarity as prior catalogue = compare later.
+  3. Seam-leak notes (runs into decision) = inventory only.
+- **Reason:** One mid carrier locked; thin ref-shaped parks are witnesses for later compare, not second mid types.
+
+## 2026-10-28: Determine *what* you look for; only then adjust finding heuristics
+
+- **Context:** Mid-band / decision seams use regex (`waar_op`, `houdende`, …). User: fine for 1780; will not hold for earlier periods / HTR. Temptation: jump to FuzzySearch / embeddings as the finder before the object is clear.
+- **Decision:** **First** lock the research object (cue *role*: decision-start, mid carrier `houdende` + content slot, …) via bubble-up + human name. **Only after that** adjust finding heuristics (exact regex → surface list → FuzzySearch / char-tolerant) for harder periods/HTR — same role, softer matcher. Cliff = alikeness (`char_wb`), not the seam definition. Embeddings = residual check after naming, not growth-edge discovery.
+- **Reason:** Without a locked *what*, better finders just retrieve noise more cleverly. Period/OCR is a finding problem, not a typology problem.
+
+## 2026-10-27: Bubble-up discovery — act as if prior phrase typology does not exist
+
+- **Context:** Mid-band steer kept sliding into existing openers/blueprints (`missive` package, `ontfangen…van`, hinge ledger) when reading what bubbled (`houdende`).
+- **Decision:** For **discovery / cliff / steer / naming**, treat prior phrase typology, blueprints, `opener_candidates`, and hinge ledger as **absent**. Only cue-bounded windows + combination mass + human name. Prior catalogue = **compare later** only — not a condition for bubbling, not a naming frame, not the next composition homework.
+- **Mid-band cut (rerun):** right bound = decision-start cue only; window = near-decision **suffix** of the prefix (no opener plant). Cluster: `houdende` (+ `,` / `dat` / content) → `houdende [slot]` so the carrier combination bubbles.
+- **Reason:** Unknown-first / uncovered-until-named; growth edge must not lean on the existing list.
+
+## 2026-10-27: Pipeline JSONL is machine-facing; humans skim xlsx
+
+- **Context:** Steer handoff pointed at `mid_band_medoids.jsonl`; 197-row JSONL is hostile for name/park review.
+- **Decision:** Durable outputs stay JSONL (provenance / reload). **Human consumption** of inventory/medoid/skim queues = **xlsx** (e.g. `mid_band_skim_xlsx`). Do not ask humans to read pipeline JSONL. Agent handoffs name the skim workbook, not the jsonl path.
+- **Reason:** Same polarity as hinge/family skim workbooks — jsonl is the store; xlsx is the reading surface.
+
+## 2026-10-27: STEPT_decision_c — mid-band inventory (cue-bounded bubble-up)
+
+- **Context:** After decision-start measure PASS, spine stage 2 is the band opening→decision. Temptation: type mid content / resolution kinds first from a prior mid catalogue or ES labels.
+- **Decision:** Ship **STEPT_decision_c** — cue-bounded window (after known opener, optional short `van` slot skip to mid carrier → before decision-start cue) → single-soup cliff-medoid. Fixture-first. **Not** a mid-resolution typology; no mint / hinge scoring / after-decision polarity. Human steer via `mid_band_skim_xlsx`, not the jsonl.
+- **Reason:** Seams cut the window; mid formulas stay unmarked until they bubble. Same unknown-first polarity as decide-start.
+
+## 2026-10-27: STEPT_decision_b — measure keep-1 chains vs flags (scaffolding)
+
+- **Context:** After keep-1 + seam lock, need presence numbers without treating decide/null as blueprint A (no ES proposition_type gold).
+- **Decision:** Ship **STEPT_decision_b** — score `waar_op→gedel→goedgevonden en verstaan` and `waar_op+geen resolutie` on a year slice; join `formula_documents` flags; record `, dat` / `mits deesen` transition counts. Soft gates only. No mint / promote.
+- **Year 1780:** soft gates **PASS** — decide R\|flag 0.647 / P 0.924 (n=1044); null R 0.871 / P 0.924 (n=737); both=5; transitions dat 1218 / mits_deesen 256 / other 70. Bare-only goed-flag share 0.262 (expected under keep-1 tightness).
+- **Reason:** Scaffolding gets measured presence; after-decision polarity stays spine stage 3.
+
+## 2026-10-27: Decide formula ends at goedgevonden en verstaan; `, dat` = transition
+
+- **Context:** After keep-1 steer, user: after `goedgevonden en verstaan` always follows `, dat` — transition into the decision proper (accept / decline / defer / null). Year-1780 check (n=1637 `…verstaan` hits): **`, dat` 76.5%** (1252); parallel **`, mits deesen te …` 17%** (280); other ~6%.
+- **Decision:** Lock seam:
+  1. **Decide-start formula** ends at `goedgevonden en verstaan` (kin: ende). Do **not** treat post-seam content as the decide type.
+  2. **Transition** into decision proper: dominant `, dat …`; secondary `, mits deesen te {versoeken|consentiren|committeeren|lasten|…}`.
+  3. **After-decision** typology (accept / decline / defer / refer / …) starts **after** that transition — separate spine stage, not keep-1 decide.
+- **Reason:** Same slot-cutoff polarity as opening `van [slot]`; without the seam, content tails fake new decide medoids.
+
+## 2026-10-27: STEPT_decision_a year steer — decide/null keep-1
+
+- **Context:** Year-1780 smoke: decide auto keep-1 (`waar op gedelibereert zynde, is goedgevonden…`, freq 476); null keep-1 (`waar op geen resolutie is gevallen.`, 395). Hand probes: HHM `verklaart zynde` → welkom/sessie not goedgevonden; ~77% of goedgevonden hits have near `gedelibereert` (usually only `zynde,` between).
+- **Decision:** **keep-1 / keep-1**. Do **not** promote decide r02 (`hebben de heeren…`) this step. Park appointment-framed tails. Post-`verstaan` content = transition/after (see seam decision), not a second decide type. No mint.
+- **Reason:** One decide chain dominates; mid-chain / other-move parks are inventory, not a second decide type.
+
+## 2026-10-27: Typology spine = decision-start → mid → after (STEPT_decision_a)
+
+- **Context:** Opening span-cover / stall park left growth forks (multi-year stall, requeste OCR, STEPT1aj skim). User locked a clearer spine: typology of **decision start** first, then what sits **between opening and decision**, then what comes **after** decision.
+- **Decision:**
+  1. **Spine order (locked):** (1) decision start → (2) mid (opening→decision) → (3) after decision. Opening bubble-up/span-cover remains useful inventory, not the growth spine.
+  2. Ship **STEPT_decision_a** — cue locate (`waar_op` / `goedgevonden` / `geen_resolutie`) → arms `decide` / `null` (null wins in-window) → cliff-medoid; fixture-first; no auto-mint.
+  3. Hinge ledger / STEPT1aj skim stay **comparison later**. Mid-body and after-decision polarity (`afgewezen`, approve→Naar Y…) wait for later steps.
+- **Reason:** Decision-start is the seam that splits the resolution; mid and after are unreadable as typology until that seam is named. Same bubble-up polarity as STEPT1ak — surfaces merge before typing; human names what bubbles.
+
+## 2026-10-27: Stall-queue park — thin single-year evidence (STEPT1ar)
+
+- **Context:** After STEPT1aq bake, year-1780 stall heads (memorie n=25, resumtie n=13, griffier, presence, exhibeert, …) are visible but one-year thin; naming would overfit inventory.
+- **Decision:** **Park** the name queue — no mint, no name-queue mask bake. Resume when multi-year / denser support justifies naming. Optional later micro-bake only for **requeste OCR aliases** (`vergadering`↔`vergaderinge`, leading-letter drop) — spelling of an already-baked type, not typology.
+- **Reason:** Same polarity as STEPT1al residual parks and “uncovered until positively named”; single-year n is enough to see pockets, not to mint.
+
+## 2026-10-27: Bake STEPT1ap year lefts into durable masks (STEPT1aq)
+
+- **Context:** STEPT1ap year 1780 auto-filled four `… van` lefts + `gehoort` OCR surface as session `extra_*`; without bake, plant cover forgets them on the next run.
+- **Decision:** Persist as **`BAKED_SLOT_LEFTS`** inside `mask_opening_slots` + OCR `surfaces` on `rapport_gehoord`. Stall-queue naming (memorie / resumtie / …) stays a separate human step. Iterate still discovers *new* unbaked van/OCR.
+- **Reason:** Same polarity as missive/conclusie regex masks — earned slot cutoffs, not types.
+
+## 2026-10-27: Span-cover iterate is a partly supervised machine (STEPT1ap)
+
+- **Context:** After STEPT1ao plant+year, hand-stepping one mask per chat contradicted “iterate automatically until stall/exhaust.” User: list candidates → fill them out → re-candidate; no human needed for mechanical fills.
+- **Decision:** Ship **STEPT1ap** — `list_candidates` → `fill_auto_safe` → re-cover → re-list until **exhaust** / **stall** / max_iters.
+  - **Auto-fill:** `van [slot]` after planted formula; known OCR surface aliases (`gehoort`↔`gehoord`). Zero-gain fills revert + skip; continue other autos.
+  - **Stall queue (human):** `name_needed` (memorie, resumtie, voordracht, …) — naming/park only.
+  - No type mint / blueprint promote / measure adapter.
+- **Reason:** Same polarity as attendance mark→unmatched→mark more; supervision only where judgment is typology, not slot cutoff.
+
+## 2026-10-27: Span-cover is iterative (approach)
+
+- **Context:** After STEPT1am named `conclusie_handen`, the natural next probe was “formula vs `[slot]` / uncovered” on openings. A one-shot cover prove would freeze today’s masks and treat residual as a verdict; in practice each new mask changes the uncovered mass and feeds the next naming/mask call — same rhythm as cliff → steer → mask → re-cliff. Precedent: `republicgit/republic/analyser/attendance_lists/` — mark known spans (`set_span`) → `get_unmatched_text()` / groslijst → identify → mark more.
+- **Decision:** Treat **span-cover as a durable iterative approach**, not a single prove step:
+  1. **Cover** openings with the current skeleton + `[slot]` masks → labels `formula` / `slot` / `uncovered`.
+  2. **List candidates** from uncovered (auto-safe vs human).
+  3. **Fill** auto-safe steers; human only on stall queue (name/park).
+  4. **Re-cover / re-candidate** until exhaust or stall (STEPT1ap machine).
+  No auto-mint of types, no measure adapter, no EM/DAG from cover alone. **STEPT1ao** planted known surfaces; head-truncate stays **side by side**. Do **not** port `MatchedText`.
+  **Default polarity (locked):** everything is **unmarked / uncovered / nothing** until positively determined otherwise. `formula` and `slot` are earned marks, not a prefix assumption. Uncovered mass is the research object, not a failure mode.
+- **Reason:** Attendance lists are nearly closed genre; resolution openings are not — full mark/unmatched without a dense phrase inventory rediscovers “everything unmarked,” which is the correct starting state. Same loop, don’t rebuild the class. Pretending the first *k* tokens are formula invents structure we have not named.
+
+## 2026-10-27: STEPT1am — conclusie `[slot]` mask
+
+- **Context:** STEPT1al year conclusie cliff keep-11 was litigant/procureur sprawl; user kept `Op de Conclusie van …` as useful skeleton.
+- **Decision:** Extend `mask_opening_slots`: `(op )?de conclusie van …` → `… van [slot]`; `in handen van …` → `… van [slot]` (cluster keys only). Re-cliff 1780: conclusie **16→1 medoid, keep-1 (freq 56)** — agglomerative also merges `op de` / bare `de` keys (size 2). **Named** `conclusie_handen` canonic `Op de Conclusie van` (`status=named`). No measure/promote this step.
+- **Reason:** Same slot-cutoff rule as missive addressee / praeses name — party tails are content, not types.
+
+## 2026-10-27: STEPT1al — bubble-up widen (empty multi-pocket)
+
+- **Context:** STEPT1ak dual-arm POC + year smoke locked method (auto keep-1, slot cutoff). Growth edge needed a widen beyond missive/voordracht cues without reopening EM/DAG or hand-catalogue scoring.
+- **Decision:** Ship **STEPT1al** — same cliff-medoid stack on **separate empty-band soups**: `voordracht` / `conclusie` / `residual` (blueprint opener cues excluded from residual). Durable write to `emergent_formula_medoids` / `_metrics`. Optional `--propose-openers` appends kept medoids as new `opener_candidates` rows with `status=pocket` and **null canonic**; refuses overwrite of blueprints / existing ids. No mint, no hinge/template write, no EM/DAG.
+- **Year 1780:** voordracht kept 3 ≈ 2 moves (provincial + praeses; r03 slot cousin). Conclusie cliff keep-11 **rejected as types** — litigant tails. Residual: *resumtie* interesting; OCR *geexhibeert* park. **No propose.**
+- **Steer:** `Op de Conclusie van …` / `de Conclusie van …` = useful **skeleton** for `conclusie_handen` (not per-party medoids). Next = conclusie `[slot]` mask → re-cliff → name canonic.
+- **Reason:** Discovery inventory for the remaining empty pockets; human names later in the STEPT1y queue.
+
+## 2026-10-27: Formula DAG ≠ NER — form vs content polarity
+
+- **Context:** Cross-project talk risked treating “formula DAG” as portable into `republic_ner_matching` (or as the same object as Track S alignment DAG).
+- **Decision:** Lock the polarity:
+  - **Formulas = form** (recurrent procedural surfaces / hinges).
+  - **Formula composition DAG = content** (how those forms package a resolution’s procedure — the research object for typology/graph).
+  - **NER track = opposite:** entities and placement are the content axis; graphs/seams there serve matching/underparse, not formula typology.
+  - Track S **SW/alignment DAG** = span-finding over form (boundary tool). Do not conflate it with the composition DAG, and do not port composition-DAG work into NER.
+- **Reason:** Same corpus, inverted jobs. Synergy is shared *form lexicon* and span tools; not one DAG shared across tracks.
+
+## 2026-10-27: STEPT1ak — dual-arm cliff-medoid fixture prove + steer
+
+- **Context:** Bubble-up growth edge needed a limited POC before EM/DAG; user asked for known + unknown arms.
+- **Decision:** Ship **STEPT1ak** — `char_wb` 3–5 on formula cluster keys → agglomerative cosine-distance thr 0.45 → medoids → first relative-gap ≥ 0.50 cliff. Arms: known missive openings / unknown voordracht. Fixture 5/5 PASS. No auto-mint. **Steer (2026-10-27):** known = **keep-1 only** (do not absorb `eene`/`brief`); unknown = **2 types for now** (praeses-`voorgedragen` vs provincial-`ingebragt`).
+- **Conclusion (slot cutoff):** variable fillers after the formula (addressee / named officer / province name) are **not** formula typology — they cut off. Clustering keys may replace them with `[slot]` (display text stays raw) so variants pool before the cliff; this is the same conclusion as “A,B,C fall off,” made explicit for merge.
+- **Year smoke (1780):** known keep-1 validated (freq ~840 after mask). Unknown praeses pools under `[slot]` but cliff still auto **keep-1** — **accepted** (no cliff soften, no keep-2 override). Fixture “2 types” remains a characterisation note only.
+- **Reason:** Method sanity (known recovers missive head) + discovery without scoring against the hinge ledger; cliff stays the operating sieve; slot variants stay variants.
+
 ## 2026-10-27: Growth edge = bubble-up (cliff-medoid); hand catalogue = later comparison
 
 - **Context:** User dissatisfied with seed-anchored skim: word leak / one-word variants treated as different types; indicative hinge list was never meant to *define* the catalogue. Confirmed after NER-side Gemini residue handoff.

@@ -933,6 +933,13 @@ phase = "explore"
 description = "STEPT1ag: capped absorb/truncate review shortlist (human_keep blank)"
 parent = "formula_family_residual_metrics"
 
+[datasets.classification_formula_nodes]
+tier = "hot"
+path = "tests/fixtures/classification_formula_nodes.jsonl"
+phase = "explore"
+description = "STEPT_graph_a: read-only peer lexicon from republic-classification FormulaNode v2 (phrase/variants/distractors + hinge_id map); no auto-mint"
+parent = ""
+
 [datasets.formula_hinge_candidates]
 tier = "scratch"
 path = "formula_hinge_candidates.jsonl"
@@ -981,6 +988,223 @@ path = "formula_hinge_witness_skim_metrics.jsonl"
 phase = "semi"
 description = "STEPT1aj: near+mid skim emit or ingest summary (far parked; no auto-mint)"
 parent = "formula_hinge_witness_adjudication"
+
+[datasets.emergent_formula_medoids]
+tier = "scratch"
+path = "emergent_formula_medoids.jsonl"
+phase = "explore"
+description = "STEPT1ak/al: emergent medoids after char_wb cluster + relative-gap cliff (dual-arm or empty multi-pocket); human_steer blank"
+parent = "resolutions_flat"
+
+[datasets.emergent_formula_medoid_metrics]
+tier = "scratch"
+path = "emergent_formula_medoid_metrics.jsonl"
+phase = "semi"
+description = "STEPT1ak/al: per-arm/pocket cliff cut + medoid counts + vectorizer settings"
+parent = "emergent_formula_medoids"
+
+[datasets.span_cover_scores]
+tier = "scratch"
+path = "span_cover_scores.jsonl"
+phase = "explore"
+description = "STEPT1ao: per-opening token labels formula/slot/uncovered (plant surfaces + named masks; legacy head optional)"
+parent = "resolutions_flat"
+
+[datasets.span_cover_metrics]
+tier = "scratch"
+path = "span_cover_metrics.jsonl"
+phase = "semi"
+description = "STEPT1ao: span-cover plant/legacy fracs (formula/slot/uncovered) + settings"
+parent = "span_cover_scores"
+
+[datasets.span_cover_uncovered_sample]
+tier = "scratch"
+path = "span_cover_uncovered_sample.jsonl"
+phase = "explore"
+description = "STEPT1ao: capped uncovered opening sample for human steer (inventory, not types)"
+parent = "span_cover_scores"
+
+[datasets.span_cover_iterate_metrics]
+tier = "scratch"
+path = "span_cover_iterate_metrics.jsonl"
+phase = "semi"
+description = "STEPT1ap: list→fill→re-candidate iterate log + stop_reason + final plant/head fracs"
+parent = "span_cover_scores"
+
+[datasets.span_cover_iterate_candidates]
+tier = "scratch"
+path = "span_cover_iterate_candidates.jsonl"
+phase = "explore"
+description = "STEPT1ap: stall queue after iterate (human name/park; not auto-filled)"
+parent = "span_cover_iterate_metrics"
+
+[datasets.decision_start_medoids]
+tier = "scratch"
+path = "decision_start_medoids.jsonl"
+phase = "explore"
+description = "STEPT_decision_a: decision-start cliff medoids (decide/null arms); human_steer blank"
+parent = "resolutions_flat"
+
+[datasets.decision_start_metrics]
+tier = "scratch"
+path = "decision_start_metrics.jsonl"
+phase = "semi"
+description = "STEPT_decision_a: per-arm decision-start cliff summary (decide/null)"
+parent = "decision_start_medoids"
+
+[datasets.decision_start_measure_scores]
+tier = "scratch"
+path = "decision_start_measure_scores.jsonl"
+phase = "explore"
+description = "STEPT_decision_b: per-id decide/null chain + transition + flag join scores"
+parent = "resolutions_flat"
+
+[datasets.decision_start_measure_metrics]
+tier = "scratch"
+path = "decision_start_measure_metrics.jsonl"
+phase = "semi"
+description = "STEPT_decision_b: decide/null chain presence vs formula_documents flags (scaffolding measure)"
+parent = "decision_start_measure_scores"
+
+[datasets.mid_band_medoids]
+tier = "scratch"
+path = "mid_band_medoids.jsonl"
+phase = "explore"
+description = "STEPT_decision_c: mid-band cliff medoids (opener→decision cue-bounded); human_steer blank"
+parent = "resolutions_flat"
+
+[datasets.mid_band_metrics]
+tier = "scratch"
+path = "mid_band_metrics.jsonl"
+phase = "semi"
+description = "STEPT_decision_c: mid-band cliff summary (inventory; not typology)"
+parent = "mid_band_medoids"
+
+[datasets.mid_band_skim_xlsx]
+tier = "scratch"
+path = "mid_band_skim.xlsx"
+phase = "explore"
+description = "STEPT_decision_c: human-readable mid-band medoid skim (human_steer blank)"
+parent = "mid_band_medoids"
+
+[datasets.after_decision_medoids]
+tier = "scratch"
+path = "after_decision_medoids.jsonl"
+phase = "explore"
+description = "STEPT_decision_e: after-decision cliff medoids (dat / mits_deesen arms); human_steer blank"
+parent = "resolutions_flat"
+
+[datasets.after_decision_metrics]
+tier = "scratch"
+path = "after_decision_metrics.jsonl"
+phase = "semi"
+description = "STEPT_decision_e: after-decision cliff summary (inventory; not typology)"
+parent = "after_decision_medoids"
+
+[datasets.after_decision_skim_xlsx]
+tier = "scratch"
+path = "after_decision_skim.xlsx"
+phase = "explore"
+description = "STEPT_decision_e: human-readable after-decision medoid skim (human_steer blank)"
+parent = "after_decision_medoids"
+
+[datasets.spine_slot_medoids]
+tier = "scratch"
+path = "spine_slot_medoids.jsonl"
+phase = "explore"
+description = "STEPT_decision_g: mid+after slot-soup cliff medoids (execution/content fills)"
+parent = "resolutions_flat"
+
+[datasets.spine_slot_metrics]
+tier = "scratch"
+path = "spine_slot_metrics.jsonl"
+phase = "semi"
+description = "STEPT_decision_g: slot-soup cliff metrics"
+parent = "spine_slot_medoids"
+
+[datasets.spine_left_candidates]
+tier = "scratch"
+path = "spine_left_candidates.jsonl"
+phase = "explore"
+description = "STEPT_decision_g: proposed frame + slot lefts (auto_safe / stall)"
+parent = "spine_slot_medoids"
+
+[datasets.spine_dat_parks_skim_xlsx]
+tier = "scratch"
+path = "spine_dat_parks_skim.xlsx"
+phase = "explore"
+description = "STEPT_decision_j: human-readable dat_slot park skim (human_steer blank)"
+parent = "spine_slot_medoids"
+
+[datasets.spine_mits_parks_skim_xlsx]
+tier = "scratch"
+path = "spine_mits_parks_skim.xlsx"
+phase = "explore"
+description = "STEPT_decision_k: human-readable mits_deesen_slot park skim (human_steer blank)"
+parent = "spine_slot_medoids"
+
+[datasets.spine_mits_role_skim_xlsx]
+tier = "scratch"
+path = "spine_mits_role_skim.xlsx"
+phase = "explore"
+description = "STEPT_decision_l: mits_deesen_slot role skim (human_role blank; decision vs sequel)"
+parent = "spine_slot_medoids"
+
+[datasets.formula_hinge_sequence_metrics]
+tier = "scratch"
+path = "formula_hinge_sequence_metrics.jsonl"
+phase = "semi"
+description = "STEPT_graph_a: hinge+spine sequence matrix summary + DAG cover + mermaid"
+parent = "formula_hinge_candidates"
+
+[datasets.formula_hinge_sequence_matrix]
+tier = "scratch"
+path = "formula_hinge_sequence_matrix.jsonl"
+phase = "semi"
+description = "STEPT_graph_a: directed edges p_adjacent + n (hinge/spine/provisional nodes; no harvest soup)"
+parent = "formula_hinge_sequence_metrics"
+
+[datasets.formula_hinge_sequence_nodes]
+tier = "scratch"
+path = "formula_hinge_sequence_nodes.jsonl"
+phase = "explore"
+description = "STEPT_graph_a: matrix node catalog (hinge + spine + provisional)"
+parent = "formula_hinge_sequence_metrics"
+
+[datasets.formula_hinge_sequence_scores]
+tier = "scratch"
+path = "formula_hinge_sequence_scores.jsonl"
+phase = "explore"
+description = "STEPT_graph_a: per-resolution ordered hinge/spine hit ids"
+parent = "formula_hinge_sequence_metrics"
+
+[datasets.formula_hinge_sequence_dag]
+tier = "scratch"
+path = "formula_hinge_sequence_dag.jsonl"
+phase = "semi"
+description = "STEPT_graph_a: first weighted composition DAG (edges with n_adjacent >= k)"
+parent = "formula_hinge_sequence_metrics"
+
+[datasets.formula_hinge_sequence_cover]
+tier = "scratch"
+path = "formula_hinge_sequence_cover.jsonl"
+phase = "semi"
+description = "STEPT_graph_a: cover metrics (0/1/≥2 hits, path-in-DAG frac, residual sample)"
+parent = "formula_hinge_sequence_metrics"
+
+[datasets.formula_hinge_sequence_xlsx]
+tier = "scratch"
+path = "formula_hinge_sequence.xlsx"
+phase = "explore"
+description = "STEPT_graph_a: human workbook — P_adjacent, edges, nodes, dag_edges, cover, residual"
+parent = "formula_hinge_sequence_metrics"
+
+[datasets.formula_hinge_sequence_gap_xlsx]
+tier = "scratch"
+path = "formula_hinge_sequence_gap.xlsx"
+phase = "explore"
+description = "STEPT_graph_a: human gap sample (empty + thin-cover resolutions)"
+parent = "formula_hinge_sequence_metrics"
 
 [datasets.example_input]
 tier = "warm"

@@ -1,0 +1,14 @@
+{"window_id": "k01", "arm": "known", "source": "fixture", "freq": 120, "window_text": "Ontfangen een missive van den Heer", "window_norm": "ontfangen een missive van den heer"}
+{"window_id": "k02", "arm": "known", "source": "fixture", "freq": 45, "window_text": "Ontfangen eene Missive van den Raed", "window_norm": "ontfangen eene missive van den raed"}
+{"window_id": "k03", "arm": "known", "source": "fixture", "freq": 30, "window_text": "Ontfanghen een missive van den Heer", "window_norm": "ontfanghen een missive van den heer"}
+{"window_id": "k04", "arm": "known", "source": "fixture", "freq": 22, "window_text": "Ontfangen een brief van den ambassadeur", "window_norm": "ontfangen een brief van den ambassadeur"}
+{"window_id": "k05", "arm": "known", "source": "fixture", "freq": 18, "window_text": "Ontfangen twee brieven van den magistraat", "window_norm": "ontfangen twee brieven van den magistraat"}
+{"window_id": "k06", "arm": "known", "source": "fixture", "freq": 8, "window_text": "Ontfangen een missiue van den secretaris", "window_norm": "ontfangen een missiue van den secretaris"}
+{"window_id": "k07", "arm": "known", "source": "fixture", "freq": 2, "window_text": "Tot hier toe geene missive ontfangen", "window_norm": "tot hier toe geene missive ontfangen"}
+{"window_id": "u01", "arm": "unknown", "source": "fixture", "freq": 40, "window_text": "DE Heer praesideerende heeft voorgedragen", "window_norm": "de heer praesideerende heeft voorgedragen"}
+{"window_id": "u02", "arm": "unknown", "source": "fixture", "freq": 28, "window_text": "De Heer praeses heeft voorgedragen", "window_norm": "de heer praeses heeft voorgedragen"}
+{"window_id": "u03", "arm": "unknown", "source": "fixture", "freq": 22, "window_text": "Gedeputeerden van Holland hebben ingebragt", "window_norm": "gedeputeerden van holland hebben ingebragt"}
+{"window_id": "u04", "arm": "unknown", "source": "fixture", "freq": 15, "window_text": "De Gedeputeerden hebben ingebracht", "window_norm": "de gedeputeerden hebben ingebracht"}
+{"window_id": "u05", "arm": "unknown", "source": "fixture", "freq": 4, "window_text": "Is gehoort de voordracht van den raad", "window_norm": "is gehoort de voordracht van den raad"}
+{"window_id": "u06", "arm": "unknown", "source": "fixture", "freq": 2, "window_text": "Na voorgaende deliberatie is goedgevonden", "window_norm": "na voorgaende deliberatie is goedgevonden"}
+{"window_id": "u07", "arm": "unknown", "source": "fixture", "freq": 1, "window_text": "Memorie houdende eenige consideratien", "window_norm": "memorie houdende eenige consideratien"}

@@ -1,0 +1,22 @@
+{"window_id": "d01", "arm": "dat", "source": "fixture", "freq": 120, "window_text": "dat den requeste sal worden afgewezen", "window_norm": "dat den requeste sal worden afgewezen"}
+{"window_id": "d02", "arm": "dat", "source": "fixture", "freq": 95, "window_text": "dat de requeste sal werden afgewezen", "window_norm": "dat de requeste sal werden afgewezen"}
+{"window_id": "d03", "arm": "dat", "source": "fixture", "freq": 80, "window_text": "dat den requeste des suppliants sal worden afgewezen", "window_norm": "dat den requeste des suppliants sal worden afgewezen"}
+{"window_id": "d04", "arm": "dat", "source": "fixture", "freq": 55, "window_text": "dat den suppliant daarin sal werden geconvenieert", "window_norm": "dat den suppliant daarin sal werden geconvenieert"}
+{"window_id": "d05", "arm": "dat", "source": "fixture", "freq": 45, "window_text": "dat den suppliant daer in sal worden geconvenieert", "window_norm": "dat den suppliant daer in sal worden geconvenieert"}
+{"window_id": "d06", "arm": "dat", "source": "fixture", "freq": 35, "window_text": "dat de saake sal worden afgehandeld te worden", "window_norm": "dat de saake sal worden afgehandeld te worden"}
+{"window_id": "d07", "arm": "dat", "source": "fixture", "freq": 28, "window_text": "dat deselve sal worden naer den raad van state gestuurt voor advies", "window_norm": "dat deselve sal worden naer den raad van state gestuurt voor advies"}
+{"window_id": "d08", "arm": "dat", "source": "fixture", "freq": 22, "window_text": "dat deselve sal worden naar eene commissie gestuurt om te examineren", "window_norm": "dat deselve sal worden naar eene commissie gestuurt om te examineren"}
+{"window_id": "d09", "arm": "dat", "source": "fixture", "freq": 8, "window_text": "dat den griffier daer van sal houden aenteekening", "window_norm": "dat den griffier daer van sal houden aenteekening"}
+{"window_id": "d10", "arm": "dat", "source": "fixture", "freq": 3, "window_text": "dat hier van sal worden gedaen notificatie", "window_norm": "dat hier van sal worden gedaen notificatie"}
+{"window_id": "m01", "arm": "mits_deesen", "source": "fixture", "freq": 90, "window_text": "mits deesen te consentiren", "window_norm": "mits deesen te consentiren"}
+{"window_id": "m02", "arm": "mits_deesen", "source": "fixture", "freq": 70, "window_text": "mits deesen te versoeken", "window_norm": "mits deesen te versoeken"}
+{"window_id": "m03", "arm": "mits_deesen", "source": "fixture", "freq": 55, "window_text": "mits deesen te committeeren", "window_norm": "mits deesen te committeeren"}
+{"window_id": "m04", "arm": "mits_deesen", "source": "fixture", "freq": 40, "window_text": "mits deesen te lasten", "window_norm": "mits deesen te lasten"}
+{"window_id": "m05", "arm": "mits_deesen", "source": "fixture", "freq": 30, "window_text": "mits deesen te consentiren in het versoek", "window_norm": "mits deesen te consentiren in het versoek"}
+{"window_id": "m06", "arm": "mits_deesen", "source": "fixture", "freq": 18, "window_text": "mits deesen te versoeken den raad van state", "window_norm": "mits deesen te versoeken den raad van state"}
+{"window_id": "m07", "arm": "mits_deesen", "source": "fixture", "freq": 8, "window_text": "mits deesen te authoriseren", "window_norm": "mits deesen te authoriseren"}
+{"window_id": "m08", "arm": "mits_deesen", "source": "fixture", "freq": 3, "window_text": "mits deesen te gelasten den griffier", "window_norm": "mits deesen te gelasten den griffier"}
+{"full_id": "full_dat_afgewezen", "source": "fixture_full", "full_text": "WAAR op gedelibereert zynde, is goedgevonden en verstaan, dat den requeste sal worden afgewezen"}
+{"full_id": "full_mits_consentiren", "source": "fixture_full", "full_text": "WAAR op gedelibereert zynde, is goedgevonden en verstaan, mits deesen te consentiren"}
+{"full_id": "full_naar_gestuurt", "source": "fixture_full", "full_text": "WAAR op is goedgevonden en verstaan dat deselve sal worden naar den raad van state gestuurt voor advies"}
+{"full_id": "full_null_no_after", "source": "fixture_full", "full_text": "WAAR op geen resolutie is gevallen"}

@@ -1,0 +1,151 @@
+# Hinge composition graph — 1720
+
+**Stem:** `formula_hinge_sequence_1720`  
+**n resolutions:** 3173  
+**DAG cut:** k ≥ 5  
+**Catalog nodes:** 35  
+**Matrix edges / DAG edges:** 209 / 105
+
+Tables also as Excel: `output/{stem}-report-tables.xlsx` (pandas).
+
+## Cover
+
+| band | pct |
+|---|---:|
+| 0 hits | 3.40% |
+| 1 hit | 6.05% |
+| ≥2 hits | 90.55% |
+| path in DAG | 90.55% |
+
+Edge labels = **p** = P(next|current). Tables also show **y** = n / year size.
+
+## Overview DAG (colored routes)
+
+Graphviz orthogonal layout (`splines=ortho`), band ranks open → mid → decide → after → end.
+
+Edges with y ≥ 4.5% or (p ≥ 20% and n ≥ 80).
+
+| Color | Route |
+|-------|-------|
+| Red | null: missive → advertentie → waar_op → geen_resolutie → END |
+| Blue | decide: missive → houdende → waar_op → goedgevonden → END |
+| Green | requeste mid / versoeken |
+| Purple | after goedgevonden arms |
+| Grey | other overview edges |
+
+![Overview DAG 1720 (TB)](../../../output/formula_hinge_sequence_1720-ortho-colored-tb.png)
+
+*Overview DAG 1720 (TB)*
+
+![Overview DAG 1720 (LR)](../../../output/formula_hinge_sequence_1720-ortho-colored-lr.png)
+
+*Overview DAG 1720 (LR)*
+
+### Overview edges
+
+| edge | n | p | y |
+|---|---:|---:|---:|
+| missive → advertentie | 1150 | 0.68 | 0.36 |
+| geen_resolutie → END | 1080 | 0.97 | 0.34 |
+| advertentie → waar_op | 1071 | 0.88 | 0.34 |
+| waar_op → geen_resolutie | 1002 | 0.37 | 0.32 |
+| waar_op → END | 599 | 0.22 | 0.19 |
+| in_handen → END | 563 | 0.87 | 0.18 |
+| spine_houdende → waar_op | 551 | 0.50 | 0.17 |
+| waar_op → goedgevonden | 425 | 0.16 | 0.13 |
+| missive → spine_houdende | 413 | 0.25 | 0.13 |
+| spine_requeste_van → spine_houdende | 413 | 0.73 | 0.13 |
+| waar_op → in_handen | 336 | 0.12 | 0.11 |
+| spine_houdende → spine_resolutie_van | 334 | 0.30 | 0.11 |
+| spine_resolutie_van → waar_op | 213 | 0.36 | 0.07 |
+| spine_dat_ten → END | 191 | 0.83 | 0.06 |
+| goedgevonden → END | 189 | 0.38 | 0.06 |
+| decision_positive → END | 160 | 0.39 | 0.05 |
+| decision_positive → waar_op | 155 | 0.37 | 0.05 |
+| goedgevonden → in_handen | 149 | 0.30 | 0.05 |
+| spine_resolutie_van → requeste_op_de | 144 | 0.24 | 0.05 |
+| requeste_op_de → waar_op | 125 | 0.41 | 0.04 |
+| EMPTY → END | 108 | 1.00 | 0.03 |
+| spine_missive_gesteld → in_handen | 84 | 0.93 | 0.03 |
+
+## Decide path distribution
+
+Mass split at the decide seam (`waar_op`) and after `goedgevonden`. **p** = P(next|current); **y** / pct_of_year = share of year.
+
+![Seam next after waar_op — 1720](../../../output/formula_hinge_sequence_1720-decide-dist-seam.png)
+
+*Seam next after waar_op — 1720*
+
+### Seam (`waar_op` → next)
+
+| to_id | n | p | pct_of_src | pct_of_year |
+|---|---:|---:|---:|---:|
+| geen_resolutie | 1002 | 0.37 | 0.37 | 0.32 |
+| END | 599 | 0.22 | 0.22 | 0.19 |
+| goedgevonden | 425 | 0.16 | 0.16 | 0.13 |
+| in_handen | 336 | 0.12 | 0.12 | 0.11 |
+| decision_positive | 106 | 0.04 | 0.04 | 0.03 |
+| spine_dat_ten | 70 | 0.03 | 0.03 | 0.02 |
+| spine_missive_gesteld | 60 | 0.02 | 0.02 | 0.02 |
+| spine_resolutie_van | 35 | 0.01 | 0.01 | 0.01 |
+| afgewezen | 21 | 0.01 | 0.01 | 0.01 |
+
+![After goedgevonden — 1720](../../../output/formula_hinge_sequence_1720-decide-dist-after.png)
+
+*After goedgevonden — 1720*
+
+### After `goedgevonden`
+
+| to_id | n | p | pct_of_src | pct_of_year |
+|---|---:|---:|---:|---:|
+| END | 189 | 0.38 | 0.39 | 0.06 |
+| in_handen | 149 | 0.30 | 0.30 | 0.05 |
+| spine_dat_ten | 51 | 0.10 | 0.10 | 0.02 |
+| decision_positive | 41 | 0.08 | 0.08 | 0.01 |
+| spine_missive_gesteld | 24 | 0.05 | 0.05 | 0.01 |
+| afgewezen | 23 | 0.05 | 0.05 | 0.01 |
+
+![Polarity among waar_op hits — 1720](../../../output/formula_hinge_sequence_1720-decide-dist-polarity.png)
+
+*Polarity among waar_op hits — 1720*
+
+### Polarity (co-presence in same resolution)
+
+| bucket | n | pct_of_waar_op | pct_of_year |
+|---|---:|---:|---:|
+| goedgevonden only | 448 | 0.17 | 0.14 |
+| geen_resolutie only | 1010 | 0.37 | 0.32 |
+| both | 7 | 0.00 | 0.00 |
+| neither (waar_op only / other) | 1238 | 0.46 | 0.39 |
+
+## Top edges (all DAG)
+
+| edge | n | p | y |
+|---|---:|---:|---:|
+| missive → advertentie | 1150 | 0.68 | 0.36 |
+| geen_resolutie → END | 1080 | 0.97 | 0.34 |
+| advertentie → waar_op | 1071 | 0.88 | 0.34 |
+| waar_op → geen_resolutie | 1002 | 0.37 | 0.32 |
+| waar_op → END | 599 | 0.22 | 0.19 |
+| in_handen → END | 563 | 0.87 | 0.18 |
+| spine_houdende → waar_op | 551 | 0.50 | 0.17 |
+| waar_op → goedgevonden | 425 | 0.16 | 0.13 |
+| missive → spine_houdende | 413 | 0.25 | 0.13 |
+| spine_requeste_van → spine_houdende | 413 | 0.73 | 0.13 |
+| waar_op → in_handen | 336 | 0.12 | 0.11 |
+| spine_houdende → spine_resolutie_van | 334 | 0.30 | 0.11 |
+| spine_resolutie_van → waar_op | 213 | 0.36 | 0.07 |
+| spine_dat_ten → END | 191 | 0.83 | 0.06 |
+| goedgevonden → END | 189 | 0.38 | 0.06 |
+| decision_positive → END | 160 | 0.39 | 0.05 |
+| decision_positive → waar_op | 155 | 0.37 | 0.05 |
+| goedgevonden → in_handen | 149 | 0.30 | 0.05 |
+| spine_resolutie_van → requeste_op_de | 144 | 0.24 | 0.05 |
+| requeste_op_de → waar_op | 125 | 0.41 | 0.04 |
+
+## Rebuild
+
+```bash
+uv run python scripts/prove_hinge_graph.py --year 1720 --stem formula_hinge_sequence_1720 --report
+# optional: --pdf
+```

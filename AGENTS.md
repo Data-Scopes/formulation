@@ -1,6 +1,21 @@
 # Agent instructions — DH data project
 
-Read this file, `docs/DATA.md`, and `PLAN.md` before writing pipeline code.
+Read **`docs/PRINCIPLES.md`**. That page is the model for formula typology
+(Track T). Do not invent steps that conflict with it.
+
+Also read this file, `docs/DATA.md`, and `PLAN.md` before writing pipeline code.
+
+## Hard rules (from the principles)
+
+- Formula-in-effect: recurrence + hinge + function + composition/gaps; position interprets, does not invent.
+- Real units: hinge → composition → human-named template. Variants are not types.
+- Harvest / fold / overlap / sequence / cliff rows are **witnesses**, not almost-formulas.
+- Metrics propose; a human names. No auto-mint / auto-promote / auto-merge.
+- Science uses the canonic form. Skim xlsx for humans; JSONL is machine-only.
+- Unmarked until named. Discovery ignores the existing catalogue; adjudicate after a name exists.
+- Lock the cue role before softening the finder.
+- Growth spine: decision start → mid → after. A seam ends the formula.
+- When a principle overturns a local rule, mark that rule superseded and point at PRINCIPLES.
 
 ## Data paths (strict)
 
@@ -85,6 +100,7 @@ When the `data-io-mcp` add-on is applied, prefer MCP tools (`check_manifest`, `l
 |-------|-------|
 | `pd.read_parquet("/Volumes/...")` | `load("resolutions_flat")` |
 | `open("data/out.jsonl", "w")` | `save_semi_structured(rows, logical_name="...")` |
+| Ask humans to read pipeline `*.jsonl` | Emit / point at skim **xlsx** (jsonl = machine store) |
 | `archive-scan` on `data_io` outputs | Only scan legacy/orphan folders |
 | New path in code only | New `[datasets.*]` entry + `data_io.check` |
 
@@ -108,4 +124,4 @@ None applied yet.
 
 Do not mix tracks in one script. No live Elasticsearch.
 
-Read [`PLAN.md`](PLAN.md), [`docs/formula-conceptual-overview.md`](docs/formula-conceptual-overview.md), and [`docs/formula-boundary-evolution.md`](docs/formula-boundary-evolution.md) before pipeline work. Execution: [`plans/formula-pipeline.md`](plans/formula-pipeline.md), [`plans/milestones/S1-formula-boundary-evolution.md`](plans/milestones/S1-formula-boundary-evolution.md), [`plans/milestones/R1-aanstelling-retrieval.md`](plans/milestones/R1-aanstelling-retrieval.md), [`plans/milestones/L1-missive-receipt-retrieval.md`](plans/milestones/L1-missive-receipt-retrieval.md).
+Read [`docs/PRINCIPLES.md`](docs/PRINCIPLES.md), [`PLAN.md`](PLAN.md), [`docs/formula-conceptual-overview.md`](docs/formula-conceptual-overview.md), and [`docs/formula-boundary-evolution.md`](docs/formula-boundary-evolution.md) before pipeline work. Execution: [`plans/formula-pipeline.md`](plans/formula-pipeline.md), [`plans/milestones/S1-formula-boundary-evolution.md`](plans/milestones/S1-formula-boundary-evolution.md), [`plans/milestones/R1-aanstelling-retrieval.md`](plans/milestones/R1-aanstelling-retrieval.md), [`plans/milestones/L1-missive-receipt-retrieval.md`](plans/milestones/L1-missive-receipt-retrieval.md).

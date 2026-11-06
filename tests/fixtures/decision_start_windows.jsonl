@@ -1,0 +1,13 @@
+{"window_id": "d01", "arm": "decide", "source": "fixture", "freq": 120, "window_text": "WAAR op is goedgevonden en verstaan dat den suppliant", "window_norm": "waar op is goedgevonden en verstaan dat den suppliant"}
+{"window_id": "d02", "arm": "decide", "source": "fixture", "freq": 95, "window_text": "waar op is goedgevonden ende verstaan dat den suppliant", "window_norm": "waar op is goedgevonden ende verstaan dat den suppliant"}
+{"window_id": "d03", "arm": "decide", "source": "fixture", "freq": 80, "window_text": "is goedgevonden en verstaan dat den raed van state", "window_norm": "is goedgevonden en verstaan dat den raed van state"}
+{"window_id": "d04", "arm": "decide", "source": "fixture", "freq": 55, "window_text": "is goedgevonden ende verstaan dat den raed van state", "window_norm": "is goedgevonden ende verstaan dat den raed van state"}
+{"window_id": "d05", "arm": "decide", "source": "fixture", "freq": 40, "window_text": "Na voorgaende deliberatie is goedgevonden en verstaan", "window_norm": "na voorgaende deliberatie is goedgevonden en verstaan"}
+{"window_id": "d06", "arm": "decide", "source": "fixture", "freq": 12, "window_text": "waar op gedelibereert zynde is goedgevonden", "window_norm": "waar op gedelibereert zynde is goedgevonden"}
+{"window_id": "d07", "arm": "decide", "source": "fixture", "freq": 3, "window_text": "is goedgevonden dat men sal schrijven", "window_norm": "is goedgevonden dat men sal schrijven"}
+{"window_id": "n01", "arm": "null", "source": "fixture", "freq": 110, "window_text": "WAAR op geen resolutie is gevallen", "window_norm": "waar op geen resolutie is gevallen"}
+{"window_id": "n02", "arm": "null", "source": "fixture", "freq": 90, "window_text": "waar op geen resolutie gevallen is", "window_norm": "waar op geen resolutie gevallen is"}
+{"window_id": "n03", "arm": "null", "source": "fixture", "freq": 70, "window_text": "geen resolutie is gevallen noch vereischt", "window_norm": "geen resolutie is gevallen noch vereischt"}
+{"window_id": "n04", "arm": "null", "source": "fixture", "freq": 45, "window_text": "geen resolutie gevallen zynde", "window_norm": "geen resolutie gevallen zynde"}
+{"window_id": "n05", "arm": "null", "source": "fixture", "freq": 25, "window_text": "waar op geen resolutie is gevallen houdende advertentie", "window_norm": "waar op geen resolutie is gevallen houdende advertentie"}
+{"window_id": "n06", "arm": "null", "source": "fixture", "freq": 4, "window_text": "geen resolutie vereischende", "window_norm": "geen resolutie vereischende"}

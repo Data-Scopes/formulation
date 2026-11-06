@@ -2,7 +2,7 @@
 
 DH data pipeline for **formulaic language** in REPUBLIC (Dutch States General) resolutions: find and type templated openings, decisions, and related skeletons via `formula_detection`, with paths and provenance through `data_manifest.toml` + `data_io`.
 
-Plan: [`PLAN.md`](PLAN.md). Research notions: [`docs/formula-conceptual-overview.md`](docs/formula-conceptual-overview.md).
+Model: [`docs/PRINCIPLES.md`](docs/PRINCIPLES.md). Plan: [`PLAN.md`](PLAN.md). Research notions: [`docs/formula-conceptual-overview.md`](docs/formula-conceptual-overview.md).
 
 ## Setup
 

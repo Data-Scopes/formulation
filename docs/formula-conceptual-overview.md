@@ -1,6 +1,6 @@
 # Conceptual overview: formula work in `formulation`
 
-Canonical research notions. Execution lives in [`PLAN.md`](../PLAN.md) and [`plans/`](../plans/). Source inventory and port list remain under [`formulator-project-docs/`](../formulator-project-docs/). Published framing: [`research-publications.md`](research-publications.md).
+Essay and lineage. The model that wins conflicts is [`PRINCIPLES.md`](PRINCIPLES.md). Execution lives in [`PLAN.md`](../PLAN.md) and [`plans/`](../plans/). Source inventory and port list remain under [`formulator-project-docs/`](../formulator-project-docs/). Published framing: [`research-publications.md`](research-publications.md).
 
 ## What “formulas” means here
 
@@ -22,10 +22,12 @@ A stretch counts as a formula only if **all** hold:
 
 | Real | Role |
 |------|------|
-| **Hinge** | Minimal recurring skeleton with a discourse function |
-| **Composition** | Ordered co-occurrence of hinges (sometimes gappy: F1a…F1b) |
+| **Hinge** | Minimal recurring skeleton with a discourse function — **form** |
+| **Composition / formula DAG** | Ordered co-occurrence of hinges (sometimes gappy: F1a…F1b) — **content** of the resolution as procedure (not NER entity content) |
 | **Named formula / template** | Human claim that a hinge (rarely a frozen composition) is a catalogue type |
 | **Variant / surface** | Spelling, slot filler, period inventory — not a new type |
+
+**Polarity vs NER:** formulas are the form; the composition DAG is the content. NER inverts that (entities/placement are the content axis). Track S alignment DAG is span-finding over form — not the composition DAG. See DECISIONS 2026-10-27.
 
 **Harvest rows are witnesses; they are not almost-formulas.** 5-gram dumps, fold families, overlap edges, and sequence-matrix nodes attest recurrence, straddles, or chains — they do not mint types. See [`DECISIONS.md`](DECISIONS.md) 2026-10-26 redesign pause.
 
@@ -62,6 +64,17 @@ Graph / sequence views from the `republic_clean` “formula elements” work are
 Building blocks (and the larger formulas they form) **need not be contiguous token spans**. Variable parts — person names, places, dates, case-specific content — may sit **between** stable formulaic pieces.
 
 Detection and representation must allow **gappy / templated patterns** (fixed skeleton + slots), not only unbroken n-grams. That aligns with `FormulaSearch`’s notion of phrases with variable elements, and with earlier fuzzy / template search in the notebooks.
+
+### Span-cover is iterative (locked 2026-10-27)
+
+Once skeletons and `[slot]` masks exist, openings can be labelled **formula / slot / uncovered**. That cover is **not a one-shot verdict**. Operational loop (STEPT1ap machine):
+
+1. Cover (plant surfaces + masks)  
+2. **List** candidates from uncovered (`auto_safe` vs human)  
+3. **Fill** auto-safe steers; re-cover; re-list  
+4. Stop on **exhaust** or **stall** (human name/park queue only)
+
+Attendance-list rhythm without porting `MatchedText`. **Default:** unmarked until marked. STEPT1ao plants known surfaces; STEPT1aq bakes year auto-fills into durable `BAKED_SLOT_LEFTS` (+ OCR surfaces). Head-truncate stays side by side. See [`DECISIONS.md`](DECISIONS.md) 2026-10-27.
 
 ### Position in the resolution matters
 

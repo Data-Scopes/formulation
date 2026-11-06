@@ -1,0 +1,8 @@
+{"window_id": "a01", "arm": "advies", "source": "fixture", "freq": 5, "window_text": "geleesen het Advis van is ter vergaderinge 's lands advocaten, geformeert"}
+{"window_id": "a02", "arm": "advies", "source": "fixture", "freq": 3, "window_text": "geleesen het Advis van mrs. P. van der Goes ende consorten"}
+{"window_id": "r01", "arm": "rapport", "source": "fixture", "freq": 5, "window_text": "IS gehoord het rapport van de Heeren Brantsen, en andere Haar Hoog Mog."}
+{"window_id": "r02", "arm": "rapport", "source": "fixture", "freq": 4, "window_text": "IS gehoort het rapport van de Heeren van Lynden tot Hemmen"}
+{"window_id": "q01", "arm": "requeste", "source": "fixture", "freq": 4, "window_text": "IS ter Vergaderinge geleesen de Requeste van den commandeerenden officier"}
+{"window_id": "q02", "arm": "requeste", "source": "fixture", "freq": 3, "window_text": "Op de Requeste van Heynsbergen en Roering, leveranciers"}
+{"window_id": "n01", "arm": "residual", "source": "fixture", "freq": 5, "window_text": "is ter vergaderinge geleesen een memorie van de raadpensionaris"}
+{"window_id": "n02", "arm": "residual", "source": "fixture", "freq": 3, "window_text": "by resumtie gedelibereert zynde op het gerapporteerde van de"}

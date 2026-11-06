@@ -1,7 +1,7 @@
 # T1 — Unknown-first typology (Track T spine)
 
-**Status:** active — **growth edge = bubble-up** (limited cliff-medoid POC next). Hand hinge catalogue / STEPT1aj skim = later comparison only. STEPT1aa–ag = archaeology; full EM/DAG parked.
-**Steps:** … → T1aa–ag **parked** → [STEPT1ah](../steps/STEPT1ah-hinge-archetype-seed.md) **done** → [STEPT1ai](../steps/STEPT1ai-hinge-witness-adjudicate.md) **done** → [STEPT1aj](../steps/STEPT1aj-hinge-witness-skim.md) **emit done**
+**Status:** active — **spine = decision start → mid → after**. [STEPT_decision_l](../steps/STEPT_decision_l-mits-role-skim.md) **done**. [STEPT_graph_a](../steps/STEPT_graph_a-hinge-matrix-dag.md) **done** (peer lexicon + first DAGs; full year owed). Opening span-cover = inventory.
+**Steps:** … → [STEPT_decision_l](../steps/STEPT_decision_l-mits-role-skim.md) **done** → [STEPT_graph_a](../steps/STEPT_graph_a-hinge-matrix-dag.md) **done**
 
 **Supersedes as driver:** up-front closed inventories; formula multiclass heads; flag sieves (STEPT1e1 parked); NER ALIGNED_TO fingerprint as typology instrument; **5-gram family fold / residual patch ladder as typology growth**.
 
@@ -84,6 +84,27 @@ L1 / R1 / appointment / advies gold-or-present. Useful triage crosstab; **not** 
 | **T1ah** | [STEPT1ah-hinge-archetype-seed.md](../steps/STEPT1ah-hinge-archetype-seed.md) | **done** — `formula_hinge_candidates` n=20 (+ 4 decision polarity pockets, null canonic) |
 | **T1ai** | [STEPT1ai-hinge-witness-adjudicate.md](../steps/STEPT1ai-hinge-witness-adjudicate.md) | **done** — char TF-IDF soft membership; 1261 witnesses → near 20 / mid 72 / far 1169 |
 | **T1aj** | [STEPT1aj-hinge-witness-skim.md](../steps/STEPT1aj-hinge-witness-skim.md) | **emit done** — near+mid xlsx (92); human fill → ingest owed |
+| **T1ak** | [STEPT1ak-emergent-medoid-cliff.md](../steps/STEPT1ak-emergent-medoid-cliff.md) | **done** — dual-arm cliff-medoid; auto keep-1; slot cutoff |
+| **T1al** | [STEPT1al-bubble-up-widen.md](../steps/STEPT1al-bubble-up-widen.md) | **done** — empty multi-pocket; year diagnostic; no propose |
+| **T1am** | [STEPT1am-conclusie-slot-mask.md](../steps/STEPT1am-conclusie-slot-mask.md) | **done** — mask; year keep-1; `conclusie_handen` named `Op de Conclusie van` |
+| **T1an** | [STEPT1an-span-cover-iter0.md](../steps/STEPT1an-span-cover-iter0.md) | **done** — iter 0 cover inventory (code+fixture; year owed); no driver |
+| **T1ao** | [STEPT1ao-span-cover-plant-surfaces.md](../steps/STEPT1ao-span-cover-plant-surfaces.md) | **done** — plant surfaces; head-truncate side by side (year filled) |
+| **T1ap** | [STEPT1ap-span-cover-iterate.md](../steps/STEPT1ap-span-cover-iterate.md) | **done** — year U 0.297→0.107; stall n=14 |
+| **T1aq** | [STEPT1aq-bake-span-cover-lefts.md](../steps/STEPT1aq-bake-span-cover-lefts.md) | **done** — baked 4 van lefts + gehoort OCR |
+| **T1ar** | [STEPT1ar-stall-queue-park.md](../steps/STEPT1ar-stall-queue-park.md) | **done** — park name queue (thin 1780); OCR requeste aliases deferred |
+| **T_decision_a** | [STEPT_decision_a-decision-start-inventory.md](../steps/STEPT_decision_a-decision-start-inventory.md) | **done** — decide/null keep-1/keep-1 (year); spine locked |
+| **T_decision_b** | [STEPT_decision_b-decision-start-measure.md](../steps/STEPT_decision_b-decision-start-measure.md) | **done** — 1780 soft gates PASS (decide R 0.65 / null R 0.87) |
+| **T_decision_c** | [STEPT_decision_c-mid-band-inventory.md](../steps/STEPT_decision_c-mid-band-inventory.md) | **done** — mid-band cue-bounded bubble-up; steer name `houdende` |
+| **T_decision_d** | [STEPT_decision_d-bake-houdende.md](../steps/STEPT_decision_d-bake-houdende.md) | **done** — bake named `houdende` (place=mid; no promote) |
+| **T_decision_e** | [STEPT_decision_e-after-decision-inventory.md](../steps/STEPT_decision_e-after-decision-inventory.md) | **done** — year steer → spine left bake |
+| **T_decision_f** | [STEPT_decision_f-bake-spine-lefts.md](../steps/STEPT_decision_f-bake-spine-lefts.md) | **done** — mid+after lefts baked; year remask owed |
+| **T_decision_g** | [STEPT_decision_g-spine-slot-soup.md](../steps/STEPT_decision_g-spine-slot-soup.md) | **done** — fixture+year PASS |
+| **T_decision_h** | [STEPT_decision_h-bake-after-slot-lefts.md](../steps/STEPT_decision_h-bake-after-slot-lefts.md) | **done** — fixture+year PASS |
+| **T_decision_i** | [STEPT_decision_i-bake-dat-dispatch-lefts.md](../steps/STEPT_decision_i-bake-dat-dispatch-lefts.md) | **done** — fixture+year PASS; after slot bake complete |
+| **T_decision_j** | [STEPT_decision_j-dat-parks-skim.md](../steps/STEPT_decision_j-dat-parks-skim.md) | **done** — reviewed; notes only; no bake |
+| **T_decision_k** | [STEPT_decision_k-mits-parks-skim.md](../steps/STEPT_decision_k-mits-parks-skim.md) | **done** — decision×sequel mix; no bake |
+| **T_decision_l** | [STEPT_decision_l-mits-role-skim.md](../steps/STEPT_decision_l-mits-role-skim.md) | **done** — assignment=decision; versoeken defer; no bake |
+| **T_graph_a** | [STEPT_graph_a-hinge-matrix-dag.md](../steps/STEPT_graph_a-hinge-matrix-dag.md) | **done** — peer lexicon + hinge matrix + first DAGs; year smoke n=400; full year owed |
 
 ## Out of scope here
 
