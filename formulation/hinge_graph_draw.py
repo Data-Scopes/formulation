@@ -45,8 +45,10 @@ BAND_AFTER = frozenset(
 NULL_EDGES = frozenset(
     {
         ("missive", "advertentie"),
-        ("advertentie", "waar_op"),
-        ("waar_op", "geen_resolutie"),
+        # STEPT_graph_a2: bare "WAAR op" is a lead-in, no longer waar_op;
+        # the null route now runs advertentie → geen_resolutie directly.
+        ("advertentie", "geen_resolutie"),
+        ("ontfangen", "advertentie"),
         ("geen_resolutie", "END"),
     }
 )

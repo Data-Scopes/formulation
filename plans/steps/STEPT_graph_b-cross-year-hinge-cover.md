@@ -2,7 +2,7 @@
 
 **Goal:** Measure *why* the 1780-built hinge set finds less in earlier years, with the main expected cause up front: **wording variants** — phrasings a human reads as the same formula but a string matcher does not. Split the pre-1705 loss into **(a) wording variants** (same formula, different words/order), **(b) spelling**, **(c) transcription and text-region errors** (HTR, worse for handwritten volumes; resolutions split or merged by region parsing), **(d) genuinely other formulas or forms**. Do this on an *informative* cover that does not let ubiquitous formulas hide the scarce ones. Name candidates; do not mint.
 **Done when:** informative cover defined and reported next to raw cover for all five years; a fair random sample of uncovered/thin resolutions from 1637 and 1680 hand-labelled (a)–(d); spelling-tolerant re-cover measured as the (b) share; NOTES has the split with CIs and a list of wording-variant families for the next step; `PLAN.md` row marked; `data_io.check` clean.
-**Prior:** [`STEPT_graph_a2-hinge-surface-fixes.md`](STEPT_graph_a2-hinge-surface-fixes.md) (must be done first: `Waar op` lead-in, `na voorgaende deliberatie`, print capitals) on [`STEPT_graph_a-hinge-matrix-dag.md`](STEPT_graph_a-hinge-matrix-dag.md); peer quarry [`docs/from-republic-classification.md`](../../docs/from-republic-classification.md); classification Phase 2.6 report `republic-classification/report/15-p2.6-formula-frequency-over-time.md`.
+**Prior:** [`STEPT_graph_a2-hinge-surface-fixes.md`](STEPT_graph_a2-hinge-surface-fixes.md) (must be done first: `Waar op` lead-in, `na voorgaende deliberatie`, print capitals) and [`STEPT_graph_a3-appointment-hinge.md`](STEPT_graph_a3-appointment-hinge.md) (must be done first: appointment wordings) on [`STEPT_graph_a-hinge-matrix-dag.md`](STEPT_graph_a-hinge-matrix-dag.md); peer quarry [`docs/from-republic-classification.md`](../../docs/from-republic-classification.md); classification Phase 2.6 report `republic-classification/report/15-p2.6-formula-frequency-over-time.md`.
 
 ## Starting point (already computed, stem `formula_hinge_sequence_<year>`, k=5)
 
@@ -29,7 +29,7 @@ Classification facts still used: print/hand cannot be separated in ordinaris (ha
 
 ## Constraint (locked)
 
-- Node vocabulary stays the STEPT_graph_a 35-node set as fixed by STEPT_graph_a2. Track-specific wordings (like `na voorgaende deliberatie` in the `Op de Requeste` track) are a main thing to look for. **No** new hinges, **no** surface edits, **no** promotion. Wording families go in NOTES as candidates for the next step.
+- Node vocabulary stays the STEPT_graph_a 35-node set as fixed by STEPT_graph_a2 and STEPT_graph_a3. Track-specific wordings (like `na voorgaende deliberatie` in the `Op de Requeste` track) are a main thing to look for. **No** new hinges, **no** surface edits, **no** promotion. Wording families go in NOTES as candidates for the next step.
 - Spelling tolerance is a **cover mode**, not a vocabulary change; canonical 1780 numbers must reproduce with it off.
 - Per [no-decision-on-few-cases]: class verdicts need tallies with Wilson CIs; < ~15 rows in a class = "seen", not a finding.
 - Pre-1678 dates: `pd.Period(freq="D")` only.
