@@ -1219,3 +1219,39 @@ path = "example_output.jsonl"
 phase = "semi"
 description = "Replace with your semi-structured output"
 parent = "example_input"
+
+# republic-classification release v10_v4 (read-only peer layers; absolute path in data_manifest.local.toml)
+[datasets.classification_decision_matches]
+tier = "warm"
+path = "datasets/republic_classification/republic_classification_v10_v4/p24_forms/formula_pipeline_matches_v2_4_kept.parquet"
+phase = "frozen"
+description = "republic-classification v10_v4 p24 (2.4 v2_4 kept): fuzzy decision-side formula matches per resolution (node_name/level/parent, string, levenshtein_similarity >= 0.85, form/verb); 1,570,878 rows. REPUBLIC-derived model/rule output, not gold. Peer witness only."
+parent = ""
+
+[datasets.classification_proposition_matches]
+tier = "warm"
+path = "datasets/republic_classification/republic_classification_v10_v4/p9_formulas/proposition_formula_matches_v1_3.parquet"
+phase = "frozen"
+description = "republic-classification v10_v4 p9 (9.1 v1_3): fuzzy proposition-side (opener) formula matches per item (node/level/parent, string, levenshtein_similarity, era); 2,091,944 rows. Peer witness only."
+parent = ""
+
+[datasets.classification_templates]
+tier = "warm"
+path = "datasets/republic_classification/republic_classification_v10_v4/p93_templates/templates_v10_r3.parquet"
+phase = "frozen"
+description = "republic-classification v10_v4 p93 (9.3 r3): mined resolution templates per era (template, core, optional positions/tokens, support, held-out support, examples, headline); 1,681 rows. Peer witness for wording families; not our template ids."
+parent = ""
+
+[datasets.classification_proposition_templates]
+tier = "warm"
+path = "datasets/republic_classification/republic_classification_v10_v4/p93_templates/proposition_templates_v10_r3.parquet"
+phase = "frozen"
+description = "republic-classification v10_v4 p93: proposition-to-decision per unit (period/hand/print): modal decision share, entropy, CI, algorithmic flag; 6,218 rows (periods v2)."
+parent = ""
+
+[datasets.classification_item_pd]
+tier = "warm"
+path = "datasets/republic_classification/republic_classification_v10_v4/p93_templates/item_pd_v10_r3.parquet"
+phase = "frozen"
+description = "republic-classification v10_v4 p93: per item proposition P, decision label/formula, period/era, algorithmic flags; 616,892 rows (periods v2)."
+parent = ""

@@ -2,7 +2,7 @@
 
 **Goal:** Measure *why* the 1780-built hinge set finds less in earlier years, with the main expected cause up front: **wording variants** — phrasings a human reads as the same formula but a string matcher does not. Split the pre-1705 loss into **(a) wording variants** (same formula, different words/order), **(b) spelling**, **(c) transcription and text-region errors** (HTR, worse for handwritten volumes; resolutions split or merged by region parsing), **(d) genuinely other formulas or forms**. Do this on an *informative* cover that does not let ubiquitous formulas hide the scarce ones. Name candidates; do not mint.
 **Done when:** informative cover defined and reported next to raw cover for all five years; a fair random sample of uncovered/thin resolutions from 1637 and 1680 hand-labelled (a)–(d); spelling-tolerant re-cover measured as the (b) share; NOTES has the split with CIs and a list of wording-variant families for the next step; `PLAN.md` row marked; `data_io.check` clean.
-**Prior:** [`STEPT_graph_a-hinge-matrix-dag.md`](STEPT_graph_a-hinge-matrix-dag.md); peer quarry [`docs/from-republic-classification.md`](../../docs/from-republic-classification.md); classification Phase 2.6 report `republic-classification/report/15-p2.6-formula-frequency-over-time.md`.
+**Prior:** [`STEPT_graph_a2-hinge-surface-fixes.md`](STEPT_graph_a2-hinge-surface-fixes.md) (must be done first: `Waar op` lead-in, `na voorgaende deliberatie`, print capitals) on [`STEPT_graph_a-hinge-matrix-dag.md`](STEPT_graph_a-hinge-matrix-dag.md); peer quarry [`docs/from-republic-classification.md`](../../docs/from-republic-classification.md); classification Phase 2.6 report `republic-classification/report/15-p2.6-formula-frequency-over-time.md`.
 
 ## Starting point (already computed, stem `formula_hinge_sequence_<year>`, k=5)
 
@@ -29,7 +29,7 @@ Classification facts still used: print/hand cannot be separated in ordinaris (ha
 
 ## Constraint (locked)
 
-- Node vocabulary stays the STEPT_graph_a 35-node set. **No** new hinges, **no** surface edits, **no** promotion. Wording families go in NOTES as candidates for the next step.
+- Node vocabulary stays the STEPT_graph_a 35-node set as fixed by STEPT_graph_a2. Track-specific wordings (like `na voorgaende deliberatie` in the `Op de Requeste` track) are a main thing to look for. **No** new hinges, **no** surface edits, **no** promotion. Wording families go in NOTES as candidates for the next step.
 - Spelling tolerance is a **cover mode**, not a vocabulary change; canonical 1780 numbers must reproduce with it off.
 - Per [no-decision-on-few-cases]: class verdicts need tallies with Wilson CIs; < ~15 rows in a class = "seen", not a finding.
 - Pre-1678 dates: `pd.Period(freq="D")` only.
@@ -41,7 +41,9 @@ Classification facts still used: print/hand cannot be separated in ordinaris (ha
 3. **Spelling-tolerant cover mode** (for the (b) share only): optional `normalise` on text and surfaces — lowercase; `ae→aa`, `goet→goed`, `ende→en`, `-aen→-aan`, `y→ij`, `desen→deezen`, `sijn→zijn`, hyphenation/whitespace. Flag `--tolerant` on `prove_hinge_graph.py`, stem `formula_hinge_sequence_<year>_tolerant`. No second fuzzy stack.
 4. Tests: informative cover on a fixture where every resolution has `goedgevonden` (raw cover high, informative low); sampler deterministic and not first-N; normalise idempotent and 1780 fixture cover unchanged.
 
-Peer matches (`formula_pipeline_matches_v2_kept.parquet`) are **optional** here: register only if the user locates the staged file (path in `data_manifest.local.toml`).
+5. **Peer witnesses (registered 2026-12-02, release `republic_classification_v10_v4`):** `classification_decision_matches` (p24 v2_4), `classification_proposition_matches` (p9 v1_3), `classification_templates` / `classification_proposition_templates` / `classification_item_pd` (p93 r3). Join on `resolution_id`. Add `peer_hinges` + `peer_strings` columns to the gap sample (mapped via the overlap table in `docs/from-republic-classification.md`, unmapped nodes such as `deliberatie_hinge` kept by name) — a reader-independent first pass at `wording` vs `spelling`. Note: classification's p24 has ~3,190 resolutions for 1637 vs our 2,019 — a text-region/segmentation difference to report, not resolve.
+
+First peek (40-row first-N gap samples, so illustrative only): classification matches 9/40 (1637) and 14/40 (1680) of our gap resolutions, with strings such as `Waerop gedelibereert`, `Waer op gedelibereert sijnde`, `goetgevonden ende verstaen` (spelling/joining our exact surfaces miss) and `nae voorgaende deliberatie`, `dat dese Requeste gestelt sal … in handen` (wording variants of `waar_op` / `in_handen`).
 
 ## You do
 

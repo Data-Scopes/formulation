@@ -176,6 +176,7 @@ Survey + dighum shell: done (see pipeline plan). Do not lift the `republic_clean
 | T_decision_k | [STEPT_decision_k-mits-parks-skim.md](plans/steps/STEPT_decision_k-mits-parks-skim.md) | Human skim mits_deesen_slot parks (xlsx) | **done** (mix decision/sequel; no bake) |
 | T_decision_l | [STEPT_decision_l-mits-role-skim.md](plans/steps/STEPT_decision_l-mits-role-skim.md) | Mits role skim: mechanism first; human labels | **done** (assignment=decision; versoeken defer; no bake) |
 | T_graph_a | [STEPT_graph_a-hinge-matrix-dag.md](plans/steps/STEPT_graph_a-hinge-matrix-dag.md) | Peer lexicon → hinge+spine matrix → first DAGs + cover | **done** (fixture PASS; year smoke n=400; full year owed) |
+| T_graph_a2 | [STEPT_graph_a2-hinge-surface-fixes.md](plans/steps/STEPT_graph_a2-hinge-surface-fixes.md) | `Waar op` = shared lead-in (not a hinge); `na voorgaende deliberatie` = 2nd wording of `waar_op` (track marker); print capitals = layout only | not started |
 | T_graph_b | [STEPT_graph_b-cross-year-hinge-cover.md](plans/steps/STEPT_graph_b-cross-year-hinge-cover.md) | Split pre-1705 cover loss on informative cover (ubiquitous hinges discounted): wording / spelling / HTR+region / other formula | not started |
 
 ## Data paths
