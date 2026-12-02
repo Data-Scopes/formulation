@@ -42,10 +42,12 @@ uv run python scripts/export_classification_peer_lexicon.py
 
 ## Overlaps with hinge schema (quick)
 
+Terms: classification's **formulas** (p24/p9 nodes) map to our hinges/spine nodes; its **templates** (p93) are **formula tracks** — ordered formula sequences — and map to routes through our hinge DAG, not to `formula_templates`.
+
 | Formulation | Classification peer |
 |-------------|---------------------|
 | `goedgevonden` | branch `goedgevonden` (+ standalone) |
-| `waar_op` | `gedelibereert_hinge` (`WAAR op gedelibereert…`) |
+| `waar_op` (deliberation only; wordings `waar_op_gedelibereert`, `na_voorgaende_deliberatie`) | `gedelibereert_hinge` (`WAAR op gedelibereert…`) + `deliberatie_hinge` (`na(e) voorgaende deliberatie`; *in deliberatie geleijt* excluded) — STEPT_graph_a2 |
 | `geen_resolutie` | `geen_resolutie_gevallen` |
 | `decision_positive` | `consent`, `committeren`, `geaccordeert` |
 | `decision_negative` | `affgeslagen` (+ Phase 4.1 deny anchors) |
@@ -53,7 +55,7 @@ uv run python scripts/export_classification_peer_lexicon.py
 | `decision_deferred` | `is_opgehouden` (provisional map) |
 | Openers (missive/requeste/…) | Segmenter regex / report 19 — not in 2.4 tree |
 
-Unmapped peer nodes (keep as quarry only): `deliberatie_hinge`, `hebben_gedeputeerden`, `hebben_hoogmogende`, `geresolveert`, `notification_only`.
+Unmapped peer nodes (keep as quarry only): `hebben_gedeputeerden`, `hebben_hoogmogende`, `geresolveert`, `notification_only`.
 
 ## STEPT_graph_a
 

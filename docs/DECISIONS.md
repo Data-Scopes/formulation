@@ -10,6 +10,13 @@ Record durable methodological and architectural decisions here. Keep entries sho
 - **Decision:** What did we decide?
 - **Reason:** Why is this the right tradeoff now?
 
+## 2026-12-02: STEPT_graph_a2 — `waar_op` = deliberation; `na voorgaende deliberatie` a wording; print capitals = layout
+
+- **Context:** In 1780, 32% of `waar_op` hits (750/2,373) were the lead-in of *WAAR op geen resolutie is gevallen*: the bare surface `WAAR op` plus casefolded matching. *IS na voorgaande deliberatie goedgevonden* is the same deliberation formula in other words and was not matched. Sentence-initial capitals (*WAAR*, *IS*, *OP*) occur only in print.
+- **Decision:** (1) `waar_op` means **deliberation only**; bare `Waar op` is a lead-in shared with the null decision, not a hinge and not a node; *Waar op geen resolutie is gevallen* belongs to `geen_resolutie`. (2) `na(e) voorgaende deliberatie` is a **second wording of `waar_op`**, recorded per hit (`waar_op_wording`) because in print it marks the *Op de Requeste* track (1780: 0.88 vs 0.003 for letters); peer `deliberatie_hinge` maps to `waar_op`, *in deliberatie geleijt* excluded. (3) Print capitals are a **print-only layout feature** (`caps_marks`): recorded, never formula evidence, never in cover or hand-vs-print comparisons.
+- **Result:** lead-in edge `waar_op → geen_resolutie` 742 → 2 (1780), `geen_resolutie` unchanged; 1637 deliberation 759 → 1,316, with *nae voorgaende deliberatie* the main wording (678 vs 638) and no track role; path-in-DAG up in every year (1637 0.788 → 0.822). NOTES: [`STEPT_graph_a2`](proofs/multi-template-registry/STEPT_graph_a2-hinge-surface-fixes.md).
+- **Reason:** A hinge is a formula, not a string: a shared lead-in inflates it and an unlisted wording hides it. Keeping the wording per hit keeps the track signal without splitting the formula.
+
 ## 2026-11-06: Park interactive D3 hinge DAG (keep Graphviz)
 
 - **Context:** Colored ortho Graphviz + thickness∝p covers batch report/PDF/notebook skim. Temptation: D3 for hub in/out hover and path highlight.
