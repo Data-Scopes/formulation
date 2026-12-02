@@ -126,3 +126,55 @@ def test_render_ortho_colored_writes_png(tmp_path: Path) -> None:
     assert "png" in written
     assert written["png"].is_file()
     assert written["png"].stat().st_size > 500
+
+
+# --- plain-language one-figure overview -------------------------------------
+
+def _plain_fixture():
+    nodes = [
+        {"node_id": "missive", "role": "hinge"},
+        {"node_id": "waar_op", "role": "hinge"},
+        {"node_id": "goedgevonden", "role": "hinge"},
+        {"node_id": "decision_negative", "role": "hinge"},  # no edges at all
+        {"node_id": "rapport", "role": "hinge"},  # rare: below the cut
+        {"node_id": "spine_houdende", "role": "spine"},
+    ]
+    edges = [
+        {"from_id": "missive", "to_id": "spine_houdende", "n_adjacent": 400, "n_from": 500},
+        {"from_id": "spine_houdende", "to_id": "waar_op", "n_adjacent": 300, "n_from": 400},
+        {"from_id": "waar_op", "to_id": "goedgevonden", "n_adjacent": 600, "n_from": 900},
+        {"from_id": "goedgevonden", "to_id": "END", "n_adjacent": 500, "n_from": 600},
+        {"from_id": "rapport", "to_id": "waar_op", "n_adjacent": 3, "n_from": 3},
+    ]
+    return nodes, edges
+
+
+def test_plain_labels_cover_every_catalog_node():
+    from formulation.hinge_graph_draw import PLAIN_LABELS
+
+    for nid in (
+        "ontfangen missive requeste requeste_op_de advies rapport welkom_sessie advertentie voldoening "
+        "waar_op goedgevonden geen_resolutie decision_positive decision_negative decision_deferred "
+        "in_handen ter_advies"
+    ).split():
+        assert nid in PLAIN_LABELS, nid
+
+
+def test_plain_overview_draws_every_hinge_without_jargon():
+    import re
+
+    from formulation.hinge_graph_draw import build_plain_overview
+
+    nodes, edges = _plain_fixture()
+    g = build_plain_overview(edges, nodes, year=1780, n_total=1000, n_min=30)
+    src = g.source
+    for h in ("missive", "waar_op", "goedgevonden", "decision_negative", "rapport"):
+        assert re.search(rf"^\s*{h} \[", src, re.M), h
+    # rare hinge keeps its (sub-cut) edge
+    assert re.search(r"rapport -> waar_op", src)
+    labels = " ".join(re.findall(r'label=<(.*?)>\s*[,\]]', src, re.S))
+    assert "spine_" not in labels and "_" not in re.sub(r"<[^>]+>", "", labels)
+    xlabels = " ".join(re.findall(r'xlabel="([^"]*)"', src))
+    assert "p=" not in labels + xlabels and "y=" not in labels + xlabels
+    assert "not found in 1780" in src  # decision_negative
+    assert "(50%)" in src  # missive 500 / 1000

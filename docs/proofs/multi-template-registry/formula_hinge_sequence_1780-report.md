@@ -8,6 +8,12 @@
 
 Tables also as Excel: `output/{stem}-report-tables.xlsx` (pandas).
 
+## At a glance
+
+Plain-language figure: every hinge drawn, including rare ones and ones not found this year (`uv run python scripts/draw_plain_hinge_figure.py --year 1780 --n-min 60`).
+
+![The building blocks of a resolution, 1780](../../../output/formula_hinge_sequence_1780-plain.png)
+
 ## Cover
 
 | band | pct |

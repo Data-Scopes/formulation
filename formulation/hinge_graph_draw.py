@@ -692,3 +692,278 @@ def write_report_figures(
         )
     )
     return paths
+
+
+# ---------------------------------------------------------------------------
+# Plain-language single figure (no ids, no p/y): every hinge drawn, however rare.
+# ---------------------------------------------------------------------------
+
+# node_id → (plain English name, Dutch wording as it appears in the text)
+PLAIN_LABELS: dict[str, tuple[str, str]] = {
+    # hinges — opening
+    "ontfangen": ("Received", "Ontfangen"),
+    "missive": ("A letter received", "Ontfangen een missive"),
+    "requeste": ("A petition", "Requeste"),
+    "requeste_op_de": ("On the petition", "Op de Requeste"),
+    "advies": ("Advice read out", "geleesen het Advis"),
+    "rapport": ("Report heard", "gehoord het rapport"),
+    "welkom_sessie": ("Welcome, session opens", "verwelkomt"),
+    # hinges — what it is about
+    "advertentie": ("Giving notice of", "houdende advertentie"),
+    "voldoening": ("In compliance with", "ter voldoening"),
+    # hinges — the decision
+    "waar_op": ("Whereupon, after deliberation", "Waar op gedelibereert"),
+    "goedgevonden": ("Agreed and decided", "goedgevonden en verstaan"),
+    "geen_resolutie": ("No decision taken", "geen resolutie"),
+    # hinges — what follows
+    "decision_positive": ("Granted / approved", "consenteeren, accordeeren"),
+    "decision_negative": ("Refused", "afgewezen, affgeslagen"),
+    "decision_deferred": ("Put on hold", "is opgehouden"),
+    "in_handen": ("Handed over for action", "in handen van"),
+    "ter_advies": ("Sent out for advice", "ter advies"),
+    # connecting phrases
+    "versoeken": ("to request", "versoeken"),
+    "afgewezen": ("refused", "afgewezen"),
+    "spine_houdende": ("containing", "houdende"),
+    "spine_waarbij": ("whereby", "waarbij"),
+    "spine_resolutie_van": ("the resolution of", "resolutie van"),
+    "spine_requeste_van": ("the petition of", "requeste van"),
+    "spine_mits_deesen_te": ("and also to", "mits deesen te"),
+    "spine_dat_copie_voorschreeve": ("that a copy of the aforesaid", "dat copie van de voorschreeve"),
+    "spine_dat_ten": ("that ... to", "dat ten"),
+    "spine_consenteeren_in": ("to consent to", "consenteeren in"),
+    "spine_versoeken_de": ("to request the", "versoeken de"),
+    "spine_lasten_den": ("to order the", "lasten den"),
+    "spine_committeeren": ("to commission", "committeeren"),
+    "spine_eligeeren": ("to elect", "eligeeren"),
+    "spine_requeste_gesonden": ("petition sent to", "requeste gesonden"),
+    "spine_missive_gesteld": ("a letter drawn up", "missive gesteld"),
+    "spine_versoeken": ("request", "versoeken"),
+    "spine_lasten": ("order", "lasten"),
+}
+
+PLAIN_COLUMNS: tuple[tuple[str, str, str, str], ...] = (
+    # band, column title, hinge fill, hinge border
+    ("open", "How it opens", "#DCE9F7", "#2F6DB3"),
+    ("mid", "What it is about", "#E4F2E1", "#3F8A3A"),
+    ("decide", "The decision", "#FBE3C8", "#C46A12"),
+    ("after", "What follows", "#EFE2F4", "#7B3F96"),
+)
+
+PLAIN_CAPTION = (
+    "How a resolution of the States General is put together, {year} ({n_total:,} resolutions). "
+    "Read from left to right. Each box is a fixed phrase the clerks used, with a plain English "
+    "name above the Dutch wording and how often it was found that year; the percentage in brackets "
+    "is that number as a share of all {n_total:,} resolutions. Coloured boxes are the "
+    "hinges: the phrases where a resolution turns, from what came in, to what it was about, to "
+    "what was decided, to what was done next. Grey text is a connecting phrase between them. "
+    "An arrow means one phrase is directly followed by the next; the thicker the arrow, the more "
+    "often that happens, and the busiest arrows carry their count and share. Every hinge is shown "
+    "even when it is rare; a dashed box means the phrase was not found at all in {year}. Common route: a letter is received, its notice is "
+    "read, the States deliberate, and either agree and decide or record that no decision was taken."
+)
+
+
+def _plain_pct(n: int, n_total: int) -> str:
+    pct = 100.0 * n / n_total if n_total else 0.0
+    return f"{pct:.0f}%" if pct >= 1 else f"{pct:.1f}%"
+
+
+def _plain_band(nid: str) -> str:
+    if nid in ("welkom_sessie",):
+        return "open"
+    b = band_for(nid)
+    return b if b in {c[0] for c in PLAIN_COLUMNS} else "after"
+
+
+def _plain_node_label(nid: str, n: int, *, hinge: bool, n_total: int = 0, year: int = 0) -> str:
+    import html
+
+    name, dutch = PLAIN_LABELS.get(nid, (nid.replace("spine_", "").replace("_", " "), ""))
+    count = (f"{n:,}× ({_plain_pct(n, n_total)})" if n_total else f"{n:,}×") if n else f"not found in {year}"
+    size = "11" if hinge else "9"
+    name_html = f"<B>{html.escape(name)}</B>" if hinge else html.escape(name)
+    parts = [f'<FONT POINT-SIZE="{size}">{name_html}</FONT>']
+    if dutch:
+        parts.append(f'<FONT POINT-SIZE="9"><I>{html.escape(dutch)}</I></FONT>')
+    parts.append(f'<FONT POINT-SIZE="8" COLOR="#555555">{count}</FONT>')
+    return "<" + "<BR/>".join(parts) + ">"
+
+
+def _wrap(text: str, width: int) -> list[str]:
+    import textwrap
+
+    return textwrap.wrap(text, width=width)
+
+
+def select_plain_edges(
+    edges: list[dict[str, Any]],
+    hinge_ids: Iterable[str],
+    *,
+    n_min: int = 30,
+) -> list[tuple[str, str, int]]:
+    """Edges with n ≥ n_min, plus each hinge's strongest in- and out-edge."""
+    rows = [
+        (str(e["from_id"]), str(e["to_id"]), int(e.get("n_adjacent") or 0))
+        for e in edges
+        if str(e.get("from_id")) != "EMPTY" and int(e.get("n_adjacent") or 0) > 0
+    ]
+    keep = {(a, b): n for a, b, n in rows if n >= n_min}
+    for h in hinge_ids:
+        outs = [r for r in rows if r[0] == h]
+        ins = [r for r in rows if r[1] == h]
+        for bucket in (outs, ins):
+            if bucket:
+                a, b, n = max(bucket, key=lambda r: r[2])
+                keep[(a, b)] = n
+    return sorted(((a, b, n) for (a, b), n in keep.items()), key=lambda r: -r[2])
+
+
+def build_plain_overview(
+    edges: list[dict[str, Any]],
+    nodes: list[dict[str, Any]],
+    *,
+    year: int,
+    n_total: int,
+    n_min: int = 30,
+    n_labelled: int = 10,
+):
+    """Return a graphviz.Digraph for the plain-language one-figure overview."""
+    import math
+
+    import graphviz
+
+    hinge_ids = [str(r["node_id"]) for r in nodes if str(r.get("role")) == "hinge"]
+    node_n: dict[str, int] = {}
+    for e in edges:
+        a, b = str(e["from_id"]), str(e["to_id"])
+        nf = e.get("n_from")
+        if nf is not None and not (isinstance(nf, float) and math.isnan(nf)):
+            node_n[a] = max(node_n.get(a, 0), int(nf))
+        node_n[b] = max(node_n.get(b, 0), 0)
+    # nodes only ever seen as targets: sum of incoming
+    inc: dict[str, int] = {}
+    for e in edges:
+        inc[str(e["to_id"])] = inc.get(str(e["to_id"]), 0) + int(e.get("n_adjacent") or 0)
+    for nid, n in inc.items():
+        if node_n.get(nid, 0) == 0:
+            node_n[nid] = n
+
+    sel = select_plain_edges(edges, hinge_ids, n_min=n_min)
+    drawn = {a for a, _, _ in sel} | {b for _, b, _ in sel} | set(hinge_ids)
+    n_max = max((n for *_, n in sel), default=1)
+    top = {(a, b) for a, b, _ in sel[:n_labelled]}
+
+    g = graphviz.Digraph(
+        f"plain_{year}",
+        engine="dot",
+        graph_attr={
+            "rankdir": "LR",
+            "splines": "ortho",
+            "nodesep": "0.35",
+            "ranksep": "1.1",
+            "bgcolor": "white",
+            "pad": "0.5",
+            "fontname": "Helvetica",
+            "labelloc": "t",
+            "labeljust": "l",
+            "newrank": "true",
+        },
+        node_attr={"shape": "box", "style": "rounded", "fontname": "Helvetica", "margin": "0.12,0.06"},
+        edge_attr={"fontname": "Helvetica", "fontsize": "9", "arrowsize": "0.6"},
+    )
+    caption_lines = _wrap(PLAIN_CAPTION.format(n_total=n_total, year=year), 170)
+    title = f'<FONT POINT-SIZE="18"><B>The building blocks of a resolution, {year}</B></FONT>'
+
+    hinge_set = set(hinge_ids)
+    col_of = {nid: _plain_band(nid) for nid in drawn}
+    order = {band: i for i, (band, *_rest) in enumerate(PLAIN_COLUMNS)}
+    order["end"] = len(PLAIN_COLUMNS)
+    col_of["END"] = "end"
+    anchors: list[str] = []
+    for band, title_txt, fill, border in PLAIN_COLUMNS:
+        with g.subgraph() as c:
+            c.attr(rank="same")
+            anchor = f"_col_{band}"
+            c.node(anchor, label=f"<<B>{title_txt}</B>>", shape="plaintext", fontsize="14", fontcolor="#333333")
+            anchors.append(anchor)
+            members = sorted(
+                (n for n in drawn if col_of.get(n) == band),
+                key=lambda n: (n not in hinge_set, -node_n.get(n, 0)),
+            )
+            prev = anchor
+            for nid in members:
+                n = node_n.get(nid, 0)
+                if nid in hinge_set:
+                    c.node(
+                        nid,
+                        label=_plain_node_label(nid, n, hinge=True, n_total=n_total, year=year),
+                        style="rounded,filled" + (",dashed" if n == 0 else ""),
+                        fillcolor=fill if n else "white",
+                        color=border,
+                        penwidth="2.2" if n else "1.4",
+                        width="2.4",
+                        height="0.8",
+                    )
+                else:
+                    c.node(nid, label=_plain_node_label(nid, n, hinge=False, n_total=n_total, year=year), shape="plaintext", fontcolor="#777777")
+                # keep column order top→bottom: hinges first, by frequency
+                c.edge(prev, nid, style="invis")
+                prev = nid
+    with g.subgraph() as c:
+        c.attr(rank="same")
+        c.node("_col_end", label="<<B>End</B>>", shape="plaintext", fontsize="14", fontcolor="#333333")
+        c.node("END", label="end of resolution", shape="box", style="rounded,filled", fillcolor="#EEEEEE", color="#999999", fontsize="10")
+        c.edge("_col_end", "END", style="invis")
+    anchors.append("_col_end")
+    for i in range(len(anchors) - 1):
+        g.edge(anchors[i], anchors[i + 1], style="invis", weight="100")
+
+    for a, b, n in sel:
+        if a not in drawn or b not in drawn:
+            continue
+        w = 0.6 + 6.0 * math.sqrt(n / n_max)
+        hinge_edge = a in hinge_set or b in hinge_set
+        same_or_back = order.get(col_of.get(a, ""), 0) >= order.get(col_of.get(b, ""), 0)
+        attrs = {
+            "penwidth": f"{w:.2f}",
+            "color": "#555555" if hinge_edge else "#BBBBBB",
+            "constraint": "false" if same_or_back else "true",
+        }
+        if (a, b) in top:
+            attrs["xlabel"] = f"{n:,}× ({_plain_pct(n, n_total)})"
+        g.edge(a, b, **attrs)
+
+    caption = "".join(
+        f'<TR><TD ALIGN="LEFT"><FONT POINT-SIZE="12">{line}</FONT></TD></TR>' for line in caption_lines
+    )
+    g.attr(
+        label='<<TABLE BORDER="0" CELLSPACING="2" CELLPADDING="1">'
+        f'<TR><TD ALIGN="LEFT">{title}</TD></TR><TR><TD> </TD></TR>{caption}</TABLE>>',
+        labelloc="t",
+        labeljust="l",
+    )
+    return g
+
+
+def render_plain_overview(
+    edges: list[dict[str, Any]],
+    nodes: list[dict[str, Any]],
+    *,
+    year: int,
+    n_total: int,
+    out_stem: Path,
+    n_min: int = 30,
+    formats: tuple[str, ...] = ("svg", "png", "pdf"),
+) -> dict[str, Path]:
+    out_stem = Path(out_stem)
+    out_stem.parent.mkdir(parents=True, exist_ok=True)
+    g = build_plain_overview(edges, nodes, year=year, n_total=n_total, n_min=n_min)
+    written: dict[str, Path] = {}
+    for fmt in formats:
+        g.format = fmt
+        if fmt == "png":
+            g.graph_attr["dpi"] = "150"
+        written[fmt] = Path(g.render(str(out_stem), cleanup=True))
+        g.graph_attr.pop("dpi", None)
+    return written
