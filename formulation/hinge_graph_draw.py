@@ -796,6 +796,27 @@ def _wrap(text: str, width: int) -> list[str]:
     return textwrap.wrap(text, width=width)
 
 
+def plain_node_counts(edges: list[dict[str, Any]]) -> dict[str, int]:
+    """Occurrences per node from a year's matrix edges (``n_from``; targets-only fall back to inflow)."""
+    import math
+
+    node_n: dict[str, int] = {}
+    for e in edges:
+        a, b = str(e["from_id"]), str(e["to_id"])
+        nf = e.get("n_from")
+        if nf is not None and not (isinstance(nf, float) and math.isnan(nf)):
+            node_n[a] = max(node_n.get(a, 0), int(nf))
+        node_n[b] = max(node_n.get(b, 0), 0)
+    # nodes only ever seen as targets: sum of incoming
+    inc: dict[str, int] = {}
+    for e in edges:
+        inc[str(e["to_id"])] = inc.get(str(e["to_id"]), 0) + int(e.get("n_adjacent") or 0)
+    for nid, n in inc.items():
+        if node_n.get(nid, 0) == 0:
+            node_n[nid] = n
+    return node_n
+
+
 def select_plain_edges(
     edges: list[dict[str, Any]],
     hinge_ids: Iterable[str],
@@ -834,20 +855,7 @@ def build_plain_overview(
     import graphviz
 
     hinge_ids = [str(r["node_id"]) for r in nodes if str(r.get("role")) == "hinge"]
-    node_n: dict[str, int] = {}
-    for e in edges:
-        a, b = str(e["from_id"]), str(e["to_id"])
-        nf = e.get("n_from")
-        if nf is not None and not (isinstance(nf, float) and math.isnan(nf)):
-            node_n[a] = max(node_n.get(a, 0), int(nf))
-        node_n[b] = max(node_n.get(b, 0), 0)
-    # nodes only ever seen as targets: sum of incoming
-    inc: dict[str, int] = {}
-    for e in edges:
-        inc[str(e["to_id"])] = inc.get(str(e["to_id"]), 0) + int(e.get("n_adjacent") or 0)
-    for nid, n in inc.items():
-        if node_n.get(nid, 0) == 0:
-            node_n[nid] = n
+    node_n = plain_node_counts(edges)
 
     sel = select_plain_edges(edges, hinge_ids, n_min=n_min)
     drawn = {a for a, _, _ in sel} | {b for _, b, _ in sel} | set(hinge_ids)
