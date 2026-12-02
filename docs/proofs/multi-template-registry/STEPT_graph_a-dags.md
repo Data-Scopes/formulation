@@ -6,6 +6,22 @@
 **NOTES:** [`STEPT_graph_a-hinge-matrix-dag.md`](STEPT_graph_a-hinge-matrix-dag.md).  
 **Workbook:** `formula_hinge_sequence_xlsx` sheet `dag_edges`.
 
+**Seam diagrams (generated, three levels):**
+
+| File | Level |
+|------|--------|
+| `…-waar-op-after.svg` | **Skim** — pinned decide→after (~10 edges) |
+| `…-waar-op-after-medium.svg` | **Medium** — capped BFS from `waar_op`, no mid/open loops |
+| `…-waar-op-after-detail.svg` | **Detail** — full forward reachability (LR) |
+
+Regen with `--report`:
+
+```bash
+uv run python scripts/prove_hinge_graph.py --year 1780 --stem formula_hinge_sequence_1780 --report --no-canonical
+```
+
+Same figure in `output/formula_hinge_sequence_<year>-report.html` (“Decide seam DAG”).
+
 ## How to read edge labels
 
 | Symbol | Meaning |

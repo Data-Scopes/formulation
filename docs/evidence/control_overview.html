@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulation control overview</title>
+<style>
+:root { color-scheme: light;
+  --surface:#fcfcfb; --card:#ffffff; --border:#e4e3df; --text:#0b0b0b; --text2:#52514e; --muted:#8a8984;
+  --grid:#ecebe7; --s1:#2a78d6; --s2:#eb6834; --s3:#8a8984; --s4:#d4d3cf; --accent:#2a78d6;
+  --good:#0c8a0c; --warn:#b86e00; --serious:#c2410c; --neutral:#8a8984; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark;
+  --surface:#1a1a19; --card:#222220; --border:#383835; --text:#f0efec; --text2:#c3c2b7; --muted:#8f8e86;
+  --grid:#2c2c2a; --s1:#3987e5; --s2:#d95926; --s3:#8f8e86; --s4:#454440; --accent:#3987e5;
+  --good:#3fb93f; --warn:#e3a02f; --serious:#f07a45; --neutral:#8f8e86; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--surface); color:var(--text); font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 48px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:0 0 10px; }
+.sub { color:var(--text2); margin:0 0 16px; }
+a { color:var(--accent); }
+.where a { overflow-wrap:anywhere; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:16px; margin-bottom:14px; }
+.cols { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:14px; }
+@media (max-width:820px) { .cols { grid-template-columns:1fr; } }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:14px; }
+.tile { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 14px; }
+.tile .k { color:var(--text2); font-size:12px; } .tile .v { font-size:26px; font-weight:600; }
+.tile .was { color:var(--muted); font-size:12px; }
+ul.wait { list-style:none; margin:0; padding:0; }
+ul.wait li { padding:8px 0 8px 26px; border-bottom:1px solid var(--border); position:relative; }
+ul.wait li::before { content:"☐"; position:absolute; left:2px; top:7px; color:var(--serious); font-size:15px; }
+ul.wait li b { display:block; font-weight:600; }
+.det { color:var(--text2); font-size:12px; margin-right:8px; } .where { font-size:12px; }
+ol.flow { list-style:none; margin:0; padding:0; }
+.stage { display:flex; gap:12px; position:relative; padding-bottom:14px; }
+.stage:not(:last-child)::after { content:""; position:absolute; left:14px; top:30px; bottom:0; width:2px; background:var(--border); }
+.num { flex:0 0 30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-weight:600; font-size:13px; background:var(--surface); border:2px solid var(--neutral); color:var(--text); z-index:1; }
+.stage.done .num { border-color:var(--good); } .stage.working .num { border-color:var(--accent); }
+.stage.question .num { border-color:var(--warn); }
+.body { flex:1; min-width:0; } .body p { margin:3px 0; color:var(--text2); }
+.body .head { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.body .issue { color:var(--text); border-left:3px solid var(--warn); padding-left:8px; }
+.badge { font-size:11px; padding:1px 7px; border-radius:10px; border:1px solid currentColor; white-space:nowrap; }
+.badge.done { color:var(--good); } .badge.working { color:var(--accent); } .badge.question { color:var(--warn); }
+.badge.parked, .badge.out { color:var(--neutral); }
+main > svg, .card > svg, svg[viewBox] { width:100%; height:auto; display:block; }
+.dag-fig { margin:12px 0; overflow-x:auto; }
+.dag-fig svg { max-width:100%; height:auto; display:block; border:1px solid var(--border); border-radius:6px; background:#fff; }
+.dag-fig figcaption { color:var(--text2); font-size:12px; margin-bottom:6px; }
+details.dag-trunk { border:1px solid var(--border); border-radius:6px; padding:8px 12px; margin:8px 0; }
+details.dag-trunk summary { cursor:pointer; font-weight:600; }
+details.dag-trunk pre.mermaid { margin:10px 0 4px; white-space:pre-wrap; font-size:12px; color:var(--text2); }
+.bar.s1 { fill:var(--s1); } .bar.s2 { fill:var(--s2); } .bar.s3 { fill:var(--s3); } .bar.s4 { fill:var(--s4); }
+.axis { fill:var(--text2); font-size:11px; }
+.legend { display:flex; gap:12px; color:var(--text2); font-size:12px; margin-top:6px; flex-wrap:wrap; }
+.sw { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+table { border-collapse:collapse; width:100%; font-size:12px; }
+th, td { text-align:left; padding:5px 6px; border-bottom:1px solid var(--border); vertical-align:top; }
+.log td:first-child { white-space:nowrap; color:var(--text2); }
+code { font-size:12px; }
+</style></head><body><main>
+<h1>Formulation — control overview</h1>
+<p class="sub">Templated administrative language in States-General resolutions. Generated 30 Nov 2026 by
+<code>scripts/control_overview_html.py</code> · branch <code>main</code> · last commit <code>945e75c, 06 Nov</code>.
+Checklist: <a href="../../PLAN.md">PLAN.md</a> · principles: <a href="../../docs/PRINCIPLES.md">PRINCIPLES.md</a> ·
+regen: <code>uv run python scripts/control_overview_html.py</code></p>
+
+<div class="tiles">
+ <div class="tile"><div class="k">Waiting on you</div><div class="v">5</div><div class="was">open items</div></div>
+ <div class="tile"><div class="k">Blueprint templates</div><div class="v">6</div><div class="was">14 registry rows</div></div>
+ <div class="tile"><div class="k">Opener queue</div><div class="v">18</div><div class="was">pending · 24 total (blueprint 6, named 17, pocket 1)</div></div>
+ <div class="tile"><div class="k">Hinge skim</div><div class="v">1/92</div><div class="was">human_keep filled</div></div>
+ <div class="tile"><div class="k">Hinge DAG</div><div class="v">96%</div><div class="was">year 1780 · path-in-DAG</div></div>
+ <div class="tile"><div class="k">Span-cover uncovered</div><div class="v">11%</div><div class="was">1780 plant · stall 14</div></div>
+</div>
+
+<div class="card"><h2>Tracks (milestones)</h2>
+<svg viewBox="0 0 560 56" role="img" aria-label="Milestone tracks"><rect class="bar s1" x="2.0" y="8" width="76.0" height="32" rx="4"><title>R1 aanstelling: done</title></rect><text class="axis" x="40.0" y="52" text-anchor="middle">R1</text><rect class="bar s4" x="82.0" y="8" width="76.0" height="32" rx="4"><title>R2 pre-1705: out</title></rect><text class="axis" x="120.0" y="52" text-anchor="middle">R2</text><rect class="bar s3" x="162.0" y="8" width="76.0" height="32" rx="4"><title>L1 missive: parked</title></rect><text class="axis" x="200.0" y="52" text-anchor="middle">L1</text><rect class="bar s1" x="242.0" y="8" width="76.0" height="32" rx="4"><title>S1 boundaries: done</title></rect><text class="axis" x="280.0" y="52" text-anchor="middle">S1</text><rect class="bar s3" x="322.0" y="8" width="76.0" height="32" rx="4"><title>M1 FormulaSearch: parked</title></rect><text class="axis" x="360.0" y="52" text-anchor="middle">M1</text><rect class="bar s1" x="402.0" y="8" width="76.0" height="32" rx="4"><title>T0 typology profile: done</title></rect><text class="axis" x="440.0" y="52" text-anchor="middle">T0</text><rect class="bar s2" x="482.0" y="8" width="76.0" height="32" rx="4"><title>T1 unknown-first: working</title></rect><text class="axis" x="520.0" y="52" text-anchor="middle">T1</text></svg>
+<div class="legend">
+ <span><span class="sw" style="background:var(--s1)"></span>done</span>
+ <span><span class="sw" style="background:var(--s2)"></span>active</span>
+ <span><span class="sw" style="background:var(--s3)"></span>parked</span>
+ <span><span class="sw" style="background:var(--s4)"></span>deferred</span>
+</div></div>
+
+<div class="card" id="dags"><h2>Composition DAGs</h2>
+<p class="sub">Hinge + spine P(next|current) after <code>prove_hinge_graph</code>. Top figure: <strong>waar_op</strong> forward only;
+second figure: full year composition. Edge labels = row-conditional <strong>p</strong> (<a href="../../docs/proofs/multi-template-registry/STEPT_graph_a-dags.md">docs/proofs/multi-template-registry/STEPT_graph_a-dags.md</a>).</p>
+<p class="sub">path in DAG 96.5% · ≥2 hinge hits 96.5%. Full per-year HTML: <a href="../../output/formula_hinge_sequence_1637-report.html">1637</a> · <a href="../../output/formula_hinge_sequence_1680-report.html">1680</a> · <a href="../../output/formula_hinge_sequence_1720-report.html">1720</a> · <a href="../../output/formula_hinge_sequence_1750-report.html">1750</a> · <a href="../../output/formula_hinge_sequence_1780-report.html"><strong>1780</strong></a>.</p>
+<figure class="dag-fig"><figcaption>1780 · decide seam skim (&lt;code&gt;waar_op&lt;/code&gt; → after)</figcaption><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 12.2.1 (20241206.2353)
+ -->
+<!-- Title: formula_hinge_sequence_1780&#45;waar&#45;op&#45;after Pages: 1 -->
+<svg width="627pt" height="486pt"
+ viewBox="0.00 0.00 626.60 485.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 456.8)">
+<title>formula_hinge_sequence_1780&#45;waar&#45;op&#45;after</title>
+<polygon fill="white" stroke="none" points="-28.8,28.8 -28.8,-456.8 597.8,-456.8 597.8,28.8 -28.8,28.8"/>
+<g id="clust1" class="cluster">
+<title>cluster_open</title>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_mid</title>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_decide</title>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_after</title>
+</g>
+<g id="clust5" class="cluster">
+<title>cluster_end</title>
+</g>
+<!-- _rank_open -->
+<g id="node1" class="node">
+<title>_rank_open</title>
+<text text-anchor="middle" x="170" y="-390.32" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#666666">OPEN</text>
+</g>
+<!-- _rank_mid -->
+<g id="node2" class="node">
+<title>_rank_mid</title>
+<text text-anchor="middle" x="170" y="-300.32" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#666666">MID</text>
+</g>
+<!-- _rank_open&#45;&gt;_rank_mid -->
+<!-- _rank_decide -->
+<g id="node3" class="node">
+<title>_rank_decide</title>
+<text text-anchor="middle" x="170" y="-210.32" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#666666">DECIDE</text>
+</g>
+<!-- _rank_mid&#45;&gt;_rank_decide -->
+<!-- _rank_after -->
+<g id="node7" class="node">
+<title>_rank_after</title>
+<text text-anchor="middle" x="526" y="-120.33" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#666666">AFTER</text>
+</g>
+<!-- _rank_decide&#45;&gt;_rank_after -->
+<!-- geen_resolutie -->
+<g id="node4" class="node">
+<title>geen_resolutie</title>
+<path fill="#fadbd8" stroke="#c0392b" stroke-width="1.4" d="M81.7,-142C81.7,-142 28.3,-142 28.3,-142 22.3,-142 16.3,-136 16.3,-130 16.3,-130 16.3,-118 16.3,-118 16.3,-112 22.3,-106 28.3,-106 28.3,-106 81.7,-106 81.7,-106 87.7,-106 93.7,-112 93.7,-118 93.7,-118 93.7,-130 93.7,-130 93.7,-136 87.7,-142 81.7,-142"/>
+<text text-anchor="middle" x="55" y="-120.12" font-family="Helvetica,sans-Serif" font-size="10.00">geen_resolutie</text>
+</g>
+<!-- END -->
+<g id="node12" class="node">
+<title>END</title>
+<path fill="#d4e6f1" stroke="#2471a3" stroke-width="1.4" d="M462,-52C462,-52 432,-52 432,-52 426,-52 420,-46 420,-40 420,-40 420,-28 420,-28 420,-22 426,-16 432,-16 432,-16 462,-16 462,-16 468,-16 474,-22 474,-28 474,-28 474,-40 474,-40 474,-46 468,-52 462,-52"/>
+<text text-anchor="middle" x="447" y="-30.12" font-family="Helvetica,sans-Serif" font-size="10.00">END</text>
+</g>
+<!-- geen_resolutie&#45;&gt;END -->
+<g id="edge9" class="edge">
+<title>geen_resolutie&#45;&gt;END</title>
+<path fill="none" stroke="#c0392b" stroke-width="3.79" d="M55,-105.94C55,-76.89 55,-23 55,-23 55,-23 406.51,-23 406.51,-23"/>
+<polygon fill="#c0392b" stroke="#c0392b" stroke-width="3.79" points="406.51,-25.63 414.01,-23 406.51,-20.38 406.51,-25.63"/>
+<text text-anchor="middle" x="181.41" y="-24.4" font-family="Helvetica,sans-Serif" font-size="8.00">66%</text>
+</g>
+<!-- goedgevonden -->
+<g id="node5" class="node">
+<title>goedgevonden</title>
+<path fill="#d4e6f1" stroke="#2471a3" stroke-width="1.4" d="M183.7,-142C183.7,-142 130.3,-142 130.3,-142 124.3,-142 118.3,-136 118.3,-130 118.3,-130 118.3,-118 118.3,-118 118.3,-112 124.3,-106 130.3,-106 130.3,-106 183.7,-106 183.7,-106 189.7,-106 195.7,-112 195.7,-118 195.7,-118 195.7,-130 195.7,-130 195.7,-136 189.7,-142 183.7,-142"/>
+<text text-anchor="middle" x="157" y="-120.12" font-family="Helvetica,sans-Serif" font-size="10.00">goedgevonden</text>
+</g>
+<!-- decision_positive -->
+<g id="node8" class="node">
+<title>decision_positive</title>
+<path fill="#e8daef" stroke="#7d3c98" stroke-width="1.4" d="M461.7,-142C461.7,-142 396.3,-142 396.3,-142 390.3,-142 384.3,-136 384.3,-130 384.3,-130 384.3,-118 384.3,-118 384.3,-112 390.3,-106 396.3,-106 396.3,-106 461.7,-106 461.7,-106 467.7,-106 473.7,-112 473.7,-118 473.7,-118 473.7,-130 473.7,-130 473.7,-136 467.7,-142 461.7,-142"/>
+<text text-anchor="middle" x="429" y="-120.12" font-family="Helvetica,sans-Serif" font-size="10.00">decision_positive</text>
+</g>
+<!-- goedgevonden&#45;&gt;decision_positive -->
+<g id="edge7" class="edge">
+<title>goedgevonden&#45;&gt;decision_positive</title>
+<path fill="none" stroke="#7d3c98" stroke-width="2.35" d="M169.9,-105.7C169.9,-93.24 169.9,-79 169.9,-79 169.9,-79 402.15,-79 402.15,-79 402.15,-79 402.15,-96.84 402.15,-96.84"/>
+<polygon fill="#7d3c98" stroke="#7d3c98" stroke-width="2.35" points="400.3,-96.84 402.15,-102.14 404.01,-96.84 400.3,-96.84"/>
+<text text-anchor="middle" x="273.72" y="-80.4" font-family="Helvetica,sans-Serif" font-size="8.00">19%</text>
+</g>
+<!-- in_handen -->
+<g id="node9" class="node">
+<title>in_handen</title>
+<path fill="#e8daef" stroke="#7d3c98" stroke-width="1.4" d="M347.32,-142C347.32,-142 312.68,-142 312.68,-142 306.68,-142 300.68,-136 300.68,-130 300.68,-130 300.68,-118 300.68,-118 300.68,-112 306.68,-106 312.68,-106 312.68,-106 347.32,-106 347.32,-106 353.32,-106 359.32,-112 359.32,-118 359.32,-118 359.32,-130 359.32,-130 359.32,-136 353.32,-142 347.32,-142"/>
+<text text-anchor="middle" x="330" y="-120.12" font-family="Helvetica,sans-Serif" font-size="10.00">in_handen</text>
+</g>
+<!-- goedgevonden&#45;&gt;in_handen -->
+<g id="edge8" class="edge">
+<title>goedgevonden&#45;&gt;in_handen</title>
+<path fill="none" stroke="#7d3c98" stroke-width="2.22" d="M169.35,-142.3C169.35,-154.76 169.35,-169 169.35,-169 169.35,-169 330,-169 330,-169 330,-169 330,-150.86 330,-150.86"/>
+<polygon fill="#7d3c98" stroke="#7d3c98" stroke-width="2.22" points="331.82,-150.86 330,-145.66 328.18,-150.86 331.82,-150.86"/>
+<text text-anchor="middle" x="237.52" y="-170.4" font-family="Helvetica,sans-Serif" font-size="8.00">16%</text>
+</g>
+<!-- spine_dat_ten -->
+<g id="node10" class="node">
+<title>spine_dat_ten</title>
+<path fill="#e8daef" stroke="#7d3c98" stroke-width="1.4" d="M263.45,-142C263.45,-142 232.55,-142 232.55,-142 226.55,-142 220.55,-136 220.55,-130 220.55,-130 220.55,-118 220.55,-118 220.55,-112 226.55,-106 232.55,-106 232.55,-106 263.45,-106 263.45,-106 269.45,-106 275.45,-112 275.45,-118 275.45,-118 275.45,-130 275.45,-130 275.45,-136 269.45,-142 263.45,-142"/>
+<text text-anchor="middle" x="248" y="-120.12" font-family="Helvetica,sans-Serif" font-size="10.00">s:dat_ten</text>
+</g>
+<!-- goedgevonden&#45;&gt;spine_dat_ten -->
+<g id="edge12" class="edge">
+<title>goedgevonden&#45;&gt;spine_dat_ten</title>
+<path fill="none" stroke="#7d3c98" stroke-width="1.15" d="M196.12,-124C196.12,-124 213.93,-124 213.93,-124"/>
+<polygon fill="#7d3c98" stroke="#7d3c98" stroke-width="1.15" points="213.93,-125.58 218.43,-124 213.93,-122.43 213.93,-125.58"/>
+<text text-anchor="middle" x="210.65" y="-125.4" font-family="Helvetica,sans-Serif" font-size="8.00">1%</text>
+</g>
+<!-- goedgevonden&#45;&gt;END -->
+<g id="edge5" class="edge">
+<title>goedgevonden&#45;&gt;END</title>
+<path fill="none" stroke="#2471a3" stroke-width="3.16" d="M144.1,-105.76C144.1,-80.52 144.1,-38 144.1,-38 144.1,-38 408.4,-38 408.4,-38"/>
+<polygon fill="#2471a3" stroke="#2471a3" stroke-width="3.16" points="408.4,-40.24 414.8,-38 408.4,-35.76 408.4,-40.24"/>
+<text text-anchor="middle" x="234.5" y="-39.4" font-family="Helvetica,sans-Serif" font-size="8.00">42%</text>
+</g>
+<!-- waar_op -->
+<g id="node6" class="node">
+<title>waar_op</title>
+<path fill="#d4e6f1" stroke="#2471a3" stroke-width="1.4" d="M106,-232C106,-232 76,-232 76,-232 70,-232 64,-226 64,-220 64,-220 64,-208 64,-208 64,-202 70,-196 76,-196 76,-196 106,-196 106,-196 112,-196 118,-202 118,-208 118,-208 118,-220 118,-220 118,-226 112,-232 106,-232"/>
+<text text-anchor="middle" x="91" y="-210.12" font-family="Helvetica,sans-Serif" font-size="10.00">waar_op</text>
+</g>
+<!-- waar_op&#45;&gt;geen_resolutie -->
+<g id="edge11" class="edge">
+<title>waar_op&#45;&gt;geen_resolutie</title>
+<path fill="none" stroke="#c0392b" stroke-width="1.22" d="M78.85,-195.79C78.85,-195.79 78.85,-148.94 78.85,-148.94"/>
+<polygon fill="#c0392b" stroke="#c0392b" stroke-width="1.22" points="80.46,-148.94 78.85,-144.34 77.24,-148.94 80.46,-148.94"/>
+<text text-anchor="middle" x="73.22" y="-173.76" font-family="Helvetica,sans-Serif" font-size="8.00">2%</text>
+</g>
+<!-- waar_op&#45;&gt;goedgevonden -->
+<g id="edge6" class="edge">
+<title>waar_op&#45;&gt;goedgevonden</title>
+<path fill="none" stroke="#2471a3" stroke-width="3.58" d="M109.9,-195.79C109.9,-169.49 109.9,-124 109.9,-124 109.9,-124 110.72,-124 110.72,-124"/>
+<polygon fill="#2471a3" stroke="#2471a3" stroke-width="3.58" points="105.59,-126.49 112.69,-124 105.59,-121.52 105.59,-126.49"/>
+<text text-anchor="middle" x="102.03" y="-160.88" font-family="Helvetica,sans-Serif" font-size="8.00">57%</text>
+</g>
+<!-- waar_op&#45;&gt;END -->
+<g id="edge10" class="edge">
+<title>waar_op&#45;&gt;END</title>
+<path fill="none" stroke="#aaaaaa" stroke-width="2.4" d="M101.8,-195.68C101.8,-149.14 101.8,-30 101.8,-30 101.8,-30 410.39,-30 410.39,-30"/>
+<polygon fill="#aaaaaa" stroke="#aaaaaa" stroke-width="2.4" points="410.39,-31.96 415.99,-30 410.39,-28.04 410.39,-31.96"/>
+<text text-anchor="middle" x="165.38" y="-31.4" font-family="Helvetica,sans-Serif" font-size="8.00">24%</text>
+</g>
+<!-- _rank_end -->
+<g id="node11" class="node">
+<title>_rank_end</title>
+<text text-anchor="middle" x="526" y="-30.32" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#666666">END</text>
+</g>
+<!-- _rank_after&#45;&gt;_rank_end -->
+<!-- spine_dat_ten&#45;&gt;END -->
+<g id="edge13" class="edge">
+<title>spine_dat_ten&#45;&gt;END</title>
+<path fill="none" stroke="#7d3c98" stroke-width="2.8" d="M248,-105.68C248,-82.34 248,-45 248,-45 248,-45 409.61,-45 409.61,-45"/>
+<polygon fill="#7d3c98" stroke="#7d3c98" stroke-width="2.8" points="409.61,-47.07 415.51,-45 409.61,-42.94 409.61,-47.07"/>
+<text text-anchor="middle" x="290.59" y="-46.4" font-family="Helvetica,sans-Serif" font-size="8.00">30%</text>
+</g>
+</g>
+</svg>
+</figure>
+<figure class="dag-fig"><figcaption>1780 · decide seam medium (more arms, no mid/open loops)</figcaption><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 12.2.1 (20241206.2353)
+ -->
+<!-- Title: formula_hinge_sequence_1780&#45;waar&#45;op&#45;after&#45;medium Pages: 1 -->
+<svg width="708pt" height="666pt"
+ viewBox="0.00 0.00 707.60 665.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 636.8)">
+<title>formula_hinge_sequence_1780&#45;waar&#45;op&#45;after&#45;medium</title>
+<polygon fill="white" stroke="none" points="-28.8,28.8 -28.8,-636.8 678.8,-636.8 678.8,28.8 -28.8,28.8"/>
+<g id="clust1" class="cluster">
+<title>cluster_open</title>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_mid</title>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_decide</title>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_after</title>
+</g>
+<g id="clust5" class="cluster">
+<title>cluster_end</title>
+</g>
+<!-- _rank_open -->
+<g id="node1" class="node">
+<title>_rank_open</title>
+<text text-anchor="middle" x="607" y="-570.33" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#666666">OPEN</text>
+</g>
+<!-- _rank_mid -->
+<g id="node2" class="node">
+<title>_rank_mid</title>
+<text text-anchor="middle" x="607" y="-480.32" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#666666">MID</text>
+</g>
+<!-- _rank_open&#45;&gt;_rank_mid -->
+<!-- _rank_decide -->
+<g id="node3" class="node">
+<title>_rank_decide</title>
+<text text-anchor="middle" x="607" y="-390.32" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#666666">DECIDE</text>
+</g>
+<!-- _rank_mid&#45;&gt;_rank_decide -->
+<!-- _rank_after -->
+<g id="node7" class="node">
+<title>_rank_after</title>
+<text text-anchor="middle" x="607" y="-120.33" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#666666">AFTER</text>
+</g>
+<!-- _rank_decide&#45;&gt;_rank_after -->
+<!-- geen_resolutie -->
+<g id="node4" class="node">
+<title>geen_resolutie</title>
+<path fill="#fadbd8" stroke="#c0392b" stroke-width="1.4" d="M325.7,-322C325.7,-322 272.3,-322 272.3,-322 266.3,-322 260.3,-316 260.3,-310 260.3,-310 260.3,-298 260.3,-298 260.3,-292 266.3,-286 272.3,-286 272.3,-286 325.7,-286 325.7,-286 331.7,-286 337.7,-292 337.7,-298 337.7,-298 337.7,-310 337.7,-310 337.7,-316 331.7,-322 325.7,-322"/>
+<text text-anchor="middle" x="299" y="-300.12" font-family="Helvetica,sans-Serif" font-size="10.00">geen_resolutie</text>
+</g>
+<!-- goedgevonden -->
+<g id="node5" class="node">
+<title>goedgevonden</title>
+<path fill="#d4e6f1" stroke="#2471a3" stroke-width="1.4" d="M352.7,-232C352.7,-232 299.3,-232 299.3,-232 293.3,-232 287.3,-226 287.3,-220 287.3,-220 287.3,-208 287.3,-208 287.3,-202 293.3,-196 299.3,-196 299.3,-196 352.7,-196 352.7,-196 358.7,-196 364.7,-202 364.7,-208 364.7,-208 364.7,-220 364.7,-220 364.7,-226 358.7,-232 352.7,-232"/>
+<text text-anchor="middle" x="326" y="-210.12" font-family="Helvetica,sans-Serif" font-size="10.00">goedgevonden</text>
+</g>
+<!-- geen_resolutie&#45;&gt;goedgevonden -->
+<g id="edge11" class="edge">
+<title>geen_resolutie&#45;&gt;goedgevonden</title>
+<path fill="none" stroke="#aaaaaa" stroke-width="1.95" d="M312.5,-285.79C312.5,-285.79 312.5,-240.45 312.5,-240.45"/>
+<polygon fill="#aaaaaa" stroke="#aaaaaa" stroke-width="1.95" points="314.25,-240.45 312.5,-235.45 310.75,-240.45 314.25,-240.45"/>
+<text text-anchor="middle" x="304.62" y="-264.52" font-family="Helvetica,sans-Serif" font-size="8.00">11%</text>
+</g>
+<!-- END -->
+<g id="node14" class="node">
+<title>END</title>
+<path fill="#d4e6f1" stroke="#2471a3" stroke-width="1.4" d="M543,-52C543,-52 513,-52 513,-52 507,-52 501,-46 501,-40 501,-40 501,-28 501,-28 501,-22 507,-16 513,-16 513,-16 543,-16 543,-16 549,-16 555,-22 555,-28 555,-28 555,-40 555,-40 555,-46 549,-52 543,-52"/>
+<text text-anchor="middle" x="528" y="-30.12" font-family="Helvetica,sans-Serif" font-size="10.00">END</text>
+</g>
+<!-- geen_resolutie&#45;&gt;END -->
+<g id="edge9" class="edge">
+<title>geen_resolutie&#45;&gt;END</title>
+<path fill="none" stroke="#c0392b" stroke-width="3.79" d="M338.15,-298C354.21,-298 369.1,-298 369.1,-298 369.1,-298 369.1,-34 369.1,-34 369.1,-34 487.45,-34 487.45,-34"/>
+<polygon fill="#c0392b" stroke="#c0392b" stroke-width="3.79" points="487.45,-36.63 494.95,-34 487.45,-31.38 487.45,-36.63"/>
+<text text-anchor="middle" x="373.04" y="-114.7" font-family="Helvetica,sans-Serif" font-size="8.00">66%</text>
+</g>
+<!-- decision_deferred -->
+<g id="node8" class="node">
+<title>decision_deferred</title>
+<path fill="white" stroke="#333333" d="M345.45,-142C345.45,-142 278.55,-142 278.55,-142 272.55,-142 266.55,-136 266.55,-130 266.55,-130 266.55,-118 266.55,-118 266.55,-112 272.55,-106 278.55,-106 278.55,-106 345.45,-106 345.45,-106 351.45,-106 357.45,-112 357.45,-118 357.45,-118 357.45,-130 357.45,-130 357.45,-136 351.45,-142 345.45,-142"/>
+<text text-anchor="middle" x="312" y="-120.12" font-family="Helvetica,sans-Serif" font-size="10.00">decision_deferred</text>
+</g>
+<!-- goedgevonden&#45;&gt;decision_deferred -->
+<g id="edge17" class="edge">
+<title>goedgevonden&#45;&gt;decision_deferred</title>
+<path fill="none" stroke="#aaaaaa" stroke-width="1.09" d="M322.38,-195.79C322.38,-195.79 322.38,-148.64 322.38,-148.64"/>
+<polygon fill="#aaaaaa" stroke="#aaaaaa" stroke-width="1.09" points="323.95,-148.64 322.38,-144.14 320.8,-148.64 323.95,-148.64"/>
+<text text-anchor="middle" x="316.75" y="-173.62" font-family="Helvetica,sans-Serif" font-size="8.00">1%</text>
+</g>
+<!-- decision_negative -->
+<g id="node9" class="node">
+<title>decision_negative</title>
+<path fill="white" stroke="#333333" d="M229.2,-142C229.2,-142 160.8,-142 160.8,-142 154.8,-142 148.8,-136 148.8,-130 148.8,-130 148.8,-118 148.8,-118 148.8,-112 154.8,-106 160.8,-106 160.8,-106 229.2,-106 229.2,-106 235.2,-106 241.2,-112 241.2,-118 241.2,-118 241.2,-130 241.2,-130 241.2,-136 235.2,-142 229.2,-142"/>
+<text text-anchor="middle" x="195" y="-120.12" font-family="Helvetica,sans-Serif" font-size="10.00">decision_negative</text>
+</g>
+<!-- goedgevonden&#45;&gt;decision_negative -->
+<g id="edge15" class="edge">
+<title>goedgevonden&#45;&gt;decision_negative</title>
+<path fill="none" stroke="#aaaaaa" stroke-width="1.13" d="M287.05,-208C248.44,-208 195,-208 195,-208 195,-208 195,-148.54 195,-148.54"/>
+<polygon fill="#aaaaaa" stroke="#aaaaaa" stroke-width="1.13" points="196.61,-148.54 195,-143.94 193.39,-148.54 196.61,-148.54"/>
+<text text-anchor="middle" x="205.67" y="-209.4" font-family="Helvetica,sans-Serif" font-size="8.00">1%</text>
+</g>
+<!-- decision_positive -->
+<g id="node10" class="node">
+<title>decision_positive</title>
+<path fill="#e8daef" stroke="#7d3c98" stroke-width="1.4" d="M459.7,-142C459.7,-142 394.3,-142 394.3,-142 388.3,-142 382.3,-136 382.3,-130 382.3,-130 382.3,-118 382.3,-118 382.3,-112 388.3,-106 394.3,-106 394.3,-106 459.7,-106 459.7,-106 465.7,-106 471.7,-112 471.7,-118 471.7,-118 471.7,-130 471.7,-130 471.7,-136 465.7,-142 459.7,-142"/>
+<text text-anchor="middle" x="427" y="-120.12" font-family="Helvetica,sans-Serif" font-size="10.00">decision_positive</text>
+</g>
+<!-- goedgevonden&#45;&gt;decision_positive -->
+<g id="edge7" class="edge">
+<title>goedgevonden&#45;&gt;decision_positive</title>
+<path fill="none" stroke="#7d3c98" stroke-width="2.35" d="M362.28,-195.94C362.28,-168.13 362.28,-118 362.28,-118 362.28,-118 373.2,-118 373.2,-118"/>
+<polygon fill="#7d3c98" stroke="#7d3c98" stroke-width="2.35" points="373.2,-119.86 378.5,-118 373.2,-116.15 373.2,-119.86"/>
+<text text-anchor="middle" x="354.41" y="-152.92" font-family="Helvetica,sans-Serif" font-size="8.00">19%</text>
+</g>
+<!-- in_handen -->
+<g id="node11" class="node">
+<title>in_handen</title>
+<path fill="#e8daef" stroke="#7d3c98" stroke-width="1.4" d="M543.33,-142C543.33,-142 508.68,-142 508.68,-142 502.68,-142 496.68,-136 496.68,-130 496.68,-130 496.68,-118 496.68,-118 496.68,-112 502.68,-106 508.68,-106 508.68,-106 543.33,-106 543.33,-106 549.33,-106 555.33,-112 555.33,-118 555.33,-118 555.33,-130 555.33,-130 555.33,-136 549.33,-142 543.33,-142"/>
+<text text-anchor="middle" x="526" y="-120.12" font-family="Helvetica,sans-Serif" font-size="10.00">in_handen</text>
+</g>
+<!-- goedgevonden&#45;&gt;in_handen -->
+<g id="edge8" class="edge">
+<title>goedgevonden&#45;&gt;in_handen</title>
+<path fill="none" stroke="#7d3c98" stroke-width="2.22" d="M364.95,-214C420.61,-214 516.23,-214 516.23,-214 516.23,-214 516.23,-150.77 516.23,-150.77"/>
+<polygon fill="#7d3c98" stroke="#7d3c98" stroke-width="2.22" points="518.05,-150.77 516.23,-145.57 514.41,-150.77 518.05,-150.77"/>
+<text text-anchor="middle" x="464.33" y="-215.4" font-family="Helvetica,sans-Serif" font-size="8.00">16%</text>
+</g>
+<!-- spine_requeste_gesonden -->
+<g id="node12" class="node">
+<title>spine_requeste_gesonden</title>
+<path fill="#e8daef" stroke="#7d3c98" stroke-width="1.4" d="M111.7,-142C111.7,-142 28.3,-142 28.3,-142 22.3,-142 16.3,-136 16.3,-130 16.3,-130 16.3,-118 16.3,-118 16.3,-112 22.3,-106 28.3,-106 28.3,-106 111.7,-106 111.7,-106 117.7,-106 123.7,-112 123.7,-118 123.7,-118 123.7,-130 123.7,-130 123.7,-136 117.7,-142 111.7,-142"/>
+<text text-anchor="middle" x="70" y="-120.12" font-family="Helvetica,sans-Serif" font-size="10.00">s:requeste_gesonden</text>
+</g>
+<!-- goedgevonden&#45;&gt;spine_requeste_gesonden -->
+<g id="edge18" class="edge">
+<title>goedgevonden&#45;&gt;spine_requeste_gesonden</title>
+<path fill="none" stroke="#aaaaaa" stroke-width="1.09" d="M286.84,-220C215.13,-220 70,-220 70,-220 70,-220 70,-148.21 70,-148.21"/>
+<polygon fill="#aaaaaa" stroke="#aaaaaa" stroke-width="1.09" points="71.58,-148.21 70,-143.71 68.43,-148.21 71.58,-148.21"/>
+<text text-anchor="middle" x="136.9" y="-221.4" font-family="Helvetica,sans-Serif" font-size="8.00">1%</text>
+</g>
+<!-- goedgevonden&#45;&gt;END -->
+<g id="edge5" class="edge">
+<title>goedgevonden&#45;&gt;END</title>
+<path fill="none" stroke="#2471a3" stroke-width="3.16" d="M359.87,-195.53C359.87,-147.98 359.87,-25 359.87,-25 359.87,-25 489.43,-25 489.43,-25"/>
+<polygon fill="#2471a3" stroke="#2471a3" stroke-width="3.16" points="489.43,-27.24 495.83,-25 489.43,-22.76 489.43,-27.24"/>
+<text text-anchor="middle" x="351.99" y="-46.89" font-family="Helvetica,sans-Serif" font-size="8.00">42%</text>
+</g>
+<!-- waar_op -->
+<g id="node6" class="node">
+<title>waar_op</title>
+<path fill="#d4e6f1" stroke="#2471a3" stroke-width="1.4" d="M379,-412C379,-412 349,-412 349,-412 343,-412 337,-406 337,-400 337,-400 337,-388 337,-388 337,-382 343,-376 349,-376 349,-376 379,-376 379,-376 385,-376 391,-382 391,-388 391,-388 391,-400 391,-400 391,-406 385,-412 379,-412"/>
+<text text-anchor="middle" x="364" y="-390.12" font-family="Helvetica,sans-Serif" font-size="10.00">waar_op</text>
+</g>
+<!-- waar_op&#45;&gt;geen_resolutie -->
+<g id="edge16" class="edge">
+<title>waar_op&#45;&gt;geen_resolutie</title>
+<path fill="none" stroke="#c0392b" stroke-width="1.22" d="M346.7,-375.77C346.7,-351.07 346.7,-310 346.7,-310 346.7,-310 344.4,-310 344.4,-310"/>
+<polygon fill="#c0392b" stroke="#c0392b" stroke-width="1.22" points="344.4,-308.39 339.8,-310 344.4,-311.61 344.4,-308.39"/>
+<text text-anchor="middle" x="341.07" y="-343.14" font-family="Helvetica,sans-Serif" font-size="8.00">2%</text>
+</g>
+<!-- waar_op&#45;&gt;goedgevonden -->
+<g id="edge6" class="edge">
+<title>waar_op&#45;&gt;goedgevonden</title>
+<path fill="none" stroke="#2471a3" stroke-width="3.58" d="M355.7,-375.75C355.7,-375.75 355.7,-244.82 355.7,-244.82"/>
+<polygon fill="#2471a3" stroke="#2471a3" stroke-width="3.58" points="358.19,-244.82 355.7,-237.72 353.22,-244.82 358.19,-244.82"/>
+<text text-anchor="middle" x="347.82" y="-311.68" font-family="Helvetica,sans-Serif" font-size="8.00">57%</text>
+</g>
+<!-- waar_op&#45;&gt;decision_deferred -->
+<g id="edge13" class="edge">
+<title>waar_op&#45;&gt;decision_deferred</title>
+<path fill="none" stroke="#aaaaaa" stroke-width="1.4" d="M373.5,-375.85C373.5,-316.21 373.5,-130 373.5,-130 373.5,-130 364.48,-130 364.48,-130"/>
+<polygon fill="#aaaaaa" stroke="#aaaaaa" stroke-width="1.4" points="364.48,-128.36 359.78,-130 364.48,-131.65 364.48,-128.36"/>
+<text text-anchor="middle" x="367.88" y="-249.82" font-family="Helvetica,sans-Serif" font-size="8.00">3%</text>
+</g>
+<!-- waar_op&#45;&gt;decision_positive -->
+<g id="edge12" class="edge">
+<title>waar_op&#45;&gt;decision_positive</title>
+<path fill="none" stroke="#aaaaaa" stroke-width="1.43" d="M386.65,-375.87C386.65,-375.87 386.65,-149.28 386.65,-149.28"/>
+<polygon fill="#aaaaaa" stroke="#aaaaaa" stroke-width="1.43" points="388.3,-149.28 386.65,-144.58 385.01,-149.28 388.3,-149.28"/>
+<text text-anchor="middle" x="381.02" y="-263.97" font-family="Helvetica,sans-Serif" font-size="8.00">4%</text>
+</g>
+<!-- waar_op&#45;&gt;in_handen -->
+<g id="edge14" class="edge">
+<title>waar_op&#45;&gt;in_handen</title>
+<path fill="none" stroke="#aaaaaa" stroke-width="1.27" d="M391.22,-394C439.65,-394 535.77,-394 535.77,-394 535.77,-394 535.77,-148.66 535.77,-148.66"/>
+<polygon fill="#aaaaaa" stroke="#aaaaaa" stroke-width="1.27" points="537.39,-148.66 535.78,-144.06 534.17,-148.66 537.39,-148.66"/>
+<text text-anchor="middle" x="530.15" y="-345.01" font-family="Helvetica,sans-Serif" font-size="8.00">2%</text>
+</g>
+<!-- waar_op&#45;&gt;END -->
+<g id="edge10" class="edge">
+<title>waar_op&#45;&gt;END</title>
+<path fill="none" stroke="#aaaaaa" stroke-width="2.4" d="M377.9,-375.62C377.9,-303.4 377.9,-43 377.9,-43 377.9,-43 491.59,-43 491.59,-43"/>
+<polygon fill="#aaaaaa" stroke="#aaaaaa" stroke-width="2.4" points="491.59,-44.96 497.19,-43 491.59,-41.04 491.59,-44.96"/>
+<text text-anchor="middle" x="370.02" y="-153.87" font-family="Helvetica,sans-Serif" font-size="8.00">24%</text>
+</g>
+<!-- _rank_end -->
+<g id="node13" class="node">
+<title>_rank_end</title>
+<text text-anchor="middle" x="607" y="-30.32" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#666666">END</text>
+</g>
+<!-- _rank_after&#45;&gt;_rank_end -->
+</g>
+</svg>
+</figure>
+<figure class="dag-fig"><figcaption>1780 · full composition (open → mid → decide → after)</figcaption><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 12.2.1 (20241206.2353)
+ -->
+<!-- Title: formula_hinge_sequence_1780&#45;ortho&#45;colored&#45;tb Pages: 1 -->
+<svg width="1081pt" height="1026pt"
+ viewBox="0.00 0.00 1080.60 1025.60" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 996.8)">
+<title>formula_hinge_sequence_1780&#45;ortho&#45;colored&#45;tb</title>
+<polygon fill="white" stroke="none" points="-28.8,28.8 -28.8,-996.8 1051.8,-996.8 1051.8,28.8 -28.8,28.8"/>
+<g id="clust1" class="cluster">
+<title>cluster_open</title>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_mid</title>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_decide</title>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_after</title>
+</g>
+<g id="clust5" class="cluster">
+<title>cluster_end</title>
+</g>
+<g id="clust6" class="cluster">
+<title>cluster_legend</title>
+</g>
+<!-- _rank_open -->
+<g id="node1" class="node">
+<title>_rank_open</title>
+<text text-anchor="middle" x="881" y="-930.33" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#666666">OPEN</text>
+</g>
+<!-- _rank_mid -->
+<g id="node5" class="node">
+<title>_rank_mid</title>
+<text text-anchor="middle" x="881" y="-840.33" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#666666">MID</text>
+</g>
+<!-- _rank_open&#45;&gt;_rank_mid -->
+<!-- missive -->
+<g id="node2" class="node">
+<title>missive</title>
+<g id="a_node2"><a xlink:href="#surf-missive" xlink:title="Ontfangen een missive">
+<path fill="#d4e6f1" stroke="#2471a3" stroke-width="1.4" d="M708,-952C708,-952 678,-952 678,-952 672,-952 666,-946 666,-940 666,-940 666,-928 666,-928 666,-922 672,-916 678,-916 678,-916 708,-916 708,-916 714,-916 720,-922 720,-928 720,-928 720,-940 720,-940 720,-946 714,-952 708,-952"/>
+<text text-anchor="middle" x="693" y="-930.12" font-family="Helvetica,sans-Serif" font-size="10.00">missive</text>
+</a>
+</g>
+</g>
+<!-- advertentie -->
+<g id="node6" class="node">
+<title>advertentie</title>
+<g id="a_node6"><a xlink:href="#surf-advertentie" xlink:title="houdende advertentie">
+<path fill="#fadbd8" stroke="#c0392b" stroke-width="1.4" d="M817.2,-862C817.2,-862 778.8,-862 778.8,-862 772.8,-862 766.8,-856 766.8,-850 766.8,-850 766.8,-838 766.8,-838 766.8,-832 772.8,-826 778.8,-826 778.8,-826 817.2,-826 817.2,-826 823.2,-826 829.2,-832 829.2,-838 829.2,-838 829.2,-850 829.2,-850 829.2,-856 823.2,-862 817.2,-862"/>
+<text text-anchor="middle" x="798" y="-840.12" font-family="Helvetica,sans-Serif" font-size="10.00">advertentie</text>
+</a>
+</g>
+</g>
+<!-- missive&#45;&gt;advertentie -->
+<g id="edge6" class="edge">
+<title>missive&#45;&gt;advertentie</title>
+<path fill="none" stroke="#c0392b" stroke-width="3.54" d="M714.16,-915.79C714.16,-889.49 714.16,-844 714.16,-844 714.16,-844 753.95,-844 753.95,-844"/>
+<polygon fill="#c0392b" stroke="#c0392b" stroke-width="3.54" points="753.95,-846.45 760.95,-844 753.95,-841.55 753.95,-846.45"/>
+<text text-anchor="middle" x="722.04" y="-861.4" font-family="Helvetica,sans-Serif" font-size="8.00">56%</text>
+</g>
+<!-- spine_houdende -->
+<g id="node7" class="node">
+<title>spine_houdende</title>
+<g id="a_node7"><a xlink:href="#surf-spine_houdende" xlink:title="houdende">
+<path fill="#d4e6f1" stroke="#2471a3" stroke-width="1.4" d="M696.33,-862C696.33,-862 655.67,-862 655.67,-862 649.67,-862 643.67,-856 643.67,-850 643.67,-850 643.67,-838 643.67,-838 643.67,-832 649.67,-826 655.67,-826 655.67,-826 696.33,-826 696.33,-826 702.33,-826 708.33,-832 708.33,-838 708.33,-838 708.33,-850 708.33,-850 708.33,-856 702.33,-862 696.33,-862"/>
+<text text-anchor="middle" x="676" y="-840.12" font-family="Helvetica,sans-Serif" font-size="10.00">s:houdende</text>
+</a>
+</g>
+</g>
+<!-- missive&#45;&gt;spine_houdende -->
+<g id="edge14" class="edge">
+<title>missive&#45;&gt;spine_houdende</title>
+<path fill="none" stroke="#2471a3" stroke-width="2.67" d="M687.16,-915.79C687.16,-915.79 687.16,-872.24 687.16,-872.24"/>
+<polygon fill="#2471a3" stroke="#2471a3" stroke-width="2.67" points="689.16,-872.24 687.16,-866.54 685.17,-872.24 689.16,-872.24"/>
+<text text-anchor="middle" x="679.29" y="-895.41" font-family="Helvetica,sans-Serif" font-size="8.00">27%</text>
+</g>
+<!-- requeste_op_de -->
+<g id="node3" class="node">
+<title>requeste_op_de</title>
+<g id="a_node3"><a xlink:href="#surf-requeste_op_de" xlink:title="Op de Requeste">
+<path fill="#d5f5e3" stroke="#1e8449" stroke-width="1.4" d="M816.7,-952C816.7,-952 757.3,-952 757.3,-952 751.3,-952 745.3,-946 745.3,-940 745.3,-940 745.3,-928 745.3,-928 745.3,-922 751.3,-916 757.3,-916 757.3,-916 816.7,-916 816.7,-916 822.7,-916 828.7,-922 828.7,-928 828.7,-928 828.7,-940 828.7,-940 828.7,-946 822.7,-952 816.7,-952"/>
+<text text-anchor="middle" x="787" y="-930.12" font-family="Helvetica,sans-Serif" font-size="10.00">requeste_op_de</text>
+</a>
+</g>
+</g>
+<!-- versoeken -->
+<g id="node9" class="node">
+<title>versoeken</title>
+<g id="a_node9"><a xlink:href="#surf-versoeken" xlink:title="versoeken | versoeken de | versoeken den | te versoeken | te verzoeken | te versoucken">
+<path fill="#d5f5e3" stroke="#1e8449" stroke-width="1.4" d="M623.7,-772C623.7,-772 588.3,-772 588.3,-772 582.3,-772 576.3,-766 576.3,-760 576.3,-760 576.3,-748 576.3,-748 576.3,-742 582.3,-736 588.3,-736 588.3,-736 623.7,-736 623.7,-736 629.7,-736 635.7,-742 635.7,-748 635.7,-748 635.7,-760 635.7,-760 635.7,-766 629.7,-772 623.7,-772"/>
+<text text-anchor="middle" x="606" y="-750.12" font-family="Helvetica,sans-Serif" font-size="10.00">versoeken</text>
+</a>
+</g>
+</g>
+<!-- requeste_op_de&#45;&gt;versoeken -->
+<g id="edge31" class="edge">
+<title>requeste_op_de&#45;&gt;versoeken</title>
+<path fill="none" stroke="#1e8449" stroke-width="2.95" d="M759,-915.72C759,-900.05 759,-880 759,-880 759,-880 615.9,-880 615.9,-880 615.9,-880 615.9,-782.89 615.9,-782.89"/>
+<polygon fill="#1e8449" stroke="#1e8449" stroke-width="2.95" points="618.04,-782.89 615.9,-776.79 613.77,-782.89 618.04,-782.89"/>
+<text text-anchor="middle" x="648.88" y="-881.4" font-family="Helvetica,sans-Serif" font-size="8.00">35%</text>
+</g>
+<!-- goedgevonden -->
+<g id="node12" class="node">
+<title>goedgevonden</title>
+<g id="a_node12"><a xlink:href="#surf-goedgevonden" xlink:title="is goedgevonden en verstaan | goedgevonden ende verstaen | goetgevonden ende verstaen | goedgevonden en verstaan | goedtgevonden ende verstaan | goed gevonden ende verstaen | goet gevonden ende verstaen | goetgevonden &amp; verstaen (+3 more)">
+<path fill="#d4e6f1" stroke="#2471a3" stroke-width="1.4" d="M994.7,-592C994.7,-592 941.3,-592 941.3,-592 935.3,-592 929.3,-586 929.3,-580 929.3,-580 929.3,-568 929.3,-568 929.3,-562 935.3,-556 941.3,-556 941.3,-556 994.7,-556 994.7,-556 1000.7,-556 1006.7,-562 1006.7,-568 1006.7,-568 1006.7,-580 1006.7,-580 1006.7,-586 1000.7,-592 994.7,-592"/>
+<text text-anchor="middle" x="968" y="-570.12" font-family="Helvetica,sans-Serif" font-size="10.00">goedgevonden</text>
+</a>
+</g>
+</g>
+<!-- requeste_op_de&#45;&gt;goedgevonden -->
+<g id="edge30" class="edge">
+<title>requeste_op_de&#45;&gt;goedgevonden</title>
+<path fill="none" stroke="#1e8449" stroke-width="3.14" d="M797.75,-915.58C797.75,-906.72 797.75,-898 797.75,-898 797.75,-898 987.35,-898 987.35,-898 987.35,-898 987.35,-603.5 987.35,-603.5"/>
+<polygon fill="#1e8449" stroke="#1e8449" stroke-width="3.14" points="989.59,-603.5 987.35,-597.1 985.11,-603.5 989.59,-603.5"/>
+<text text-anchor="middle" x="979.48" y="-855.74" font-family="Helvetica,sans-Serif" font-size="8.00">41%</text>
+</g>
+<!-- spine_requeste_van -->
+<g id="node4" class="node">
+<title>spine_requeste_van</title>
+<g id="a_node4"><a xlink:href="#surf-spine_requeste_van" xlink:title="requeste van">
+<path fill="#d5f5e3" stroke="#1e8449" stroke-width="1.4" d="M628.58,-952C628.58,-952 571.42,-952 571.42,-952 565.42,-952 559.42,-946 559.42,-940 559.42,-940 559.42,-928 559.42,-928 559.42,-922 565.42,-916 571.42,-916 571.42,-916 628.58,-916 628.58,-916 634.58,-916 640.58,-922 640.58,-928 640.58,-928 640.58,-940 640.58,-940 640.58,-946 634.58,-952 628.58,-952"/>
+<text text-anchor="middle" x="600" y="-930.12" font-family="Helvetica,sans-Serif" font-size="10.00">s:requeste_van</text>
+</a>
+</g>
+</g>
+<!-- spine_requeste_van&#45;&gt;spine_houdende -->
+<g id="edge12" class="edge">
+<title>spine_requeste_van&#45;&gt;spine_houdende</title>
+<path fill="none" stroke="#1e8449" stroke-width="3.95" d="M641,-934C648.93,-934 654.84,-934 654.84,-934 654.84,-934 654.84,-875.99 654.84,-875.99"/>
+<polygon fill="#1e8449" stroke="#1e8449" stroke-width="3.95" points="657.57,-875.99 654.84,-868.19 652.11,-875.99 657.57,-875.99"/>
+<text text-anchor="middle" x="646.96" y="-904.31" font-family="Helvetica,sans-Serif" font-size="8.00">73%</text>
+</g>
+<!-- spine_requeste_van&#45;&gt;versoeken -->
+<g id="edge29" class="edge">
+<title>spine_requeste_van&#45;&gt;versoeken</title>
+<path fill="none" stroke="#1e8449" stroke-width="2.45" d="M596.1,-915.75C596.1,-915.75 596.1,-781.51 596.1,-781.51"/>
+<polygon fill="#1e8449" stroke="#1e8449" stroke-width="2.45" points="598.03,-781.51 596.1,-776.01 594.18,-781.51 598.03,-781.51"/>
+<text text-anchor="middle" x="588.23" y="-850.03" font-family="Helvetica,sans-Serif" font-size="8.00">21%</text>
+</g>
+<!-- _rank_decide -->
+<g id="node10" class="node">
+<title>_rank_decide</title>
+<text text-anchor="middle" x="881" y="-660.33" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#666666">DECIDE</text>
+</g>
+<!-- _rank_mid&#45;&gt;_rank_decide -->
+<!-- waar_op -->
+<g id="node13" class="node">
+<title>waar_op</title>
+<g id="a_node13"><a xlink:href="#surf-waar_op" xlink:title="WAAR op | WAAR op gedelibereert | Waer op gedelibereert | waarop gedelibereert | waerop gedelibereert | WAAR op gedelibereert zynde | Waer op gedelibereert sijnde | WAAR op gedelibereert zijnde (+2 more)">
+<path fill="#d4e6f1" stroke="#2471a3" stroke-width="1.4" d="M817,-682C817,-682 787,-682 787,-682 781,-682 775,-676 775,-670 775,-670 775,-658 775,-658 775,-652 781,-646 787,-646 787,-646 817,-646 817,-646 823,-646 829,-652 829,-658 829,-658 829,-670 829,-670 829,-676 823,-682 817,-682"/>
+<text text-anchor="middle" x="802" y="-660.12" font-family="Helvetica,sans-Serif" font-size="10.00">waar_op</text>
+</a>
+</g>
+</g>
+<!-- advertentie&#45;&gt;waar_op -->
+<g id="edge8" class="edge">
+<title>advertentie&#45;&gt;waar_op</title>
+<path fill="none" stroke="#c0392b" stroke-width="4.25" d="M811,-825.75C811,-825.75 811,-696.79 811,-696.79"/>
+<polygon fill="#c0392b" stroke="#c0392b" stroke-width="4.25" points="814.12,-696.79 811,-688.39 807.88,-696.79 814.12,-696.79"/>
+<text text-anchor="middle" x="803.12" y="-762.67" font-family="Helvetica,sans-Serif" font-size="8.00">87%</text>
+</g>
+<!-- spine_resolutie_van -->
+<g id="node8" class="node">
+<title>spine_resolutie_van</title>
+<g id="a_node8"><a xlink:href="#surf-spine_resolutie_van" xlink:title="resolutie van">
+<path fill="#d5f5e3" stroke="#1e8449" stroke-width="1.4" d="M729.2,-772C729.2,-772 672.8,-772 672.8,-772 666.8,-772 660.8,-766 660.8,-760 660.8,-760 660.8,-748 660.8,-748 660.8,-742 666.8,-736 672.8,-736 672.8,-736 729.2,-736 729.2,-736 735.2,-736 741.2,-742 741.2,-748 741.2,-748 741.2,-760 741.2,-760 741.2,-766 735.2,-772 729.2,-772"/>
+<text text-anchor="middle" x="701" y="-750.12" font-family="Helvetica,sans-Serif" font-size="10.00">s:resolutie_van</text>
+</a>
+</g>
+</g>
+<!-- spine_houdende&#45;&gt;spine_resolutie_van -->
+<g id="edge18" class="edge">
+<title>spine_houdende&#45;&gt;spine_resolutie_van</title>
+<path fill="none" stroke="#1e8449" stroke-width="2.48" d="M684.56,-825.79C684.56,-825.79 684.56,-781.75 684.56,-781.75"/>
+<polygon fill="#1e8449" stroke="#1e8449" stroke-width="2.48" points="686.49,-781.75 684.56,-776.25 682.64,-781.75 686.49,-781.75"/>
+<text text-anchor="middle" x="676.69" y="-805.17" font-family="Helvetica,sans-Serif" font-size="8.00">22%</text>
+</g>
+<!-- spine_houdende&#45;&gt;versoeken -->
+<g id="edge13" class="edge">
+<title>spine_houdende&#45;&gt;versoeken</title>
+<path fill="none" stroke="#1e8449" stroke-width="3.04" d="M649.38,-825.79C649.38,-799.49 649.38,-754 649.38,-754 649.38,-754 646.93,-754 646.93,-754"/>
+<polygon fill="#1e8449" stroke="#1e8449" stroke-width="3.04" points="646.93,-751.83 640.73,-754 646.93,-756.17 646.93,-751.83"/>
+<text text-anchor="middle" x="641.51" y="-790.07" font-family="Helvetica,sans-Serif" font-size="8.00">38%</text>
+</g>
+<!-- spine_houdende&#45;&gt;waar_op -->
+<g id="edge23" class="edge">
+<title>spine_houdende&#45;&gt;waar_op</title>
+<path fill="none" stroke="#2471a3" stroke-width="2.28" d="M655.09,-825.7C655.09,-781.59 655.09,-673 655.09,-673 655.09,-673 765.96,-673 765.96,-673"/>
+<polygon fill="#2471a3" stroke="#2471a3" stroke-width="2.28" points="765.96,-674.86 771.26,-673 765.96,-671.15 765.96,-674.86"/>
+<text text-anchor="middle" x="647.22" y="-695.32" font-family="Helvetica,sans-Serif" font-size="8.00">17%</text>
+</g>
+<!-- spine_resolutie_van&#45;&gt;waar_op -->
+<g id="edge27" class="edge">
+<title>spine_resolutie_van&#45;&gt;waar_op</title>
+<path fill="none" stroke="#1e8449" stroke-width="2.57" d="M741.62,-754C766.27,-754 793,-754 793,-754 793,-754 793,-691.7 793,-691.7"/>
+<polygon fill="#1e8449" stroke="#1e8449" stroke-width="2.57" points="794.96,-691.7 793,-686.1 791.04,-691.7 794.96,-691.7"/>
+<text text-anchor="middle" x="785.12" y="-749.94" font-family="Helvetica,sans-Serif" font-size="8.00">24%</text>
+</g>
+<!-- versoeken&#45;&gt;waar_op -->
+<g id="edge10" class="edge">
+<title>versoeken&#45;&gt;waar_op</title>
+<path fill="none" stroke="#aaaaaa" stroke-width="2.4" d="M629.25,-735.79C629.25,-709.49 629.25,-664 629.25,-664 629.25,-664 763.59,-664 763.59,-664"/>
+<polygon fill="#aaaaaa" stroke="#aaaaaa" stroke-width="2.4" points="763.59,-666.59 770.99,-664 763.59,-661.41 763.59,-666.59"/>
+<text text-anchor="middle" x="652.65" y="-665.4" font-family="Helvetica,sans-Serif" font-size="8.00">63%</text>
+</g>
+<!-- decision_positive -->
+<g id="node15" class="node">
+<title>decision_positive</title>
+<g id="a_node15"><a xlink:href="#surf-decision_positive" xlink:title="consenteeren | consenteeren in | corsenteeren | accordeeren | approbeeren | committeeren | lasten | lasten de (+22 more)">
+<path fill="#e8daef" stroke="#7d3c98" stroke-width="1.4" d="M210.7,-592C210.7,-592 145.3,-592 145.3,-592 139.3,-592 133.3,-586 133.3,-580 133.3,-580 133.3,-568 133.3,-568 133.3,-562 139.3,-556 145.3,-556 145.3,-556 210.7,-556 210.7,-556 216.7,-556 222.7,-562 222.7,-568 222.7,-568 222.7,-580 222.7,-580 222.7,-586 216.7,-592 210.7,-592"/>
+<text text-anchor="middle" x="178" y="-570.12" font-family="Helvetica,sans-Serif" font-size="10.00">decision_positive</text>
+</a>
+</g>
+</g>
+<!-- versoeken&#45;&gt;decision_positive -->
+<g id="edge22" class="edge">
+<title>versoeken&#45;&gt;decision_positive</title>
+<path fill="none" stroke="#aaaaaa" stroke-width="2.34" d="M575.91,-754C476.22,-754 163.1,-754 163.1,-754 163.1,-754 163.1,-601.09 163.1,-601.09"/>
+<polygon fill="#aaaaaa" stroke="#aaaaaa" stroke-width="2.34" points="164.96,-601.09 163.1,-595.79 161.25,-601.09 164.96,-601.09"/>
+<text text-anchor="middle" x="285.17" y="-755.4" font-family="Helvetica,sans-Serif" font-size="8.00">19%</text>
+</g>
+<!-- _rank_after -->
+<g id="node14" class="node">
+<title>_rank_after</title>
+<text text-anchor="middle" x="275" y="-570.33" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#666666">AFTER</text>
+</g>
+<!-- _rank_decide&#45;&gt;_rank_after -->
+<!-- geen_resolutie -->
+<g id="node11" class="node">
+<title>geen_resolutie</title>
+<g id="a_node11"><a xlink:href="#surf-geen_resolutie" xlink:title="geen resolutie | geen resolutie is gevallen | geen resolutie in gevallen | geen resolutie en is gevallen | egeen resolutie en is gevallen">
+<path fill="#fadbd8" stroke="#c0392b" stroke-width="1.4" d="M892.7,-592C892.7,-592 839.3,-592 839.3,-592 833.3,-592 827.3,-586 827.3,-580 827.3,-580 827.3,-568 827.3,-568 827.3,-562 833.3,-556 839.3,-556 839.3,-556 892.7,-556 892.7,-556 898.7,-556 904.7,-562 904.7,-568 904.7,-568 904.7,-580 904.7,-580 904.7,-586 898.7,-592 892.7,-592"/>
+<text text-anchor="middle" x="866" y="-570.12" font-family="Helvetica,sans-Serif" font-size="10.00">geen_resolutie</text>
+</a>
+</g>
+</g>
+<!-- END -->
+<g id="node23" class="node">
+<title>END</title>
+<path fill="#d4e6f1" stroke="#2471a3" stroke-width="1.4" d="M896,-502C896,-502 866,-502 866,-502 860,-502 854,-496 854,-490 854,-490 854,-478 854,-478 854,-472 860,-466 866,-466 866,-466 896,-466 896,-466 902,-466 908,-472 908,-478 908,-478 908,-490 908,-490 908,-496 902,-502 896,-502"/>
+<text text-anchor="middle" x="881" y="-480.12" font-family="Helvetica,sans-Serif" font-size="10.00">END</text>
+</g>
+<!-- geen_resolutie&#45;&gt;END -->
+<g id="edge9" class="edge">
+<title>geen_resolutie&#45;&gt;END</title>
+<path fill="none" stroke="#c0392b" stroke-width="4.45" d="M897.46,-555.79C897.46,-555.79 897.46,-517.53 897.46,-517.53"/>
+<polygon fill="#c0392b" stroke="#c0392b" stroke-width="4.45" points="900.92,-517.53 897.46,-508.63 893.99,-517.53 900.92,-517.53"/>
+<text text-anchor="middle" x="889.58" y="-538.06" font-family="Helvetica,sans-Serif" font-size="8.00">97%</text>
+</g>
+<!-- goedgevonden&#45;&gt;decision_positive -->
+<g id="edge28" class="edge">
+<title>goedgevonden&#45;&gt;decision_positive</title>
+<path fill="none" stroke="#7d3c98" stroke-width="1.85" d="M954.58,-555.81C954.58,-547.72 954.58,-540 954.58,-540 954.58,-540 163.1,-540 163.1,-540 163.1,-540 163.1,-548.11 163.1,-548.11"/>
+<polygon fill="#7d3c98" stroke="#7d3c98" stroke-width="1.85" points="161.39,-548.11 163.1,-553.01 164.82,-548.11 161.39,-548.11"/>
+<text text-anchor="middle" x="557.06" y="-541.4" font-family="Helvetica,sans-Serif" font-size="8.00">9%</text>
+</g>
+<!-- in_handen -->
+<g id="node16" class="node">
+<title>in_handen</title>
+<g id="a_node16"><a xlink:href="#surf-in_handen" xlink:title="in handen van | dat copie van de voorschreve missive gesonden sal | dat copie van de voorschreve missive gestelt sal | dat copie van de voorschreve missive gesteld sal | dat copie van de voorschreve missive gezonden sal | dat copije vande voorschreve missive gesonden sal | dat copije vande voorschreve missive gestelt sal | dat copije vande voorschreve missive gesteld sal (+93 more)">
+<path fill="#e8daef" stroke="#7d3c98" stroke-width="1.4" d="M373.32,-592C373.32,-592 338.68,-592 338.68,-592 332.68,-592 326.68,-586 326.68,-580 326.68,-580 326.68,-568 326.68,-568 326.68,-562 332.68,-556 338.68,-556 338.68,-556 373.32,-556 373.32,-556 379.32,-556 385.32,-562 385.32,-568 385.32,-568 385.32,-580 385.32,-580 385.32,-586 379.32,-592 373.32,-592"/>
+<text text-anchor="middle" x="356" y="-570.12" font-family="Helvetica,sans-Serif" font-size="10.00">in_handen</text>
+</a>
+</g>
+</g>
+<!-- goedgevonden&#45;&gt;in_handen -->
+<g id="edge24" class="edge">
+<title>goedgevonden&#45;&gt;in_handen</title>
+<path fill="none" stroke="#7d3c98" stroke-width="1.95" d="M947.45,-555.8C947.45,-549.97 947.45,-545 947.45,-545 947.45,-545 346.23,-545 346.23,-545 346.23,-545 346.23,-547.85 346.23,-547.85"/>
+<polygon fill="#7d3c98" stroke="#7d3c98" stroke-width="1.95" points="344.48,-547.85 346.23,-552.85 347.98,-547.85 344.48,-547.85"/>
+<text text-anchor="middle" x="642.94" y="-546.4" font-family="Helvetica,sans-Serif" font-size="8.00">11%</text>
+</g>
+<!-- spine_dat_copie_voorschreeve -->
+<g id="node17" class="node">
+<title>spine_dat_copie_voorschreeve</title>
+<g id="a_node17"><a xlink:href="#surf-spine_dat_copie_voorschreeve" xlink:title="dat copie van de voorschreeve">
+<path fill="#e8daef" stroke="#7d3c98" stroke-width="1.4" d="M739.2,-592C739.2,-592 634.8,-592 634.8,-592 628.8,-592 622.8,-586 622.8,-580 622.8,-580 622.8,-568 622.8,-568 622.8,-562 628.8,-556 634.8,-556 634.8,-556 739.2,-556 739.2,-556 745.2,-556 751.2,-562 751.2,-568 751.2,-568 751.2,-580 751.2,-580 751.2,-586 745.2,-592 739.2,-592"/>
+<text text-anchor="middle" x="687" y="-570.12" font-family="Helvetica,sans-Serif" font-size="10.00">s:dat_copie_voorschreeve</text>
+</a>
+</g>
+</g>
+<!-- goedgevonden&#45;&gt;spine_dat_copie_voorschreeve -->
+<g id="edge26" class="edge">
+<title>goedgevonden&#45;&gt;spine_dat_copie_voorschreeve</title>
+<path fill="none" stroke="#7d3c98" stroke-width="1.9" d="M948.65,-592.24C948.65,-599.43 948.65,-606 948.65,-606 948.65,-606 701,-606 701,-606 701,-606 701,-600.02 701,-600.02"/>
+<polygon fill="#7d3c98" stroke="#7d3c98" stroke-width="1.9" points="702.72,-600.02 701,-595.12 699.29,-600.02 702.72,-600.02"/>
+<text text-anchor="middle" x="820.84" y="-607.4" font-family="Helvetica,sans-Serif" font-size="8.00">10%</text>
+</g>
+<!-- spine_dat_ten -->
+<g id="node18" class="node">
+<title>spine_dat_ten</title>
+<g id="a_node18"><a xlink:href="#surf-spine_dat_ten" xlink:title="dat ten">
+<path fill="#e8daef" stroke="#7d3c98" stroke-width="1.4" d="M453.45,-592C453.45,-592 422.55,-592 422.55,-592 416.55,-592 410.55,-586 410.55,-580 410.55,-580 410.55,-568 410.55,-568 410.55,-562 416.55,-556 422.55,-556 422.55,-556 453.45,-556 453.45,-556 459.45,-556 465.45,-562 465.45,-568 465.45,-568 465.45,-580 465.45,-580 465.45,-586 459.45,-592 453.45,-592"/>
+<text text-anchor="middle" x="438" y="-570.12" font-family="Helvetica,sans-Serif" font-size="10.00">s:dat_ten</text>
+</a>
+</g>
+</g>
+<!-- goedgevonden&#45;&gt;spine_dat_ten -->
+<g id="edge19" class="edge">
+<title>goedgevonden&#45;&gt;spine_dat_ten</title>
+<path fill="none" stroke="#7d3c98" stroke-width="2.1" d="M940.33,-555.88C940.33,-553.03 940.33,-551 940.33,-551 940.33,-551 428.85,-551 428.85,-551 428.85,-551 428.85,-551.49 428.85,-551.49"/>
+<polygon fill="#7d3c98" stroke="#7d3c98" stroke-width="2.1" points="427.07,-547.6 428.85,-552.7 430.64,-547.6 427.07,-547.6"/>
+<text text-anchor="middle" x="678.91" y="-543.4" font-family="Helvetica,sans-Serif" font-size="8.00">14%</text>
+</g>
+<!-- spine_mits_deesen_te -->
+<g id="node19" class="node">
+<title>spine_mits_deesen_te</title>
+<g id="a_node19"><a xlink:href="#surf-spine_mits_deesen_te" xlink:title="mits deesen te">
+<path fill="#e8daef" stroke="#7d3c98" stroke-width="1.4" d="M95.83,-592C95.83,-592 28.17,-592 28.17,-592 22.17,-592 16.17,-586 16.17,-580 16.17,-580 16.17,-568 16.17,-568 16.17,-562 22.17,-556 28.17,-556 28.17,-556 95.83,-556 95.83,-556 101.83,-556 107.83,-562 107.83,-568 107.83,-568 107.83,-580 107.83,-580 107.83,-586 101.83,-592 95.83,-592"/>
+<text text-anchor="middle" x="62" y="-570.12" font-family="Helvetica,sans-Serif" font-size="10.00">s:mits_deesen_te</text>
+</a>
+</g>
+</g>
+<!-- goedgevonden&#45;&gt;spine_mits_deesen_te -->
+<g id="edge21" class="edge">
+<title>goedgevonden&#45;&gt;spine_mits_deesen_te</title>
+<path fill="none" stroke="#7d3c98" stroke-width="2.08" d="M961.7,-555.87C961.7,-545.29 961.7,-534 961.7,-534 961.7,-534 75.9,-534 75.9,-534 75.9,-534 75.9,-547.62 75.9,-547.62"/>
+<polygon fill="#7d3c98" stroke="#7d3c98" stroke-width="2.08" points="74.12,-547.62 75.9,-552.72 77.69,-547.62 74.12,-547.62"/>
+<text text-anchor="middle" x="515.05" y="-535.4" font-family="Helvetica,sans-Serif" font-size="8.00">13%</text>
+</g>
+<!-- goedgevonden&#45;&gt;END -->
+<g id="edge11" class="edge">
+<title>goedgevonden&#45;&gt;END</title>
+<path fill="none" stroke="#2471a3" stroke-width="2.94" d="M968.83,-555.79C968.83,-529.49 968.83,-484 968.83,-484 968.83,-484 918.86,-484 918.86,-484"/>
+<polygon fill="#2471a3" stroke="#2471a3" stroke-width="2.94" points="918.86,-481.87 912.76,-484 918.86,-486.14 918.86,-481.87"/>
+<text text-anchor="middle" x="960.95" y="-496.31" font-family="Helvetica,sans-Serif" font-size="8.00">35%</text>
+</g>
+<!-- waar_op&#45;&gt;geen_resolutie -->
+<g id="edge7" class="edge">
+<title>waar_op&#45;&gt;geen_resolutie</title>
+<path fill="none" stroke="#c0392b" stroke-width="2.82" d="M829.07,-664C836.03,-664 841.6,-664 841.6,-664 841.6,-664 841.6,-602.38 841.6,-602.38"/>
+<polygon fill="#c0392b" stroke="#c0392b" stroke-width="2.82" points="843.67,-602.38 841.6,-596.48 839.54,-602.38 843.67,-602.38"/>
+<text text-anchor="middle" x="833.73" y="-631.86" font-family="Helvetica,sans-Serif" font-size="8.00">31%</text>
+</g>
+<!-- waar_op&#45;&gt;goedgevonden -->
+<g id="edge5" class="edge">
+<title>waar_op&#45;&gt;goedgevonden</title>
+<path fill="none" stroke="#2471a3" stroke-width="3.36" d="M809.87,-645.7C809.87,-633.24 809.87,-619 809.87,-619 809.87,-619 968,-619 968,-619 968,-619 968,-604.09 968,-604.09"/>
+<polygon fill="#2471a3" stroke="#2471a3" stroke-width="3.36" points="970.35,-604.09 968,-597.39 965.66,-604.09 970.35,-604.09"/>
+<text text-anchor="middle" x="875.17" y="-620.4" font-family="Helvetica,sans-Serif" font-size="8.00">49%</text>
+</g>
+<!-- waar_op&#45;&gt;END -->
+<g id="edge15" class="edge">
+<title>waar_op&#45;&gt;END</title>
+<path fill="none" stroke="#aaaaaa" stroke-width="2.17" d="M792.43,-645.51C792.43,-608.54 792.43,-529 792.43,-529 792.43,-529 890.21,-529 890.21,-529 890.21,-529 890.21,-510.79 890.21,-510.79"/>
+<polygon fill="#aaaaaa" stroke="#aaaaaa" stroke-width="2.17" points="892.03,-510.79 890.21,-505.59 888.39,-510.79 892.03,-510.79"/>
+<text text-anchor="middle" x="784.56" y="-530.66" font-family="Helvetica,sans-Serif" font-size="8.00">15%</text>
+</g>
+<!-- _rank_end -->
+<g id="node22" class="node">
+<title>_rank_end</title>
+<text text-anchor="middle" x="802" y="-480.32" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#666666">END</text>
+</g>
+<!-- _rank_after&#45;&gt;_rank_end -->
+<!-- decision_positive&#45;&gt;waar_op -->
+<g id="edge17" class="edge">
+<title>decision_positive&#45;&gt;waar_op</title>
+<path fill="none" stroke="#aaaaaa" stroke-width="2.4" d="M192.9,-592.38C192.9,-616.28 192.9,-655 192.9,-655 192.9,-655 764.91,-655 764.91,-655"/>
+<polygon fill="#aaaaaa" stroke="#aaaaaa" stroke-width="2.4" points="764.91,-657.14 771.01,-655 764.91,-652.87 764.91,-657.14"/>
+<text text-anchor="middle" x="439.72" y="-656.4" font-family="Helvetica,sans-Serif" font-size="8.00">37%</text>
+</g>
+<!-- decision_positive&#45;&gt;END -->
+<g id="edge25" class="edge">
+<title>decision_positive&#45;&gt;END</title>
+<path fill="none" stroke="#7d3c98" stroke-width="2.57" d="M192.9,-555.69C192.9,-535.85 192.9,-507 192.9,-507 192.9,-507 861.24,-507 861.24,-507 861.24,-507 861.24,-506.51 861.24,-506.51"/>
+<polygon fill="#7d3c98" stroke="#7d3c98" stroke-width="2.57" points="863.2,-511.61 861.24,-506.01 859.28,-511.61 863.2,-511.61"/>
+<text text-anchor="middle" x="495.09" y="-508.4" font-family="Helvetica,sans-Serif" font-size="8.00">24%</text>
+</g>
+<!-- in_handen&#45;&gt;END -->
+<g id="edge16" class="edge">
+<title>in_handen&#45;&gt;END</title>
+<path fill="none" stroke="#7d3c98" stroke-width="4.12" d="M365.77,-555.7C365.77,-537.73 365.77,-513 365.77,-513 365.77,-513 868.49,-513 868.49,-513 868.49,-513 868.49,-511.92 868.49,-511.92"/>
+<polygon fill="#7d3c98" stroke="#7d3c98" stroke-width="4.12" points="871.41,-516.38 868.49,-508.28 865.57,-516.38 871.41,-516.38"/>
+<text text-anchor="middle" x="588.45" y="-514.4" font-family="Helvetica,sans-Serif" font-size="8.00">81%</text>
+</g>
+<!-- spine_dat_ten&#45;&gt;END -->
+<g id="edge20" class="edge">
+<title>spine_dat_ten&#45;&gt;END</title>
+<path fill="none" stroke="#7d3c98" stroke-width="4.11" d="M447.15,-555.66C447.15,-539.33 447.15,-518 447.15,-518 447.15,-518 875.73,-518 875.73,-518 875.73,-518 875.73,-516.37 875.73,-516.37"/>
+<polygon fill="#7d3c98" stroke="#7d3c98" stroke-width="4.11" points="878.64,-516.37 875.73,-508.27 872.82,-516.37 878.64,-516.37"/>
+<text text-anchor="middle" x="635.55" y="-519.4" font-family="Helvetica,sans-Serif" font-size="8.00">81%</text>
+</g>
+<!-- spine_versoeken_de -->
+<g id="node21" class="node">
+<title>spine_versoeken_de</title>
+<g id="a_node21"><a xlink:href="#surf-spine_versoeken_de" xlink:title="versoeken de | versoeken den">
+<path fill="#e8daef" stroke="#7d3c98" stroke-width="1.4" d="M91.7,-502C91.7,-502 32.3,-502 32.3,-502 26.3,-502 20.3,-496 20.3,-490 20.3,-490 20.3,-478 20.3,-478 20.3,-472 26.3,-466 32.3,-466 32.3,-466 91.7,-466 91.7,-466 97.7,-466 103.7,-472 103.7,-478 103.7,-478 103.7,-490 103.7,-490 103.7,-496 97.7,-502 91.7,-502"/>
+<text text-anchor="middle" x="62" y="-480.12" font-family="Helvetica,sans-Serif" font-size="10.00">s:versoeken_de</text>
+</a>
+</g>
+</g>
+<!-- spine_mits_deesen_te&#45;&gt;spine_versoeken_de -->
+<g id="edge33" class="edge">
+<title>spine_mits_deesen_te&#45;&gt;spine_versoeken_de</title>
+<path fill="none" stroke="#7d3c98" stroke-width="3.05" d="M48.1,-555.79C48.1,-555.79 48.1,-513.31 48.1,-513.31"/>
+<polygon fill="#7d3c98" stroke="#7d3c98" stroke-width="3.05" points="50.27,-513.31 48.1,-507.11 45.93,-513.31 50.27,-513.31"/>
+<text text-anchor="middle" x="40.22" y="-535.95" font-family="Helvetica,sans-Serif" font-size="8.00">38%</text>
+</g>
+<!-- spine_requeste_gesonden -->
+<g id="node20" class="node">
+<title>spine_requeste_gesonden</title>
+<g id="a_node20"><a xlink:href="#surf-spine_requeste_gesonden" xlink:title="requeste gesonden">
+<path fill="#e8daef" stroke="#7d3c98" stroke-width="1.4" d="M585.7,-592C585.7,-592 502.3,-592 502.3,-592 496.3,-592 490.3,-586 490.3,-580 490.3,-580 490.3,-568 490.3,-568 490.3,-562 496.3,-556 502.3,-556 502.3,-556 585.7,-556 585.7,-556 591.7,-556 597.7,-562 597.7,-568 597.7,-568 597.7,-580 597.7,-580 597.7,-586 591.7,-592 585.7,-592"/>
+<text text-anchor="middle" x="544" y="-570.12" font-family="Helvetica,sans-Serif" font-size="10.00">s:requeste_gesonden</text>
+</a>
+</g>
+</g>
+<!-- spine_requeste_gesonden&#45;&gt;END -->
+<g id="edge32" class="edge">
+<title>spine_requeste_gesonden&#45;&gt;END</title>
+<path fill="none" stroke="#7d3c98" stroke-width="4.5" d="M544,-555.67C544,-541.4 544,-524 544,-524 544,-524 882.97,-524 882.97,-524 882.97,-524 882.97,-517.27 882.97,-517.27"/>
+<polygon fill="#7d3c98" stroke="#7d3c98" stroke-width="4.5" points="886.52,-517.27 882.97,-508.27 879.43,-517.27 886.52,-517.27"/>
+<text text-anchor="middle" x="690.89" y="-525.4" font-family="Helvetica,sans-Serif" font-size="8.00">100%</text>
+</g>
+<!-- _leg_title -->
+<g id="node24" class="node">
+<title>_leg_title</title>
+<text text-anchor="middle" x="881" y="-390.32" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#666666">routes &#160;| &#160;thickness ~ p</text>
+</g>
+<!-- END&#45;&gt;_leg_title -->
+<!-- _leg_0 -->
+<g id="node25" class="node">
+<title>_leg_0</title>
+<text text-anchor="middle" x="881" y="-301.07" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#c0392b">null: missive→advertentie→geen_resolutie</text>
+</g>
+<!-- _leg_title&#45;&gt;_leg_0 -->
+<!-- _leg_1 -->
+<g id="node26" class="node">
+<title>_leg_1</title>
+<text text-anchor="middle" x="881" y="-211.07" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#2471a3">decide: houdende→waar_op→goedgevonden</text>
+</g>
+<!-- _leg_0&#45;&gt;_leg_1 -->
+<!-- _leg_2 -->
+<g id="node27" class="node">
+<title>_leg_2</title>
+<text text-anchor="middle" x="881" y="-120.33" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#1e8449">requeste mid / versoeken</text>
+</g>
+<!-- _leg_1&#45;&gt;_leg_2 -->
+<!-- _leg_3 -->
+<g id="node28" class="node">
+<title>_leg_3</title>
+<text text-anchor="middle" x="881" y="-30.32" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#7d3c98">after goedgevonden arms</text>
+</g>
+<!-- _leg_2&#45;&gt;_leg_3 -->
+</g>
+</svg>
+</figure>
+<h3 style="margin-top:14px;font-size:15px">Canonical trunks (1780)</h3>
+<p class="sub" style="margin-bottom:8px">Mermaid renders on load (needs network once). Offline: open a year report above — same Graphviz SVG, plus tables.</p>
+<details class='dag-trunk'><summary>2. Canonical path A — missive / advertentie / null</summary><pre class='mermaid'>flowchart LR
+  missive -->|"56%"| advertentie
+  advertentie -->|"87%"| waar_op
+  waar_op -->|"31%"| geen_resolutie
+  geen_resolutie -->|"97%"| END
+  missive -->|"27%"| houdende["spine_houdende"]
+  houdende -->|"17%"| waar_op</pre></details><details class='dag-trunk'><summary>3. Canonical path B — decide → after (positive / refer / mits)</summary><pre class='mermaid'>flowchart LR
+  waar_op -->|"49%"| goedgevonden
+  waar_op -->|"31%"| geen_resolutie
+  geen_resolutie -->|"97%"| END0[END]
+  goedgevonden -->|"35%"| END
+  goedgevonden -->|"9%"| decision_positive
+  decision_positive -->|"24%"| END1[END]
+  goedgevonden -->|"11%"| in_handen
+  in_handen -->|"81%"| END2[END]
+  goedgevonden -->|"13%"| mits["spine_mits_deesen_te"]
+  mits -->|"38%"| versoeken_de["spine_versoeken_de"]
+  versoeken_de -->|"85%"| END3[END]
+  goedgevonden -->|"10%"| dat_copie["spine_dat_copie_voorschreeve"]
+  dat_copie -->|"42%"| req_gesonden["spine_requeste_gesonden"]
+  req_gesonden -->|"100%"| END4[END]
+  goedgevonden -->|"14%"| dat_ten["spine_dat_ten"]
+  dat_ten -->|"81%"| END5[END]</pre></details><details class='dag-trunk'><summary>4. Requeste / houdende mid band</summary><pre class='mermaid'>flowchart LR
+  req_van["spine_requeste_van"] -->|"73%"| houdende["spine_houdende"]
+  houdende -->|"22%"| res_van["spine_resolutie_van"]
+  houdende -->|"38%"| versoeken
+  houdende -->|"17%"| waar_op
+  res_van -->|"24%"| waar_op
+  requeste_op_de -->|"41%"| goedgevonden
+  requeste_op_de -->|"35%"| versoeken
+  req_van -->|"21%"| versoeken</pre></details><details class='dag-trunk'><summary>5. Begin → end linear sketch (one reading of the year)</summary><pre class='mermaid'>flowchart LR
+  missive -->|"56%"| advertentie
+  advertentie -->|"87%"| waar_op
+  waar_op -->|"49%"| goedgevonden
+  goedgevonden -->|"13%"| mits["spine_mits_deesen_te"]
+  mits -->|"38%"| versoeken_de["spine_versoeken_de"]
+  versoeken_de -->|"85%"| END</pre></details>
+</div>
+
+<div class="cols">
+ <div>
+  <div class="card"><h2>Waiting on you</h2><ul class="wait"><li><b>Fill hinge witness near+mid skim (human_keep)</b><span class='det'>1 of 92 rows</span><span class='where'><a href="../../output/formula_hinge_witness_skim.xlsx">output/formula_hinge_witness_skim.xlsx</a></span></li><li><b>Opener candidate queue: measure / A / promote</b><span class='det'>18 rows not at blueprint with open verdicts</span><span class='where'><a href="../../output/opener_candidates.jsonl">output/opener_candidates.jsonl</a></span></li><li><b>Span-cover stall queue (name or park heads)</b><span class='det'>14 heads parked on 1780</span><span class='where'><a href="../../docs/proofs/multi-template-registry/STEPT1ar-stall-queue-park.md">docs/proofs/multi-template-registry/STEPT1ar-stall-queue-park.md</a></span></li><li><b>Re-fetch requeste / advies / missive ES gold on clean index</b><span class='det'>full three-set refresh pending</span><span class='where'><a href="../../docs/DECISIONS.md">docs/DECISIONS.md</a></span></li><li><b>STEPT1q G5: span hand-read on retrieval arms</b><span class='det'>still owed from formula-retrieval proof</span><span class='where'><a href="../../docs/proofs/multi-template-registry/STEPT1q-formula-retrieval.md">docs/proofs/multi-template-registry/STEPT1q-formula-retrieval.md</a></span></li></ul></div>
+  <div class="card"><h2>1780 opening span-cover (latest plant)</h2>
+   <p class="sub" style="margin:0 0 8px">Token fractions after list→fill iterate (STEPT1ap).</p>
+   <svg viewBox="0 0 420 72" role="img" aria-label="1780 span-cover token fractions"><rect class="bar s1" x="0" y="8" width="121.5" height="28" rx="3"><title>formula 28.9%</title></rect><rect class="bar s2" x="121.5" y="8" width="253.5" height="28" rx="3"><title>slot 60.3%</title></rect><rect class="bar s3" x="374.9" y="8" width="45.1" height="28" rx="3"><title>uncovered 10.7%</title></rect><text class="axis" x="0" y="70" text-anchor="start">formula 29%</text><text class="axis" x="210.0" y="70" text-anchor="middle">slot 60%</text><text class="axis" x="420" y="70" text-anchor="end">uncovered 11%</text></svg>
+  </div>
+ </div>
+ <div class="card"><h2>Procedure (WIP)</h2>
+  <ol class="flow"><li class="stage done"><div class="num">1</div><div class="body"><div class="head"><b>Corpus + manifest</b><span class="badge done"><span aria-hidden="true">✓</span> done</span></div><p>``resolutions_flat`` and gold joins via ``data_io``; provenance on pipeline writes.</p><p class="issue">Local paths only in ``data_manifest.local.toml``.</p><p class="where"><a href="../../docs/DATA.md">docs/DATA.md</a></p></div></li><li class="stage done"><div class="num">2</div><div class="body"><div class="head"><b>Whole-resolution retrieval</b><span class="badge done"><span aria-hidden="true">✓</span> done</span></div><p>R1 aanstelling: TF-IDF judged, selection frozen. L1 missive receipt: holdout gate closed.</p><p class="issue">L3 harvest parked; R2 pre-1705 expansion deferred.</p><p class="where"><a href="../../plans/milestones/R1-aanstelling-retrieval.md">plans/milestones/R1-aanstelling-retrieval.md</a></p></div></li><li class="stage done"><div class="num">3</div><div class="body"><div class="head"><b>Span boundary evolution (S1)</b><span class="badge done"><span aria-hidden="true">✓</span> done</span></div><p>TF-IDF windows → Smith–Waterman → DAG; stop before GysBERT.</p><p class="issue">Registry stub ``formula_templates`` is the boundary harness for 18c framing.</p><p class="where"><a href="../../docs/formula-boundary-evolution.md">docs/formula-boundary-evolution.md</a></p></div></li><li class="stage working"><div class="num">4</div><div class="body"><div class="head"><b>Measured formula types + blueprints</b><span class="badge working"><span aria-hidden="true">●</span> in progress</span></div><p>Six blueprint openers on 1780 (requeste dual-opener, missive, advies, appointment, rapport, …).</p><p class="issue">ES gold re-pinned 2026-10-21; full re-fetch of three ``*_es_gold`` sets still owed.</p><p class="where"><a href="../../docs/formula-abstraction-design.md">docs/formula-abstraction-design.md</a></p></div></li><li class="stage done"><div class="num">5</div><div class="body"><div class="head"><b>Growth spine (decision start → mid → after)</b><span class="badge done"><span aria-hidden="true">✓</span> done</span></div><p>Seam at ``goedgevonden en verstaan``; baked mid/after slot lefts through STEPT_decision_i.</p><p class="issue">Park skims reviewed (dat / mits / mits-role); no new bakes without human call.</p><p class="where"><a href="../../docs/PRINCIPLES.md">docs/PRINCIPLES.md</a></p></div></li><li class="stage working"><div class="num">6</div><div class="body"><div class="head"><b>Span-cover inventory</b><span class="badge working"><span aria-hidden="true">●</span> in progress</span></div><p>Iterative cover → uncovered → bake/list-fill; 1780 plant uncovered ~10.7% after stall.</p><p class="issue">Stall queue parked (thin heads); opening inventory = growth edge, not 5-gram archaeology.</p><p class="where"><a href="../../plans/steps/STEPT1ap-span-cover-iterate.md">plans/steps/STEPT1ap-span-cover-iterate.md</a></p></div></li><li class="stage working"><div class="num">7</div><div class="body"><div class="head"><b>Hinge matrix + resolution DAG</b><span class="badge working"><span aria-hidden="true">●</span> in progress</span></div><p>Peer lexicon from republic-classification; P(next|current) + first weighted DAGs.</p><p class="issue">Multi-year smokes in proof reports; extend matrix when the active step needs a new year.</p><p class="where"><a href="../../docs/resolution-graph-design.md">docs/resolution-graph-design.md</a></p></div></li><li class="stage parked"><div class="num">8</div><div class="body"><div class="head"><b>FormulaSearch path (M1)</b><span class="badge parked"><span aria-hidden="true">‖</span> parked</span></div><p>``formula_detection`` adapters wired; sample corpus step not opened.</p><p class="issue">Not the harness for Track T; resume only when S/T pauses.</p><p class="where"><a href="../../plans/milestones/M1-first-slice.md">plans/milestones/M1-first-slice.md</a></p></div></li></ol>
+  <div class="legend"><span class="badge done"><span aria-hidden="true">✓</span> done</span> <span class="badge working"><span aria-hidden="true">●</span> in progress</span> <span class="badge question"><span aria-hidden="true">?</span> open question</span> <span class="badge parked"><span aria-hidden="true">‖</span> parked</span></div>
+ </div>
+</div>
+
+<div class="card"><h2>North star</h2>
+ <p>One object: <b>formula-in-effect</b> — recurrence, hinge, function, composition gaps. Position interprets; metrics propose;
+ humans name. Science uses the canonic form; skim xlsx for humans, JSONL machine-only. Growth order:
+ decision start → mid → after; a seam ends the formula. See
+ <a href="../../docs/resolution-graph-design.md">resolution-graph-design</a> and
+ <a href="../../docs/formula-abstraction-design.md">formula-abstraction-design</a>.</p>
+</div>
+
+<div class="cols">
+ <div class="card"><h2>Side tracks</h2><div class="scroll"><table><tr><td>Presence lists 1630–1704</td><td><span class="badge out"><span aria-hidden="true">–</span> not started</span></td><td>session JSON harvest</td><td><a href="../../plans/presence-lists-1630-1704-side-plan.md">plans/presence-lists-1630-1704-side-plan.md</a></td></tr><tr><td>R2 pre-1705 aanstelling</td><td><span class="badge out"><span aria-hidden="true">–</span> not started</span></td><td>615 keeps as expansion exemplars</td><td><a href="../../plans/milestones/R2-pre1705-aanstelling-expansion.md">plans/milestones/R2-pre1705-aanstelling-expansion.md</a></td></tr><tr><td>S1 17c requeste templates</td><td><span class="badge parked"><span aria-hidden="true">‖</span> parked</span></td><td>after 18c framing stable</td><td><a href="../../plans/deferred/S1-17c-requeste-templates.md">plans/deferred/S1-17c-requeste-templates.md</a></td></tr><tr><td>Neural span eval (GysBERT)</td><td><span class="badge parked"><span aria-hidden="true">‖</span> parked</span></td><td>after STEPS4 stop</td><td><a href="../../plans/deferred/S1-neural-span-eval.md">plans/deferred/S1-neural-span-eval.md</a></td></tr><tr><td>5-gram family fold ladder</td><td><span class="badge parked"><span aria-hidden="true">‖</span> parked</span></td><td>archaeology; not growth edge</td><td><a href="../../docs/DECISIONS.md">docs/DECISIONS.md</a></td></tr></table></div></div>
+ <div class="card"><h2>Recent decisions</h2><div class="scroll"><table class="log"><tr><td>2026-10-21</td><td>ES index re-pin</td><td>Resolution ids stable on full_resolutions-2025-02-20; recheck improves all three openers</td></tr><tr><td>2026-10-26</td><td>Formula-in-effect ontology</td><td>Hinge witnesses; fold/5-gram ladder parked as archaeology</td></tr><tr><td>2026-11</td><td>Growth spine locked</td><td>Decision start → mid → after; span-cover = iterative inventory</td></tr><tr><td>2026-11</td><td>STEPT_graph_a</td><td>Peer lexicon + hinge DAG; 1780 path-in-DAG ~0.965 (proof NOTES)</td></tr><tr><td>2026-11</td><td>Span-cover iterate</td><td>1780 U 0.297→0.107 then stall; queue human-name-or-park</td></tr></table></div></div>
+</div>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+mermaid.initialize({ startOnLoad: true, theme: dark ? "dark" : "neutral", securityLevel: "loose" });
+</script>
+</main></body></html>

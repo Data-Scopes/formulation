@@ -75,6 +75,14 @@ Edges with y ≥ 4.5% or (p ≥ 20% and n ≥ 80).
 | spine_requeste_gesonden → END | 103 | 1.00 | 0.04 |
 | spine_mits_deesen_te → spine_versoeken_de | 90 | 0.38 | 0.03 |
 
+## Decide seam DAG (`waar_op` →)
+
+Skim: top out-edges at the decide seam and after arms (TB; no mid/open loops). Full reachability: ``{stem}-waar-op-after-detail.svg``.
+
+![Decide seam DAG — 1780](../../../output/formula_hinge_sequence_1780-waar-op-after.png)
+
+*Decide seam DAG — 1780*
+
 ## Decide path distribution
 
 Mass split at the decide seam (`waar_op`) and after `goedgevonden`. **p** = P(next|current); **y** / pct_of_year = share of year.

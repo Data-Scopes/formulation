@@ -127,6 +127,253 @@ def _edge_weight(p: float | None) -> str:
     return str(max(1, int(1 + 80 * p_f)))
 
 
+SEAM_PINNED_OUT: dict[str, tuple[str, ...]] = {
+    "waar_op": ("goedgevonden", "geen_resolutie", "END"),
+    "geen_resolutie": ("END",),
+    "goedgevonden": (
+        "END",
+        "decision_positive",
+        "in_handen",
+        "spine_mits_deesen_te",
+        "spine_dat_ten",
+        "spine_dat_copie_voorschreeve",
+    ),
+}
+
+
+def select_waar_op_skim_edges(
+    dag: dict[str, Any],
+    n_resolutions: int,
+    *,
+    min_y: float = 0.008,
+    min_n: int = 5,
+    max_out_default: int = 3,
+    max_out: dict[str, int] | None = None,
+) -> list[tuple[str, str, float, float, int]]:
+    """Concise ``waar_op`` forward view: decide + after bands only, capped out-degree.
+
+    Drops opening/mid back-edges (e.g. ``spine_requeste_van`` → ``waar_op``) and thin
+    residual tails. Pinned out-edges at the seam match the canonical decide→after read.
+    """
+    max_out = max_out or {"waar_op": 6, "goedgevonden": 8, "geen_resolutie": 2}
+    by_from: dict[str, list[tuple[str, str, float, float, int]]] = {}
+    for e in dag.get("edges") or []:
+        a = str(e.get("from_id"))
+        b = str(e.get("to_id"))
+        n = int(e.get("n_adjacent") or 0)
+        p_raw = e.get("p_adjacent")
+        p = float(p_raw) if p_raw is not None else 0.0
+        y = (n / n_resolutions) if n_resolutions else 0.0
+        by_from.setdefault(a, []).append((a, b, p, y, n))
+
+    def ok_target(b: str) -> bool:
+        if b == "END":
+            return True
+        if b == "waar_op":
+            return False
+        return band_for(b) in {"decide", "after"}
+
+    def pick_rows(src: str) -> list[tuple[str, str, float, float, int]]:
+        cap = max_out.get(src, max_out_default)
+        outs = sorted(by_from.get(src, []), key=lambda r: -r[4])
+        by_to = {row[1]: row for row in outs}
+        chosen: list[tuple[str, str, float, float, int]] = []
+        seen_to: set[str] = set()
+
+        def try_add(row: tuple[str, str, float, float, int]) -> bool:
+            _a, b, _p, y, n = row
+            if b in seen_to or not ok_target(b):
+                return False
+            if y < min_y and n < min_n:
+                return False
+            chosen.append(row)
+            seen_to.add(b)
+            return True
+
+        for pin in SEAM_PINNED_OUT.get(src, ()):
+            if pin in by_to:
+                try_add(by_to[pin])
+        if src in SEAM_PINNED_OUT:
+            return chosen
+        for row in outs:
+            if len(chosen) >= cap:
+                break
+            try_add(row)
+        return chosen
+
+    kept: list[tuple[str, str, float, float, int]] = []
+    seen_e: set[tuple[str, str]] = set()
+
+    def add(row: tuple[str, str, float, float, int]) -> None:
+        key = (row[0], row[1])
+        if key in seen_e:
+            return
+        _a, b, _p, y, n = row
+        if not ok_target(b) or (y < min_y and n < min_n):
+            return
+        seen_e.add(key)
+        kept.append(row)
+
+    for row in pick_rows("waar_op"):
+        add(row)
+
+    seam_heads = {
+        row[1] for row in kept if row[0] == "waar_op" and row[1] in {"goedgevonden", "geen_resolutie"}
+    }
+    for src in seam_heads:
+        for row in pick_rows(src):
+            add(row)
+
+    after_spines = {
+        row[1]
+        for row in kept
+        if row[0] == "goedgevonden" and str(row[1]).startswith("spine_")
+    }
+    for src in sorted(after_spines):
+        outs = sorted(by_from.get(src, []), key=lambda r: -r[4])
+        for row in outs[:2]:
+            add(row)
+            if row[1] != "END" and str(row[1]).startswith("spine_"):
+                for row2 in sorted(by_from.get(row[1], []), key=lambda r: -r[4])[:1]:
+                    add(row2)
+
+    kept.sort(key=lambda t: (-t[4], t[0], t[1]))
+    return kept
+
+
+def _hinge_edge_rows(
+    dag: dict[str, Any],
+    n_resolutions: int,
+) -> dict[str, list[tuple[str, str, float, float, int]]]:
+    by_from: dict[str, list[tuple[str, str, float, float, int]]] = {}
+    for e in dag.get("edges") or []:
+        a = str(e.get("from_id"))
+        b = str(e.get("to_id"))
+        n = int(e.get("n_adjacent") or 0)
+        p_raw = e.get("p_adjacent")
+        p = float(p_raw) if p_raw is not None else 0.0
+        y = (n / n_resolutions) if n_resolutions else 0.0
+        by_from.setdefault(a, []).append((a, b, p, y, n))
+    return by_from
+
+
+def _waar_op_ok_target(b: str) -> bool:
+    if b == "END":
+        return True
+    if b == "waar_op":
+        return False
+    return band_for(b) in {"decide", "after"}
+
+
+def select_waar_op_medium_edges(
+    dag: dict[str, Any],
+    n_resolutions: int,
+    *,
+    min_y: float = 0.01,
+    min_n: int = 10,
+    max_depth: int = 3,
+) -> list[tuple[str, str, float, float, int]]:
+    """Between skim and detail: capped BFS from ``waar_op`` without mid/open loops.
+
+    Expands only from ``waar_op``, ``goedgevonden``, ``geen_resolutie``, and
+    ``spine_*`` nodes (not through ``decision_positive`` / ``in_handen`` chains).
+    """
+    by_from = _hinge_edge_rows(dag, n_resolutions)
+    seam_expand = frozenset({"waar_op", "goedgevonden", "geen_resolutie"})
+    caps = {"waar_op": 6, "goedgevonden": 9, "geen_resolutie": 4}
+
+    def out_cap(src: str) -> int:
+        return caps.get(src, 5 if src.startswith("spine_") else 4)
+
+    kept: list[tuple[str, str, float, float, int]] = []
+    seen_e: set[tuple[str, str]] = set()
+
+    def add(row: tuple[str, str, float, float, int]) -> None:
+        key = (row[0], row[1])
+        if key in seen_e:
+            return
+        _a, b, _p, y, n = row
+        if not _waar_op_ok_target(b) or (y < min_y and n < min_n):
+            return
+        seen_e.add(key)
+        kept.append(row)
+
+    def may_expand(src: str) -> bool:
+        return src in seam_expand or src.startswith("spine_")
+
+    depths: dict[str, int] = {"waar_op": 0}
+    frontier: set[str] = {"waar_op"}
+    while frontier:
+        nxt: set[str] = set()
+        for src in sorted(frontier):
+            if depths[src] >= max_depth:
+                continue
+            outs = sorted(by_from.get(src, []), key=lambda r: -r[4])
+            taken = 0
+            for row in outs:
+                if taken >= out_cap(src):
+                    break
+                b = row[1]
+                if not _waar_op_ok_target(b):
+                    continue
+                y, n = row[3], row[4]
+                if y < min_y and n < min_n:
+                    continue
+                add(row)
+                taken += 1
+                if b == "END" or not may_expand(src):
+                    continue
+                if b in depths:
+                    continue
+                if may_expand(b) or (b.startswith("spine_")):
+                    depths[b] = depths[src] + 1
+                    if may_expand(b):
+                        nxt.add(b)
+        frontier = nxt
+
+    for row in select_waar_op_skim_edges(dag, n_resolutions):
+        add(row)
+    kept.sort(key=lambda t: (-t[4], t[0], t[1]))
+    return kept
+
+
+def select_waar_op_subgraph_edges(
+    dag: dict[str, Any],
+    n_resolutions: int,
+    *,
+    min_y: float = 0.005,
+    min_n: int = 3,
+) -> list[tuple[str, str, float, float, int]]:
+    """Edges reachable forward from ``waar_op`` (decide seam + after-decision arms)."""
+    by_from: dict[str, list[tuple[str, str, float, float, int]]] = {}
+    for e in dag.get("edges") or []:
+        a = str(e.get("from_id"))
+        b = str(e.get("to_id"))
+        n = int(e.get("n_adjacent") or 0)
+        p_raw = e.get("p_adjacent")
+        p = float(p_raw) if p_raw is not None else 0.0
+        y = (n / n_resolutions) if n_resolutions else 0.0
+        by_from.setdefault(a, []).append((a, b, p, y, n))
+
+    kept: list[tuple[str, str, float, float, int]] = []
+    frontier = {"waar_op"}
+    seen: set[str] = set(frontier)
+    while frontier:
+        nxt: set[str] = set()
+        for src in frontier:
+            for row in by_from.get(src, []):
+                _a, b, p, y, n = row
+                if y < min_y and n < min_n:
+                    continue
+                kept.append(row)
+                if b != "END" and b not in seen:
+                    seen.add(b)
+                    nxt.add(b)
+        frontier = nxt
+    kept.sort(key=lambda t: -t[4])
+    return kept
+
+
 def select_overview_edges(
     dag: dict[str, Any],
     n_resolutions: int,
@@ -360,6 +607,51 @@ def render_ortho_colored(
     return written
 
 
+def write_waar_op_after_figures(
+    *,
+    dag: dict[str, Any],
+    n_resolutions: int,
+    out_dir: Path,
+    stem: str,
+    nodes: list[dict[str, Any]] | None = None,
+) -> dict[str, Path]:
+    """Skim + optional detail seam DAGs under ``out_dir``."""
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    paths: dict[str, Path] = {}
+
+    def _write(
+        edges: list[tuple[str, str, float, float, int]],
+        suffix: str,
+        key: str,
+        rankdir: Rankdir,
+    ) -> None:
+        if not edges:
+            return
+        present = {a for a, *_ in edges} | {b for _, b, *_ in edges}
+        surfaces = {k: v for k, v in surface_lookup(nodes).items() if k in present}
+        written = render_ortho_colored(
+            edges,
+            out_dir / f"{stem}-waar-op-after{suffix}",
+            rankdir=rankdir,
+            formats=("png", "pdf", "svg"),
+            legend=False,
+            surfaces=surfaces,
+        )
+        for fmt, path in written.items():
+            paths[f"{key}_{fmt}"] = path
+
+    skim = select_waar_op_skim_edges(dag, n_resolutions)
+    _write(skim, "", "waar_op_after", "TB")
+
+    medium = select_waar_op_medium_edges(dag, n_resolutions)
+    _write(medium, "-medium", "waar_op_after_medium", "TB")
+
+    detail = select_waar_op_subgraph_edges(dag, n_resolutions)
+    _write(detail, "-detail", "waar_op_after_detail", "LR")
+    return paths
+
+
 def write_report_figures(
     *,
     dag: dict[str, Any],
@@ -390,4 +682,13 @@ def write_report_figures(
         )
         for fmt, path in written.items():
             paths[f"{key}_{fmt}"] = path
+    paths.update(
+        write_waar_op_after_figures(
+            dag=dag,
+            n_resolutions=n_resolutions,
+            out_dir=out_dir,
+            stem=stem,
+            nodes=nodes,
+        )
+    )
     return paths

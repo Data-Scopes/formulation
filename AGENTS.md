@@ -9,6 +9,7 @@ Also read this file, `docs/DATA.md`, and `PLAN.md` before writing pipeline code.
 
 - Formula-in-effect: recurrence + hinge + function + composition/gaps; position interprets, does not invent.
 - Real units: hinge → composition → human-named template. Variants are not types.
+- Hinge = ontology unit; spine = growth order (decide → mid → after); `spine_*` = provenance on that path — see [`docs/PRINCIPLES.md`](docs/PRINCIPLES.md) §2.
 - Harvest / fold / overlap / sequence / cliff rows are **witnesses**, not almost-formulas.
 - Metrics propose; a human names. No auto-mint / auto-promote / auto-merge.
 - Science uses the canonic form. Skim xlsx for humans; JSONL is machine-only.
@@ -68,6 +69,10 @@ uv run archive-scan /path/to/folder --model qwen2.5-coder:latest
 - Do not drop metadata fields from domain records when transforming.
 - Do not mutate canonical reference files in place; write versioned outputs.
 - Promote JSONL → Parquet only when schema is stable for one review cycle.
+
+## Control overview
+
+Human navigation map (tracks, WIP, waiting-on-you): [`docs/CONTROL.md`](docs/CONTROL.md) → [`docs/evidence/control_overview.html`](docs/evidence/control_overview.html). Regen: `uv run python scripts/control_overview_html.py`.
 
 ## Session workflow
 

@@ -31,6 +31,16 @@ A variant, surface, spelling, or slot filler is not a type. NER tags and
 25–50 named types. Six opener blueprints is opener-biased. Hundreds of named
 ids oversplit. Fold-family counts are archaeology. The band is not a quota.
 
+### Hinge vs spine
+
+| Term | Kind | Meaning |
+|------|------|---------|
+| **Hinge** | Ontology | The real form unit: recurring skeleton + procedural function. Lives in the hinge ledger (`goedgevonden`, `waar_op`, `missive`, …). Types are (usually) named hinges. |
+| **Spine** | Growth order | The path along which typology is grown: **decision start → mid → after decision** (§8). Not a second species of formula. |
+| **`spine_*` in code** | Provenance label | Named carriers / slot lefts harvested on that growth path (`houdende`, `mits_deesen_te`, `dat_ten`, … via `opener_candidates`). Same composition graph as hinges; the prefix marks how they entered the inventory, not a weaker ontology. |
+
+Do not treat “spine” as “almost-hinge.” A spine node that a human names is a hinge (or a frozen composition). Until named, it is inventory on the growth path.
+
 ## 3. Witnesses are not formulas
 
 These attest recurrence, straddles, or chains. They do not mint types:
@@ -79,6 +89,8 @@ character-tolerant search. Cliff rank measures alikeness. Embeddings are a
 residual check after naming. Period and HTR are finding problems.
 
 ## 8. Growth follows the spine
+
+The **spine** is the growth order (see §2 hinge vs spine), not a formula class.
 
 Order: **decision start → mid (opening to decision) → after decision.**
 Opening span-cover is inventory.

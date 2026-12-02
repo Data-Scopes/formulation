@@ -430,6 +430,16 @@ def build_report_markdown(
             "",
             _df_markdown(frames["overview"], cols=["edge", "n", "p", "y"]),
             "",
+            "## Decide seam DAG (`waar_op` →)",
+            "",
+            "Skim (default), medium, and full detail: ``{stem}-waar-op-after.svg``, "
+            "``-waar-op-after-medium.svg``, ``-waar-op-after-detail.svg``.",
+            "",
+        ]
+    )
+    lines.extend(_img("waar_op_after_png", f"Decide seam DAG — {year}"))
+    lines.extend(
+        [
             "## Decide path distribution",
             "",
             "Mass split at the decide seam (`waar_op`) and after `goedgevonden`. "
@@ -576,6 +586,17 @@ def write_report_html(
     else:
         dag_tb = _fig("tb_png", "TB")
     dag_figs = dag_tb + _fig("lr_png", "LR")
+    waar_op_svg = figures.get("waar_op_after_svg")
+    if waar_op_svg is not None and Path(waar_op_svg).is_file():
+        waar_op_dag = (
+            '<figure class="svg-fig">'
+            f"{_inline_svg(Path(waar_op_svg))}"
+            f"<figcaption>Decide seam DAG — <strong>skim</strong> (labels = <strong>p</strong>). "
+            f"Also: <code>{html.escape(stem)}-waar-op-after-medium.svg</code>, "
+            f"<code>{html.escape(stem)}-waar-op-after-detail.svg</code></figcaption></figure>"
+        )
+    else:
+        waar_op_dag = _fig("waar_op_after_png", "Decide seam DAG (waar_op →)")
     seam_fig = _fig("decide_seam_png", "Seam: next after waar_op")
     after_fig = _fig("decide_after_png", "After goedgevonden")
     pol_fig = _fig("decide_polarity_png", "Polarity among waar_op hits")
@@ -681,6 +702,9 @@ def write_report_html(
 {surf_html}
 <h3>Overview edges</h3>
 {_df_html(frames["overview"], cols=["edge", "n", "p", "y"])}
+<h2>Decide seam DAG (<code>waar_op</code> →)</h2>
+<p class="note">Forward reachability from the decide cue: seam split and after-decision arms (no opening/mid).</p>
+{waar_op_dag}
 <h2>Decide path distribution</h2>
 <p class="note">Mass split at the decide seam (<code>waar_op</code>) and after <code>goedgevonden</code>.
 <strong>p</strong> = P(next|current); pct_of_year = share of year.</p>

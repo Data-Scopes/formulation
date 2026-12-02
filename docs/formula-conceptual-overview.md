@@ -27,6 +27,8 @@ A stretch counts as a formula only if **all** hold:
 | **Named formula / template** | Human claim that a hinge (rarely a frozen composition) is a catalogue type |
 | **Variant / surface** | Spelling, slot filler, period inventory — not a new type |
 
+**Hinge vs spine:** hinge = ontology unit; spine = growth order (decide → mid → after); `spine_*` in code = provenance on that path, not a second formula class. Canonical wording: [`PRINCIPLES.md`](PRINCIPLES.md) §2.
+
 **Polarity vs NER:** formulas are the form; the composition DAG is the content. NER inverts that (entities/placement are the content axis). Track S alignment DAG is span-finding over form — not the composition DAG. See DECISIONS 2026-10-27.
 
 **Harvest rows are witnesses; they are not almost-formulas.** 5-gram dumps, fold families, overlap edges, and sequence-matrix nodes attest recurrence, straddles, or chains — they do not mint types. See [`DECISIONS.md`](DECISIONS.md) 2026-10-26 redesign pause.
