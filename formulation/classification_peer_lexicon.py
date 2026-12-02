@@ -6,6 +6,7 @@ Phrases / variants / distractors only. No auto-mint into formula_templates.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -23,7 +24,7 @@ FIXTURE_PATH = (
 # Unmapped nodes stay peer witnesses only.
 SOURCE_TO_HINGE: dict[str, str | None] = {
     "gedelibereert_hinge": "waar_op",
-    "deliberatie_hinge": None,  # register cue; not a hinge_id in our ledger
+    "deliberatie_hinge": "waar_op",  # na(e) voorgaende deliberatie = wording of waar_op
     "goedgevonden": "goedgevonden",
     "geen_resolutie_gevallen": "geen_resolutie",
     "consent": "decision_positive",
@@ -203,6 +204,10 @@ def load_peer_rows(path: Path | None = None) -> list[dict[str, Any]]:
     return [annotate_row(r) for r in load_jsonl(p)]
 
 
+# "in deliberatie geleijt/geleyt/geleit" opens a deliberation; not a waar_op wording.
+_EXCLUDED_PEER_SURFACE_RE = re.compile(r"\bin\s+deliberatie\s+gele", re.I)
+
+
 def surfaces_for_hinge(
     rows: list[dict[str, Any]],
     hinge_id: str,
@@ -215,6 +220,8 @@ def surfaces_for_hinge(
             continue
         for s in [r.get("phrase"), *(r.get("variants") or [])]:
             if not s:
+                continue
+            if _EXCLUDED_PEER_SURFACE_RE.search(str(s)):
                 continue
             key = str(s).casefold()
             if key in seen:

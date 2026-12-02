@@ -111,6 +111,8 @@ def _metrics_row(matrix: dict[str, Any], dag: dict[str, Any], cover: dict[str, A
         "frac_hits_1": cover.get("frac_hits_1"),
         "frac_hits_ge2": cover.get("frac_hits_ge2"),
         "frac_path_in_dag": cover.get("frac_path_in_dag"),
+        "frac_caps_any": cover.get("frac_caps_any"),
+        "frac_caps_waar": cover.get("frac_caps_waar"),
         "mermaid": mermaid_from_dag(dag),
     }
 
@@ -135,6 +137,8 @@ def _write_canonical(
                 "year": s.get("year"),
                 "n_hits": s.get("n_hits"),
                 "ordered_ids": s.get("ordered_ids"),
+                "waar_op_wording": s.get("waar_op_wording"),
+                "caps_marks": s.get("caps_marks"),
                 "is_empty": s.get("is_empty"),
             }
             for s in sequences

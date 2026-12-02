@@ -45,6 +45,54 @@ LOGICAL_COVER = "formula_hinge_sequence_cover"
 LOGICAL_XLSX = "formula_hinge_sequence_xlsx"
 LOGICAL_GAP_XLSX = "formula_hinge_sequence_gap_xlsx"
 
+# waar_op = deliberation only. Bare "WAAR op" is a shared lead-in (also opens
+# "WAAR op geen resolutie is gevallen") and is NOT a surface of any hinge.
+WAAR_OP_WORDINGS: dict[str, tuple[str, ...]] = {
+    "waar_op_gedelibereert": (
+        "WAAR op gedelibereert",
+        "Waer op gedelibereert",
+        "waarop gedelibereert",
+        "waerop gedelibereert",
+        "WAAR op gedelibereert zynde",
+        "Waer op gedelibereert sijnde",
+        "WAAR op gedelibereert zijnde",
+        "Waer op gedelibereert synde",
+        "WAAR op gedelibereerdt zynde",
+    ),
+    "na_voorgaende_deliberatie": (
+        "na voorgaande deliberatie",
+        "na voorgaende deliberatie",
+        "nae voorgaende deliberatie",
+        "naer voorgaende deliberatie",
+        "naar voorgaande deliberatie",
+        "na deliberatie",
+        "nae deliberatie",
+        "naer deliberatie",
+    ),
+}
+_WAAR_OP_BARE = frozenset({"waar op", "waer op", "waarop", "waerop"})
+_WAAR_OP_WORDING_BY_SURFACE: dict[str, str] = {
+    s.casefold(): g for g, ss in WAAR_OP_WORDINGS.items() for s in ss
+}
+
+# Lead-in forms that belong to the null decision, not to waar_op.
+GEEN_RESOLUTIE_LEADIN_SURFACES: tuple[str, ...] = (
+    "waar op geen resolutie is gevallen",
+    "waer op geen resolutie en is gevallen",
+    "waarop geen resolutie is gevallen",
+)
+
+
+def waar_op_wording(surface: str) -> str:
+    """Wording group of a waar_op surface (table first, then a conservative guess)."""
+    key = str(surface).casefold().strip()
+    if key in _WAAR_OP_WORDING_BY_SURFACE:
+        return _WAAR_OP_WORDING_BY_SURFACE[key]
+    if "deliberatie" in key and "gedelibereer" not in key:
+        return "na_voorgaende_deliberatie"
+    return "waar_op_gedelibereert"
+
+
 # Mits decision-role grant + assignment (STEPT_decision_l); canonic null on pocket.
 DECISION_POSITIVE_SEED: tuple[str, ...] = (
     "consenteeren",
@@ -175,11 +223,20 @@ def apply_hinge_surface_seeds(
         elif hid in {"goedgevonden", "geen_resolutie", "waar_op", "in_handen"}:
             canonic = row.get("canonic")
             peer_s = surfaces_for_hinge(peer, hid)
-            row["surfaces"] = _uniq_surfaces(
+            extra: tuple[str, ...] = ()
+            if hid == "waar_op":
+                extra = tuple(s for ss in WAAR_OP_WORDINGS.values() for s in ss)
+            elif hid == "geen_resolutie":
+                extra = GEEN_RESOLUTIE_LEADIN_SURFACES
+            merged = _uniq_surfaces(
                 existing,
                 [canonic] if canonic else [],
                 peer_s,
+                extra,
             )
+            if hid == "waar_op":
+                merged = [m for m in merged if m.casefold().strip() not in _WAAR_OP_BARE]
+            row["surfaces"] = merged
         elif row.get("canonic"):
             row["surfaces"] = _uniq_surfaces(existing, [str(row["canonic"])])
         out.append(row)
@@ -332,7 +389,7 @@ def _hit_for_node(text: str, node: dict[str, Any]) -> dict[str, Any] | None:
             best = (span[0], span[1], str(surface))
     if best is None:
         return None
-    return {
+    hit = {
         "formula_id": str(node["node_id"]),
         "role": node.get("role"),
         "start_idx": best[0],
@@ -340,6 +397,9 @@ def _hit_for_node(text: str, node: dict[str, Any]) -> dict[str, Any] | None:
         "surface": best[2],
         "provisional": bool(node.get("provisional")),
     }
+    if str(node["node_id"]) == "waar_op":
+        hit["wording"] = waar_op_wording(best[2])
+    return hit
 
 
 def ordered_hits_for_text(
@@ -363,6 +423,48 @@ def ordered_hits_for_text(
     return kept
 
 
+_CAPS_STRIP = "\"'\u2018\u2019\u201c\u201d()[]{},.;:!?"
+
+
+def print_caps_marks(text: str) -> list[tuple[int, str]]:
+    """Sentence-initial all-caps tokens (>=2 letters): print attention signal.
+
+    Layout feature only (absent in handwriting); never formula evidence.
+    Returns (token_index, token) with token_index in ``tokenize`` indexing.
+    """
+    tokens = tokenize(text)
+    marks: list[tuple[int, str]] = []
+    prev_ends_sentence = True
+    for i, tok in enumerate(tokens):
+        core = tok.strip(_CAPS_STRIP)
+        letters = [c for c in core if c.isalpha()]
+        if (
+            prev_ends_sentence
+            and len(letters) >= 2
+            and core == core.upper()
+            and all(c.isalpha() or c in "-'" for c in core)
+        ):
+            marks.append((i, core))
+        prev_ends_sentence = tok.rstrip("\"'\u2018\u2019\u201c\u201d)]}").endswith(
+            (".", ";", ":", "!", "?")
+        )
+    return marks
+
+
+def caps_metrics(sequences: list[dict[str, Any]]) -> dict[str, float | None]:
+    """Per-year share of resolutions with >=1 mark / with a WAAR|WAER mark."""
+    n = len(sequences)
+    if n == 0:
+        return {"frac_caps_any": None, "frac_caps_waar": None}
+    any_n = sum(1 for s in sequences if s.get("caps_marks"))
+    waar_n = sum(
+        1
+        for s in sequences
+        if any(str(t).upper() in {"WAAR", "WAER"} for _, t in (s.get("caps_marks") or []))
+    )
+    return {"frac_caps_any": any_n / n, "frac_caps_waar": waar_n / n}
+
+
 def build_sequences(
     texts: Any,
     nodes: list[dict[str, Any]],
@@ -382,6 +484,11 @@ def build_sequences(
                 "n_hits": len(hits),
                 "ordered_ids": [h["formula_id"] for h in hits],
                 "hits": hits,
+                "waar_op_wording": next(
+                    (h.get("wording") for h in hits if h["formula_id"] == "waar_op"),
+                    None,
+                ),
+                "caps_marks": print_caps_marks(text),
                 "is_empty": len(hits) == 0,
             }
         )
@@ -639,7 +746,12 @@ def cover_report(
         "residual_sample": residual[:50],
         "dag_min_n": dag.get("min_n"),
         "dag_n_edges": dag.get("n_edges"),
+        **_caps_round(caps_metrics(sequences)),
     }
+
+
+def _caps_round(m: dict[str, float | None]) -> dict[str, float | None]:
+    return {k: (round(v, 4) if v is not None else None) for k, v in m.items()}
 
 
 def gap_sample_rows(

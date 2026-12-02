@@ -44,3 +44,12 @@ def test_every_row_has_phrase() -> None:
             assert r["hinge_id"]
         else:
             assert r["hinge_id"] is None
+
+
+def test_deliberatie_hinge_maps_to_waar_op_without_geleijt() -> None:
+    from formulation.classification_peer_lexicon import SOURCE_TO_HINGE
+
+    assert SOURCE_TO_HINGE["deliberatie_hinge"] == "waar_op"
+    surf = [s.casefold() for s in surfaces_for_hinge(load_peer_rows(), "waar_op")]
+    assert "na voorgaende deliberatie" in surf
+    assert not any(s.startswith("in deliberatie gele") for s in surf)

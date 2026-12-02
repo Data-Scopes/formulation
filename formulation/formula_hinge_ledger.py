@@ -46,7 +46,7 @@ DEFAULT_SEED: tuple[dict[str, Any], ...] = (
     # --- decision / referral scaffolding ---
     {
         "hinge_id": "waar_op",
-        "canonic": "WAAR op",
+        "canonic": "WAAR op gedelibereert",
         "place_band": "decision",
         "move": "decide",
         "layer": "scaffolding",
