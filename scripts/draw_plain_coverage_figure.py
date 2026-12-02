@@ -83,7 +83,7 @@ def main(argv: list[str] | None = None) -> None:
     fig = plt.figure(figsize=(16, 11.5))
     gs = fig.add_gridspec(2, 2, width_ratios=[1.0, 1], height_ratios=[1, 0.16], wspace=0.62, hspace=0.12,
                           left=0.115, right=0.9, top=0.83, bottom=0.03)
-    fig.text(0.03, 0.955, "The further back in time, the less the 1780 wording is found", fontsize=19, weight="bold")
+    fig.text(0.03, 0.955, "Persistent formulas, changing surface forms", fontsize=19, weight="bold")
     fig.text(0.03, 0.925, f"Phrase set built on {years[-1]}, applied to {', '.join(map(str, years))}", fontsize=12, color=TEXT_2)
 
     n_hand = sum(1 for y in years if y < PRINT_YEAR)  # handwritten (HTR) before print
@@ -169,7 +169,7 @@ def main(argv: list[str] | None = None) -> None:
             hx.text(len(years) - 0.4, i - 0.45, COLUMN_TITLE.get(band, ""), fontsize=8.5, color=TEXT_2,
                     style="italic", va="top", ha="left", clip_on=False)
             prev = band
-    hx.set_title("How often each hinge's 1780 wording is found", loc="left", fontsize=13, weight="bold", pad=34)
+    hx.set_title("How often each formula is found in its 1780 wording", loc="left", fontsize=13, weight="bold", pad=34)
     if 0 < n_hand < len(years):
         hx.axvline(n_hand - 0.5, color=TEXT, linewidth=2.2)
         hx.text(n_hand - 0.5, len(rows) - 0.35, "printed from 1705", ha="left", va="top", fontsize=9, color=TEXT,

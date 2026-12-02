@@ -707,9 +707,9 @@ PLAIN_LABELS: dict[str, tuple[str, str]] = {
     "requeste_op_de": ("On the petition", "Op de Requeste"),
     "advies": ("Advice read out", "geleesen het Advis"),
     "rapport": ("Report heard", "gehoord het rapport"),
-    "welkom_sessie": ("Welcome, session opens", "verwelkomt"),
+    "welkom_sessie": ("Newly appointed member welcomed", "verwelkomt"),
     # hinges — what it is about
-    "advertentie": ("Giving notice of", "houdende advertentie"),
+    "advertentie": ("Reporting", "houdende advertentie"),
     "voldoening": ("In compliance with", "ter voldoening"),
     # hinges — the decision
     "waar_op": ("Whereupon, after deliberation", "Waar op gedelibereert"),

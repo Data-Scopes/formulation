@@ -4,7 +4,7 @@
 **n resolutions:** 2796  
 **DAG cut:** k ≥ 5  
 **Catalog nodes:** 35  
-**Matrix edges / DAG edges:** 304 / 143
+**Matrix edges / DAG edges:** 305 / 146
 
 Tables also as Excel: `output/{stem}-report-tables.xlsx` (pandas).
 
@@ -18,10 +18,10 @@ Plain-language figure: every hinge drawn, including rare ones and ones not found
 
 | band | pct |
 |---|---:|
-| 0 hits | 0.68% |
-| 1 hit | 2.83% |
-| ≥2 hits | 96.49% |
-| path in DAG | 96.49% |
+| 0 hits | 0.86% |
+| 1 hit | 1.82% |
+| ≥2 hits | 97.32% |
+| path in DAG | 97.32% |
 
 Edge labels = **p** = P(next|current). Tables also show **y** = n / year size.
 
@@ -51,39 +51,38 @@ Edges with y ≥ 4.5% or (p ≥ 20% and n ≥ 80).
 
 | edge | n | p | y |
 |---|---:|---:|---:|
-| waar_op → goedgevonden | 1162 | 0.49 | 0.42 |
+| waar_op → goedgevonden | 1422 | 0.78 | 0.51 |
 | missive → advertentie | 784 | 0.56 | 0.28 |
-| waar_op → geen_resolutie | 742 | 0.31 | 0.27 |
-| advertentie → waar_op | 734 | 0.87 | 0.26 |
+| versoeken → waar_op | 730 | 0.67 | 0.26 |
 | geen_resolutie → END | 728 | 0.97 | 0.26 |
-| versoeken → waar_op | 695 | 0.63 | 0.25 |
-| goedgevonden → END | 534 | 0.35 | 0.19 |
+| advertentie → geen_resolutie | 643 | 0.76 | 0.23 |
+| goedgevonden → END | 538 | 0.35 | 0.19 |
 | spine_requeste_van → spine_houdende | 471 | 0.73 | 0.17 |
-| spine_houdende → versoeken | 380 | 0.38 | 0.14 |
+| spine_houdende → versoeken | 387 | 0.39 | 0.14 |
 | missive → spine_houdende | 377 | 0.27 | 0.13 |
-| waar_op → END | 357 | 0.15 | 0.13 |
-| in_handen → END | 280 | 0.81 | 0.10 |
-| decision_positive → waar_op | 242 | 0.37 | 0.09 |
+| waar_op → END | 333 | 0.18 | 0.12 |
+| in_handen → END | 277 | 0.80 | 0.10 |
+| decision_positive → waar_op | 244 | 0.37 | 0.09 |
 | spine_houdende → spine_resolutie_van | 220 | 0.22 | 0.08 |
-| goedgevonden → spine_dat_ten | 209 | 0.14 | 0.07 |
-| spine_dat_ten → END | 208 | 0.81 | 0.07 |
-| goedgevonden → spine_mits_deesen_te | 204 | 0.13 | 0.07 |
-| versoeken → decision_positive | 203 | 0.19 | 0.07 |
-| spine_houdende → waar_op | 174 | 0.17 | 0.06 |
+| goedgevonden → spine_dat_ten | 210 | 0.14 | 0.08 |
+| spine_dat_ten → END | 209 | 0.81 | 0.07 |
+| goedgevonden → spine_mits_deesen_te | 206 | 0.13 | 0.07 |
+| versoeken → decision_positive | 206 | 0.19 | 0.07 |
 | goedgevonden → in_handen | 168 | 0.11 | 0.06 |
-| decision_positive → END | 160 | 0.24 | 0.06 |
+| decision_positive → END | 159 | 0.24 | 0.06 |
+| requeste_op_de → waar_op | 155 | 0.51 | 0.06 |
 | goedgevonden → spine_dat_copie_voorschreeve | 154 | 0.10 | 0.06 |
-| spine_resolutie_van → waar_op | 153 | 0.24 | 0.05 |
-| goedgevonden → decision_positive | 141 | 0.09 | 0.05 |
+| goedgevonden → decision_positive | 142 | 0.09 | 0.05 |
 | spine_requeste_van → versoeken | 137 | 0.21 | 0.05 |
-| requeste_op_de → goedgevonden | 125 | 0.41 | 0.04 |
-| requeste_op_de → versoeken | 107 | 0.35 | 0.04 |
+| spine_houdende → waar_op | 133 | 0.13 | 0.05 |
+| spine_resolutie_van → waar_op | 131 | 0.21 | 0.05 |
+| requeste_op_de → versoeken | 108 | 0.36 | 0.04 |
 | spine_requeste_gesonden → END | 103 | 1.00 | 0.04 |
 | spine_mits_deesen_te → spine_versoeken_de | 90 | 0.38 | 0.03 |
 
 ## Decide seam DAG (`waar_op` →)
 
-Skim: top out-edges at the decide seam and after arms (TB; no mid/open loops). Full reachability: ``{stem}-waar-op-after-detail.svg``.
+Skim (default), medium, and full detail: ``{stem}-waar-op-after.svg``, ``-waar-op-after-medium.svg``, ``-waar-op-after-detail.svg``.
 
 ![Decide seam DAG — 1780](../../../output/formula_hinge_sequence_1780-waar-op-after.png)
 
@@ -101,12 +100,9 @@ Mass split at the decide seam (`waar_op`) and after `goedgevonden`. **p** = P(ne
 
 | to_id | n | p | pct_of_src | pct_of_year |
 |---|---:|---:|---:|---:|
-| goedgevonden | 1162 | 0.49 | 0.49 | 0.42 |
-| geen_resolutie | 742 | 0.31 | 0.32 | 0.27 |
-| END | 357 | 0.15 | 0.15 | 0.13 |
-| welkom_sessie | 28 | 0.01 | 0.01 | 0.01 |
-| decision_positive | 20 | 0.01 | 0.01 | 0.01 |
-| versoeken | 18 | 0.01 | 0.01 | 0.01 |
+| goedgevonden | 1422 | 0.78 | 0.78 | 0.51 |
+| END | 333 | 0.18 | 0.18 | 0.12 |
+| welkom_sessie | 27 | 0.01 | 0.01 | 0.01 |
 
 ![After goedgevonden — 1780](../../../output/formula_hinge_sequence_1780-decide-dist-after.png)
 
@@ -116,12 +112,12 @@ Mass split at the decide seam (`waar_op`) and after `goedgevonden`. **p** = P(ne
 
 | to_id | n | p | pct_of_src | pct_of_year |
 |---|---:|---:|---:|---:|
-| END | 534 | 0.35 | 0.35 | 0.19 |
-| spine_dat_ten | 209 | 0.14 | 0.14 | 0.07 |
-| spine_mits_deesen_te | 204 | 0.13 | 0.13 | 0.07 |
+| END | 538 | 0.35 | 0.35 | 0.19 |
+| spine_dat_ten | 210 | 0.14 | 0.14 | 0.08 |
+| spine_mits_deesen_te | 206 | 0.13 | 0.13 | 0.07 |
 | in_handen | 168 | 0.11 | 0.11 | 0.06 |
 | spine_dat_copie_voorschreeve | 154 | 0.10 | 0.10 | 0.06 |
-| decision_positive | 141 | 0.09 | 0.09 | 0.05 |
+| decision_positive | 142 | 0.09 | 0.09 | 0.05 |
 | spine_requeste_gesonden | 34 | 0.02 | 0.02 | 0.01 |
 | spine_missive_gesteld | 24 | 0.02 | 0.02 | 0.01 |
 | spine_resolutie_van | 17 | 0.01 | 0.01 | 0.01 |
@@ -135,35 +131,35 @@ Mass split at the decide seam (`waar_op`) and after `goedgevonden`. **p** = P(ne
 
 | bucket | n | pct_of_waar_op | pct_of_year |
 |---|---:|---:|---:|
-| goedgevonden only | 1230 | 0.52 | 0.44 |
-| geen_resolutie only | 735 | 0.31 | 0.26 |
-| both | 13 | 0.01 | 0.00 |
-| neither (waar_op only / other) | 395 | 0.17 | 0.14 |
+| goedgevonden only | 1446 | 0.79 | 0.52 |
+| geen_resolutie only | 3 | 0.00 | 0.00 |
+| both | 8 | 0.00 | 0.00 |
+| neither (waar_op only / other) | 374 | 0.20 | 0.13 |
 
 ## Top edges (all DAG)
 
 | edge | n | p | y |
 |---|---:|---:|---:|
-| waar_op → goedgevonden | 1162 | 0.49 | 0.42 |
+| waar_op → goedgevonden | 1422 | 0.78 | 0.51 |
 | missive → advertentie | 784 | 0.56 | 0.28 |
-| waar_op → geen_resolutie | 742 | 0.31 | 0.27 |
-| advertentie → waar_op | 734 | 0.87 | 0.26 |
+| versoeken → waar_op | 730 | 0.67 | 0.26 |
 | geen_resolutie → END | 728 | 0.97 | 0.26 |
-| versoeken → waar_op | 695 | 0.63 | 0.25 |
-| goedgevonden → END | 534 | 0.35 | 0.19 |
+| advertentie → geen_resolutie | 643 | 0.76 | 0.23 |
+| goedgevonden → END | 538 | 0.35 | 0.19 |
 | spine_requeste_van → spine_houdende | 471 | 0.73 | 0.17 |
-| spine_houdende → versoeken | 380 | 0.38 | 0.14 |
+| spine_houdende → versoeken | 387 | 0.39 | 0.14 |
 | missive → spine_houdende | 377 | 0.27 | 0.13 |
-| waar_op → END | 357 | 0.15 | 0.13 |
-| in_handen → END | 280 | 0.81 | 0.10 |
-| decision_positive → waar_op | 242 | 0.37 | 0.09 |
+| waar_op → END | 333 | 0.18 | 0.12 |
+| in_handen → END | 277 | 0.80 | 0.10 |
+| decision_positive → waar_op | 244 | 0.37 | 0.09 |
 | spine_houdende → spine_resolutie_van | 220 | 0.22 | 0.08 |
-| goedgevonden → spine_dat_ten | 209 | 0.14 | 0.07 |
-| spine_dat_ten → END | 208 | 0.81 | 0.07 |
-| goedgevonden → spine_mits_deesen_te | 204 | 0.13 | 0.07 |
-| versoeken → decision_positive | 203 | 0.19 | 0.07 |
-| spine_houdende → waar_op | 174 | 0.17 | 0.06 |
+| goedgevonden → spine_dat_ten | 210 | 0.14 | 0.08 |
+| spine_dat_ten → END | 209 | 0.81 | 0.07 |
+| goedgevonden → spine_mits_deesen_te | 206 | 0.13 | 0.07 |
+| versoeken → decision_positive | 206 | 0.19 | 0.07 |
 | goedgevonden → in_handen | 168 | 0.11 | 0.06 |
+| decision_positive → END | 159 | 0.24 | 0.06 |
+| requeste_op_de → waar_op | 155 | 0.51 | 0.06 |
 
 ## Rebuild
 
