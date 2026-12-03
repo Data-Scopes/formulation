@@ -22,7 +22,30 @@ uv run python scripts/draw_plain_coverage_figure.py
 
 ## Gate 1 — cover of the appointment track: *pending re-score*
 
-## Gate 2 — reading checks: *pending reading lists*
+## Gate 2 — reading checks: **done** (2026-12-03)
+
+`output/formula_hinge_appointment_check.xlsx`, seed 42. Annotated by the user, and blind by Claude
+(Claude read only `id`, `year`, `context`). Where the user gave y or n, the two agree on 34/34 rows; the user's
+4 `u` (unsure) rows were n for Claude.
+
+| list | rows | appointment | share (Wilson 95%) |
+|---|---:|---:|---|
+| c-welcome, no k-form, no contiguous *sessie genomen* | 40 (pop. 706) | 3 | 7.5% [2.6, 19.9] |
+| *plaets / plaats genomen* | 31 (whole pop.) | 0 | 0% [0, 11.0] |
+
+- **plaets / plaats genomen: not added.** The matches are *in haer plaetse genomen* (in their stead), *ter plaetse* (on the spot),
+  ships taken, and seating at ceremonies. The user's one y (1782) is a merged pair of resolutions ("split at opgehouden");
+  the match itself is about ships.
+- **c-spelling welcome: kept only with a cue (user decision, 2026-12-03).** Pre-1700 welcome is an ordinary diplomatic
+  act (ambassadors, princes, returning envoys). Keeping all c-forms would add about 650 false hits (~92%). A c-spelling surface now counts
+  only if the resolution has *aengenaem* within 12 words before the welcome, or *sessie … genomen* with ≤2 words
+  between (`CONDITIONAL_SURFACES` in `hinge_graph.py`). k-spellings need no cue.
+  On the 40 rows: n 0/33 hit, y 2/3 hit (missed: 1627 Ploos, admission formula *helpen adviseren ende resolveren* only),
+  u 1/4 hit (1599, a count arriving, *zeer aengenaem hebbende*). *Aengenaem* anywhere in the resolution would also
+  let through 2 n rows (*comste … aengenaem*), so the cue is tied to the welcome.
+- Two of the three appointments have **gapped** *sessie heeft genomen*. Gapped seating matters before 1700 (input for gate 3).
+- Segmentation: the user flagged 2 merged resolutions (1658 "split after genomen"; 1782) and a duplicate (1787,
+  `session-3849-num-96-resolution-9` ≈ `num-117-resolution-19`).
 
 ## Gate 3 — gapped *sessie … genomen* share: *pending `build_appointment_hinge_check.py`*
 

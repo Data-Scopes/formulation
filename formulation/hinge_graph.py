@@ -122,6 +122,21 @@ _WORDING_BY_SURFACE: dict[str, dict[str, str]] = {
 }
 
 
+# c-spelling welcome (pre-1700) is an ordinary diplomatic act (ambassadors, princes):
+# only an appointment with a cue in the same resolution — *aengenaem* within 12 words
+# before the welcome, or *sessie … genomen* with ≤2 words between (STEPT_graph_a3 reading
+# check: 3/40 c-welcomes without sessie were appointments).
+WELKOM_C_SPELLING: frozenset[str] = frozenset(
+    s.casefold() for s in WELKOM_SESSIE_WORDINGS["welcome"] if "c" in s
+)
+_WELKOM_C_CUE_RE = re.compile(
+    r"\ba[ae]ng[ae]na[ae]m\w*(?:\W+\w+){0,12}?\W+verw[ei]ll?e?c[ao]o?m"
+    r"|\bsess?ie(?:\s+\S+){0,2}\s+geno{1,2}men\b"
+)
+CONDITIONAL_SURFACES: dict[str, tuple[frozenset[str], re.Pattern[str]]] = {
+    "welkom_sessie": (WELKOM_C_SPELLING, _WELKOM_C_CUE_RE),
+}
+
 def hinge_wording(hinge_id: str, surface: str) -> str | None:
     """Wording group of a hit surface for hinges that record wordings, else None."""
     if hinge_id == "waar_op":
@@ -442,7 +457,14 @@ def build_node_catalog(
 def _hit_for_node(text: str, node: dict[str, Any]) -> dict[str, Any] | None:
     tokens = tokenize(text)
     best: tuple[int, int, str] | None = None
+    conditional = CONDITIONAL_SURFACES.get(str(node.get("node_id")))
+    cue_ok: bool | None = None
     for surface in node.get("surfaces") or []:
+        if conditional is not None and str(surface).casefold() in conditional[0]:
+            if cue_ok is None:
+                cue_ok = conditional[1].search(str(text).casefold()) is not None
+            if not cue_ok:
+                continue
         span = _find_surface(tokens, str(surface))
         if span is None:
             continue

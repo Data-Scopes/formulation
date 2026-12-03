@@ -132,6 +132,26 @@ def test_welkom_sessie_k_welcome_wordings() -> None:
         assert ws[0]["wording"] == "welcome"
 
 
+def test_welkom_sessie_c_welcome_of_envoy_is_not_a_hit() -> None:
+    assert _welkom("syn gecommitteert omme den heer ambassadeur te verwillecomen") == []
+
+
+def test_welkom_sessie_c_welcome_with_aengenaem_cue() -> None:
+    ws = _welkom("hebben verclaert den gemelten heere haer aengenaem te sijn, oock denselven verwillecompt")
+    assert len(ws) == 1
+    assert ws[0]["wording"] == "welcome"
+
+
+def test_welkom_sessie_c_welcome_with_gapped_sessie_cue() -> None:
+    ws = _welkom("oock vervolgens verwillecomt, daerop deselve sessie heeft genomen")
+    assert len(ws) == 1
+    assert ws[0]["wording"] == "welcome"
+
+
+def test_welkom_sessie_k_welcome_needs_no_cue() -> None:
+    assert len(_welkom("den heere is verwellekomt")) == 1
+
+
 def test_welkom_sessie_noun_is_not_a_hit() -> None:
     assert _welkom("de verwellekominge van den Ambassadeur") == []
 
