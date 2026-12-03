@@ -68,8 +68,31 @@ The 3 misses are OCR (*verwel komt*, *vetwelkomt … gehoomen*, *ver wellekomt*)
 - Before → after: 56.9% → 88.1%. The old surface found **nothing before 1730**, because *verwellekomt* dominates 1690–1740.
 - The 311 misses are **not** surface gaps. In 309 of them, the E04 span itself is matched, but the text under that id
   in `resolutions_flat` does not contain it; 291 of those texts have no *sessie* / welcome / *aangenaam* word at all.
-  So this is an **id / segmentation offset** between classification v10_v4 and `resolutions_flat`. It is concentrated
-  pre-1730 (1700s: 59 of 115) and needs checking before any other E04-based comparison. The other 2 misses are OCR.
+  The other 2 misses are OCR.
+
+### Id offset between classification v10_v4 and `resolutions_flat` (checked 2026-12-03)
+
+Located each E04 span inside its session (`session-…-num-N`) in `resolutions_flat`: a resolution whose text has the
+same person's name and a `welkom_sessie` hit.
+
+| status | E04 resolutions |
+|---|---:|
+| same id carries the appointment | 2,294 |
+| found in a **neighbouring** resolution of the same session | 282 |
+| session present, no appointment text found | 38 (1690s–1700s mostly; OCR / other session) |
+| session or id absent from `resolutions_flat` | 25 (+ 79 non-`session-` ids) |
+
+- Offsets go both ways: −1: 53, +1: 91, ±2: 46, the rest spread to ±16. In 16 of 21 sessions with more than one miss
+  the offset is constant within the session. So it is a **shift**, not random noise.
+- Cause: **different resolution segmentation** in the two datasets. Comparing resolution counts per session
+  (`classification_item_pd` vs `resolutions_flat`): sessions where E04 is aligned have the same count in 60%, sessions with
+  an offset in 21% (`resolutions_flat` has +1.8 resolutions per session on average there). `item_pd` covers only 63% of
+  `resolutions_flat` ids, so counts are indicative, not exact.
+- Worst before 1720 (1700s: 44 offset of 115), but it occurs in every decade.
+- **Consequence:** `resolution_id` is **not** a safe join key between classification v10_v4 and our data (~11% of E04
+  resolutions are shifted). Cross-dataset comparisons should locate the span in the text (as here) or join on line ids
+  (`item_start_line_id` / `item_end_line_id`) instead of on `resolution_id`. Corrected E04 → `welkom_sessie` cover,
+  counting the neighbour that holds the span: (2,294 + 282) / 2,605 = **98.9%**.
 - Of the matches, 2,266 are `welcome` (first span), 28 are `sessie_genomen`. *Sessie* is in 2,246 of these texts
   and welcome in 2,266; both in 2,218.
 
