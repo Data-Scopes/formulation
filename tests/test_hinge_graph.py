@@ -108,6 +108,42 @@ def test_na_voorgaende_deliberatie_wording() -> None:
     assert wo["wording"] == "na_voorgaende_deliberatie"
 
 
+def _welkom(text: str) -> list[dict]:
+    return [h for h in _hits(text) if h["formula_id"] == "welkom_sessie"]
+
+
+def test_welkom_sessie_sessie_genomen_wording() -> None:
+    ws = _welkom("De Heer N. heeft sessie genomen")
+    assert len(ws) == 1
+    assert ws[0]["wording"] == "sessie_genomen"
+
+
+def test_welkom_sessie_c_welcome_earliest_span() -> None:
+    ws = _welkom("De Heer N. is verwillecompt ende heeft sessie genoomen")
+    assert len(ws) == 1
+    assert ws[0]["wording"] == "welcome"
+    assert ws[0]["surface"] == "verwillecompt"
+
+
+def test_welkom_sessie_k_welcome_wordings() -> None:
+    for text in ("De Heer N. is verwellekomt", "De Heer N. is verwelkomt"):
+        ws = _welkom(text)
+        assert len(ws) == 1, text
+        assert ws[0]["wording"] == "welcome"
+
+
+def test_welkom_sessie_noun_is_not_a_hit() -> None:
+    assert _welkom("de verwellekominge van den Ambassadeur") == []
+
+
+def test_sequence_row_has_welkom_sessie_wording() -> None:
+    from formulation.hinge_graph import build_sequences
+
+    rows = build_sequences([{"id": "r1", "text": "De Heer N. heeft sessie genomen"}], _nodes(), year=1720)
+    assert rows[0]["welkom_sessie_wording"] == "sessie_genomen"
+    assert rows[0]["waar_op_wording"] is None
+
+
 def test_in_deliberatie_geleijt_is_not_waar_op() -> None:
     assert "waar_op" not in [h["formula_id"] for h in _hits("is de saecke in deliberatie geleijt")]
 

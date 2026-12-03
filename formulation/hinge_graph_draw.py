@@ -709,7 +709,7 @@ PLAIN_LABELS: dict[str, tuple[str, str]] = {
     "requeste_op_de": ("On the petition", "Op de Requeste"),
     "advies": ("Advice read out", "geleesen het Advis"),
     "rapport": ("Report heard", "gehoord het rapport"),
-    "welkom_sessie": ("Newly appointed member welcomed", "verwelkomt"),
+    "welkom_sessie": ("Takes his seat / welcomed", "sessie genomen, verwelkomt"),
     # hinges — what it is about
     "advertentie": ("Reporting", "houdende advertentie"),
     "voldoening": ("In compliance with", "ter voldoening"),

@@ -75,6 +75,63 @@ _WAAR_OP_WORDING_BY_SURFACE: dict[str, str] = {
     s.casefold(): g for g, ss in WAAR_OP_WORDINGS.items() for s in ss
 }
 
+# welkom_sessie = appointment: takes seat and/or is welcomed (STEPT_graph_a3).
+# Verb forms only; nouns (verwellekominge, welkomst, ...) are not surfaces.
+WELKOM_SESSIE_WORDINGS: dict[str, tuple[str, ...]] = {
+    "sessie_genomen": (
+        "sessie genomen",
+        "sessie genoomen",
+        "sesie genomen",
+    ),
+    "welcome": (
+        # c-spelling (1580s–1690s)
+        "verwillecompt",
+        "verwillecomt",
+        "verwellecomt",
+        "verwillecomen",
+        "verwillecommen",
+        "verwellecomen",
+        "verwellecompt",
+        "verwillecoomen",
+        "verwellecommen",
+        "verwelcomen",
+        "verwelcompt",
+        "verwillecamt",
+        "verwellecamt",
+        # k-spelling (1690s–1795)
+        "verwelkomt",
+        "verwellekomt",
+        "verwellekomen",
+        "verwelkomen",
+        "verwelkoomen",
+        "verwellekoomen",
+        "verwelkoomt",
+        "verwellekoomt",
+        "verwelkommen",
+        "verwellekamt",
+    ),
+}
+
+HINGE_WORDINGS: dict[str, dict[str, tuple[str, ...]]] = {
+    "waar_op": WAAR_OP_WORDINGS,
+    "welkom_sessie": WELKOM_SESSIE_WORDINGS,
+}
+_WORDING_BY_SURFACE: dict[str, dict[str, str]] = {
+    hid: {s.casefold(): g for g, ss in table.items() for s in ss}
+    for hid, table in HINGE_WORDINGS.items()
+}
+
+
+def hinge_wording(hinge_id: str, surface: str) -> str | None:
+    """Wording group of a hit surface for hinges that record wordings, else None."""
+    if hinge_id == "waar_op":
+        return waar_op_wording(surface)
+    table = _WORDING_BY_SURFACE.get(hinge_id)
+    if table is None:
+        return None
+    return table.get(str(surface).casefold().strip())
+
+
 # Lead-in forms that belong to the null decision, not to waar_op.
 GEEN_RESOLUTIE_LEADIN_SURFACES: tuple[str, ...] = (
     "waar op geen resolutie is gevallen",
@@ -237,6 +294,12 @@ def apply_hinge_surface_seeds(
             if hid == "waar_op":
                 merged = [m for m in merged if m.casefold().strip() not in _WAAR_OP_BARE]
             row["surfaces"] = merged
+        elif hid == "welkom_sessie":
+            row["surfaces"] = _uniq_surfaces(
+                existing,
+                [str(row["canonic"])] if row.get("canonic") else [],
+                tuple(s for ss in WELKOM_SESSIE_WORDINGS.values() for s in ss),
+            )
         elif row.get("canonic"):
             row["surfaces"] = _uniq_surfaces(existing, [str(row["canonic"])])
         out.append(row)
@@ -397,8 +460,9 @@ def _hit_for_node(text: str, node: dict[str, Any]) -> dict[str, Any] | None:
         "surface": best[2],
         "provisional": bool(node.get("provisional")),
     }
-    if str(node["node_id"]) == "waar_op":
-        hit["wording"] = waar_op_wording(best[2])
+    wording = hinge_wording(str(node["node_id"]), best[2])
+    if wording is not None:
+        hit["wording"] = wording
     return hit
 
 
@@ -486,6 +550,10 @@ def build_sequences(
                 "hits": hits,
                 "waar_op_wording": next(
                     (h.get("wording") for h in hits if h["formula_id"] == "waar_op"),
+                    None,
+                ),
+                "welkom_sessie_wording": next(
+                    (h.get("wording") for h in hits if h["formula_id"] == "welkom_sessie"),
                     None,
                 ),
                 "caps_marks": print_caps_marks(text),

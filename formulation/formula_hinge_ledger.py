@@ -242,7 +242,7 @@ DEFAULT_SEED: tuple[dict[str, Any], ...] = (
     },
     {
         "hinge_id": "welkom_sessie",
-        "canonic": "verwelkomt",
+        "canonic": "sessie genomen",
         "place_band": "opening",
         "move": "open",
         "layer": "opener",
@@ -253,7 +253,10 @@ DEFAULT_SEED: tuple[dict[str, Any], ...] = (
             "docs/proofs/multi-template-registry/STEPT1p-clause-chain-probe.md",
         ],
         "human_keep": None,
-        "human_note": "STEPT1p: sessie backbone + optional welkom — hinge starts at verwelkomt",
+        "human_note": (
+            "STEPT_graph_a3: appointment = takes seat and/or welcomed; "
+            "main wording sessie genomen, second wording welcome (c- and k-spellings)"
+        ),
     },
     # --- pockets (canonic null until human names) ---
     {

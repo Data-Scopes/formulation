@@ -138,6 +138,7 @@ def _write_canonical(
                 "n_hits": s.get("n_hits"),
                 "ordered_ids": s.get("ordered_ids"),
                 "waar_op_wording": s.get("waar_op_wording"),
+                "welkom_sessie_wording": s.get("welkom_sessie_wording"),
                 "caps_marks": s.get("caps_marks"),
                 "is_empty": s.get("is_empty"),
             }

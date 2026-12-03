@@ -1199,6 +1199,20 @@ phase = "explore"
 description = "STEPT_graph_a: human workbook — P_adjacent, edges, nodes, dag_edges, cover, residual"
 parent = "formula_hinge_sequence_metrics"
 
+[datasets.formula_hinge_appointment_check_xlsx]
+tier = "scratch"
+path = "formula_hinge_appointment_check.xlsx"
+phase = "explore"
+description = "STEPT_graph_a3: reading lists (c-welcome without sessie genomen; plaets/plaats genomen) with blank is_appointment"
+parent = "aanstelling_tfidf_harvest"
+
+[datasets.formula_hinge_appointment_check_metrics]
+tier = "scratch"
+path = "formula_hinge_appointment_check_metrics.jsonl"
+phase = "semi"
+description = "STEPT_graph_a3: appointment-wording population counts and gapped sessie … genomen share per 25-year period"
+parent = "aanstelling_tfidf_harvest"
+
 [datasets.formula_hinge_sequence_gap_xlsx]
 tier = "scratch"
 path = "formula_hinge_sequence_gap.xlsx"
