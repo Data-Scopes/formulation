@@ -4,7 +4,7 @@
 **n resolutions:** 2019  
 **DAG cut:** k ≥ 5  
 **Catalog nodes:** 35  
-**Matrix edges / DAG edges:** 228 / 121
+**Matrix edges / DAG edges:** 231 / 121
 
 Tables also as Excel: `output/{stem}-report-tables.xlsx` (pandas).
 
@@ -50,12 +50,12 @@ Edges with y ≥ 4.5% or (p ≥ 20% and n ≥ 80).
 | spine_requeste_van → waar_op | 403 | 0.53 | 0.20 |
 | spine_houdende → waar_op | 272 | 0.55 | 0.13 |
 | missive → spine_houdende | 253 | 0.43 | 0.13 |
-| decision_positive → END | 246 | 0.60 | 0.12 |
+| decision_positive → END | 245 | 0.60 | 0.12 |
 | goedgevonden → decision_positive | 230 | 0.19 | 0.11 |
 | in_handen → END | 208 | 0.66 | 0.10 |
 | goedgevonden → in_handen | 194 | 0.16 | 0.10 |
 | EMPTY → END | 193 | 1.00 | 0.10 |
-| geen_resolutie → END | 188 | 0.66 | 0.09 |
+| geen_resolutie → END | 187 | 0.65 | 0.09 |
 | waar_op → END | 185 | 0.14 | 0.09 |
 | missive → advertentie | 158 | 0.27 | 0.08 |
 | advertentie → geen_resolutie | 153 | 0.79 | 0.08 |
@@ -136,12 +136,12 @@ Mass split at the decide seam (`waar_op`) and after `goedgevonden`. **p** = P(ne
 | spine_requeste_van → waar_op | 403 | 0.53 | 0.20 |
 | spine_houdende → waar_op | 272 | 0.55 | 0.13 |
 | missive → spine_houdende | 253 | 0.43 | 0.13 |
-| decision_positive → END | 246 | 0.60 | 0.12 |
+| decision_positive → END | 245 | 0.60 | 0.12 |
 | goedgevonden → decision_positive | 230 | 0.19 | 0.11 |
 | in_handen → END | 208 | 0.66 | 0.10 |
 | goedgevonden → in_handen | 194 | 0.16 | 0.10 |
 | EMPTY → END | 193 | 1.00 | 0.10 |
-| geen_resolutie → END | 188 | 0.66 | 0.09 |
+| geen_resolutie → END | 187 | 0.65 | 0.09 |
 | waar_op → END | 185 | 0.14 | 0.09 |
 | missive → advertentie | 158 | 0.27 | 0.08 |
 | advertentie → geen_resolutie | 153 | 0.79 | 0.08 |

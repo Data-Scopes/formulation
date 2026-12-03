@@ -4,7 +4,7 @@
 **n resolutions:** 2859  
 **DAG cut:** k ≥ 5  
 **Catalog nodes:** 35  
-**Matrix edges / DAG edges:** 300 / 134
+**Matrix edges / DAG edges:** 303 / 134
 
 Tables also as Excel: `output/{stem}-report-tables.xlsx` (pandas).
 
@@ -59,7 +59,6 @@ Edges with y ≥ 4.5% or (p ≥ 20% and n ≥ 80).
 | decision_positive → waar_op | 246 | 0.44 | 0.09 |
 | requeste_op_de → waar_op | 200 | 0.64 | 0.07 |
 | decision_positive → END | 165 | 0.30 | 0.06 |
-| waar_op → END | 161 | 0.10 | 0.06 |
 | spine_resolutie_van → waar_op | 156 | 0.26 | 0.05 |
 | goedgevonden → spine_mits_deesen_te | 149 | 0.10 | 0.05 |
 | spine_resolutie_van → requeste_op_de | 148 | 0.24 | 0.05 |
@@ -68,9 +67,10 @@ Edges with y ≥ 4.5% or (p ≥ 20% and n ≥ 80).
 | spine_dat_copie_voorschreeve → spine_requeste_gesonden | 142 | 0.32 | 0.05 |
 | spine_dat_ten → END | 142 | 0.73 | 0.05 |
 | spine_dat_copie_voorschreeve → in_handen | 141 | 0.32 | 0.05 |
+| waar_op → END | 138 | 0.09 | 0.05 |
 | versoeken → waar_op | 119 | 0.57 | 0.04 |
 | spine_dat_copie_voorschreeve → END | 102 | 0.23 | 0.04 |
-| spine_mits_deesen_te → END | 86 | 0.52 | 0.03 |
+| spine_mits_deesen_te → END | 84 | 0.51 | 0.03 |
 
 ## Decide seam DAG (`waar_op` →)
 
@@ -93,7 +93,8 @@ Mass split at the decide seam (`waar_op`) and after `goedgevonden`. **p** = P(ne
 | to_id | n | p | pct_of_src | pct_of_year |
 |---|---:|---:|---:|---:|
 | goedgevonden | 1382 | 0.86 | 0.87 | 0.48 |
-| END | 161 | 0.10 | 0.10 | 0.06 |
+| END | 138 | 0.09 | 0.09 | 0.05 |
+| welkom_sessie | 31 | 0.02 | 0.02 | 0.01 |
 
 ![After goedgevonden — 1750](../../../output/formula_hinge_sequence_1750-decide-dist-after.png)
 
@@ -142,12 +143,12 @@ Mass split at the decide seam (`waar_op`) and after `goedgevonden`. **p** = P(ne
 | decision_positive → waar_op | 246 | 0.44 | 0.09 |
 | requeste_op_de → waar_op | 200 | 0.64 | 0.07 |
 | decision_positive → END | 165 | 0.30 | 0.06 |
-| waar_op → END | 161 | 0.10 | 0.06 |
 | spine_resolutie_van → waar_op | 156 | 0.26 | 0.05 |
 | goedgevonden → spine_mits_deesen_te | 149 | 0.10 | 0.05 |
 | spine_resolutie_van → requeste_op_de | 148 | 0.24 | 0.05 |
 | goedgevonden → spine_dat_ten | 147 | 0.10 | 0.05 |
 | spine_requeste_gesonden → END | 144 | 0.95 | 0.05 |
+| spine_dat_copie_voorschreeve → spine_requeste_gesonden | 142 | 0.32 | 0.05 |
 
 ## Rebuild
 

@@ -4,7 +4,7 @@
 **n resolutions:** 3274  
 **DAG cut:** k ≥ 5  
 **Catalog nodes:** 35  
-**Matrix edges / DAG edges:** 219 / 108
+**Matrix edges / DAG edges:** 223 / 110
 
 Tables also as Excel: `output/{stem}-report-tables.xlsx` (pandas).
 
@@ -13,9 +13,9 @@ Tables also as Excel: `output/{stem}-report-tables.xlsx` (pandas).
 | band | pct |
 |---|---:|
 | 0 hits | 12.52% |
-| 1 hit | 6.93% |
-| ≥2 hits | 80.54% |
-| path in DAG | 80.51% |
+| 1 hit | 6.81% |
+| ≥2 hits | 80.67% |
+| path in DAG | 80.64% |
 
 Edge labels = **p** = P(next|current). Tables also show **y** = n / year size.
 
@@ -52,9 +52,9 @@ Edges with y ≥ 4.5% or (p ≥ 20% and n ≥ 80).
 | in_handen → END | 578 | 0.80 | 0.18 |
 | goedgevonden → in_handen | 466 | 0.35 | 0.14 |
 | goedgevonden → END | 456 | 0.34 | 0.14 |
-| spine_houdende → waar_op | 414 | 0.44 | 0.13 |
+| spine_houdende → waar_op | 412 | 0.44 | 0.13 |
 | EMPTY → END | 410 | 1.00 | 0.13 |
-| waar_op → END | 348 | 0.21 | 0.11 |
+| waar_op → END | 337 | 0.20 | 0.10 |
 | spine_requeste_van → waar_op | 304 | 0.43 | 0.09 |
 | missive → spine_houdende | 296 | 0.25 | 0.09 |
 | spine_requeste_van → spine_houdende | 286 | 0.41 | 0.09 |
@@ -89,7 +89,7 @@ Mass split at the decide seam (`waar_op`) and after `goedgevonden`. **p** = P(ne
 | to_id | n | p | pct_of_src | pct_of_year |
 |---|---:|---:|---:|---:|
 | goedgevonden | 1134 | 0.68 | 0.69 | 0.35 |
-| END | 348 | 0.21 | 0.21 | 0.11 |
+| END | 337 | 0.20 | 0.21 | 0.10 |
 | in_handen | 86 | 0.05 | 0.05 | 0.03 |
 | decision_positive | 32 | 0.02 | 0.02 | 0.01 |
 | spine_resolutie_van | 30 | 0.02 | 0.02 | 0.01 |
@@ -133,9 +133,9 @@ Mass split at the decide seam (`waar_op`) and after `goedgevonden`. **p** = P(ne
 | in_handen → END | 578 | 0.80 | 0.18 |
 | goedgevonden → in_handen | 466 | 0.35 | 0.14 |
 | goedgevonden → END | 456 | 0.34 | 0.14 |
-| spine_houdende → waar_op | 414 | 0.44 | 0.13 |
+| spine_houdende → waar_op | 412 | 0.44 | 0.13 |
 | EMPTY → END | 410 | 1.00 | 0.13 |
-| waar_op → END | 348 | 0.21 | 0.11 |
+| waar_op → END | 337 | 0.20 | 0.10 |
 | spine_requeste_van → waar_op | 304 | 0.43 | 0.09 |
 | missive → spine_houdende | 296 | 0.25 | 0.09 |
 | spine_requeste_van → spine_houdende | 286 | 0.41 | 0.09 |

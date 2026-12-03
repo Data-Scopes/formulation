@@ -4,7 +4,7 @@
 **n resolutions:** 3173  
 **DAG cut:** k ≥ 5  
 **Catalog nodes:** 35  
-**Matrix edges / DAG edges:** 213 / 103
+**Matrix edges / DAG edges:** 220 / 105
 
 Tables also as Excel: `output/{stem}-report-tables.xlsx` (pandas).
 
@@ -13,9 +13,9 @@ Tables also as Excel: `output/{stem}-report-tables.xlsx` (pandas).
 | band | pct |
 |---|---:|
 | 0 hits | 1.80% |
-| 1 hit | 7.66% |
-| ≥2 hits | 90.55% |
-| path in DAG | 90.55% |
+| 1 hit | 7.50% |
+| ≥2 hits | 90.70% |
+| path in DAG | 90.70% |
 
 Edge labels = **p** = P(next|current). Tables also show **y** = n / year size.
 
@@ -48,7 +48,7 @@ Edges with y ≥ 4.5% or (p ≥ 20% and n ≥ 80).
 | missive → advertentie | 1152 | 0.69 | 0.36 |
 | geen_resolutie → END | 1075 | 0.97 | 0.34 |
 | advertentie → geen_resolutie | 1022 | 0.84 | 0.32 |
-| waar_op → END | 604 | 0.33 | 0.19 |
+| waar_op → END | 578 | 0.32 | 0.18 |
 | in_handen → END | 566 | 0.88 | 0.18 |
 | spine_houdende → waar_op | 496 | 0.45 | 0.16 |
 | waar_op → goedgevonden | 456 | 0.25 | 0.14 |
@@ -57,10 +57,10 @@ Edges with y ≥ 4.5% or (p ≥ 20% and n ≥ 80).
 | spine_houdende → spine_resolutie_van | 335 | 0.30 | 0.11 |
 | waar_op → in_handen | 331 | 0.18 | 0.10 |
 | requeste_op_de → waar_op | 241 | 0.80 | 0.08 |
-| spine_resolutie_van → waar_op | 199 | 0.34 | 0.06 |
+| spine_resolutie_van → waar_op | 198 | 0.34 | 0.06 |
 | spine_dat_ten → END | 191 | 0.83 | 0.06 |
 | goedgevonden → END | 189 | 0.38 | 0.06 |
-| decision_positive → END | 161 | 0.39 | 0.05 |
+| decision_positive → END | 160 | 0.39 | 0.05 |
 | decision_positive → waar_op | 153 | 0.37 | 0.05 |
 | goedgevonden → in_handen | 149 | 0.30 | 0.05 |
 | spine_resolutie_van → requeste_op_de | 144 | 0.24 | 0.05 |
@@ -86,7 +86,7 @@ Mass split at the decide seam (`waar_op`) and after `goedgevonden`. **p** = P(ne
 
 | to_id | n | p | pct_of_src | pct_of_year |
 |---|---:|---:|---:|---:|
-| END | 604 | 0.33 | 0.33 | 0.19 |
+| END | 578 | 0.32 | 0.32 | 0.18 |
 | goedgevonden | 456 | 0.25 | 0.25 | 0.14 |
 | in_handen | 331 | 0.18 | 0.18 | 0.10 |
 | spine_dat_ten | 138 | 0.08 | 0.08 | 0.04 |
@@ -94,6 +94,7 @@ Mass split at the decide seam (`waar_op`) and after `goedgevonden`. **p** = P(ne
 | spine_missive_gesteld | 58 | 0.03 | 0.03 | 0.02 |
 | afgewezen | 42 | 0.02 | 0.02 | 0.01 |
 | spine_resolutie_van | 32 | 0.02 | 0.02 | 0.01 |
+| welkom_sessie | 26 | 0.01 | 0.01 | 0.01 |
 
 ![After goedgevonden — 1720](../../../output/formula_hinge_sequence_1720-decide-dist-after.png)
 
@@ -130,7 +131,7 @@ Mass split at the decide seam (`waar_op`) and after `goedgevonden`. **p** = P(ne
 | missive → advertentie | 1152 | 0.69 | 0.36 |
 | geen_resolutie → END | 1075 | 0.97 | 0.34 |
 | advertentie → geen_resolutie | 1022 | 0.84 | 0.32 |
-| waar_op → END | 604 | 0.33 | 0.19 |
+| waar_op → END | 578 | 0.32 | 0.18 |
 | in_handen → END | 566 | 0.88 | 0.18 |
 | spine_houdende → waar_op | 496 | 0.45 | 0.16 |
 | waar_op → goedgevonden | 456 | 0.25 | 0.14 |
@@ -139,10 +140,10 @@ Mass split at the decide seam (`waar_op`) and after `goedgevonden`. **p** = P(ne
 | spine_houdende → spine_resolutie_van | 335 | 0.30 | 0.11 |
 | waar_op → in_handen | 331 | 0.18 | 0.10 |
 | requeste_op_de → waar_op | 241 | 0.80 | 0.08 |
-| spine_resolutie_van → waar_op | 199 | 0.34 | 0.06 |
+| spine_resolutie_van → waar_op | 198 | 0.34 | 0.06 |
 | spine_dat_ten → END | 191 | 0.83 | 0.06 |
 | goedgevonden → END | 189 | 0.38 | 0.06 |
-| decision_positive → END | 161 | 0.39 | 0.05 |
+| decision_positive → END | 160 | 0.39 | 0.05 |
 | decision_positive → waar_op | 153 | 0.37 | 0.05 |
 | goedgevonden → in_handen | 149 | 0.30 | 0.05 |
 | spine_resolutie_van → requeste_op_de | 144 | 0.24 | 0.05 |

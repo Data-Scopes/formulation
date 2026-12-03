@@ -10,6 +10,13 @@ Record durable methodological and architectural decisions here. Keep entries sho
 - **Decision:** What did we decide?
 - **Reason:** Why is this the right tradeoff now?
 
+## 2026-12-03: STEPT_graph_a3 — `welkom_sessie` = appointment; `sessie genomen` main wording, welcome second (c-spelling only with a cue)
+
+- **Context:** `welkom_sessie` matched only `verwelkomt`: 0 appointments before 1750 in the scored years. Harvest scan: *sessie genomen / genoomen* in 3,573 resolutions (1599–1795); welcome spelled *verwillecompt → verwellecomt → verwellekomt → verwelkomt* from 1587. The classification's clause E04 (welcome + *sessie*, with the *haar aangenaam* lead-in) starts in the 1690s.
+- **Decision:** (1) `welkom_sessie` (id kept) means **appointment: takes seat and/or is welcomed**. Canonic is `sessie genomen`; wordings per hit `sessie_genomen` / `welcome`, as with `waar_op`. Verb forms only. (2) **c-spelling welcome counts only with a cue**: *aengenaem* within 12 words before it, or *sessie … genomen* with ≤2 words between. Reading check: 3/40 c-welcomes without *sessie* were appointments, 7.5% [2.6, 19.9]; the rest were envoys and princes. k-spellings need no cue. (3) *plaets / plaats genomen* is **not** a wording (0/31). Gapped *sessie* is measured, not matched. (4) STEPT1a's "no welkom wording pre-1731" is **withdrawn**: a `welkom`-substring artefact.
+- **Result:** appointments per year before → after: 1637 0 → 2, 1680 0 → 13, 1720 0 → 30, 1750 9 → 37, 1780 28 → 37. No other node changed, and path-in-DAG is the same or up. E04 is contained in `welkom_sessie` in every scored year once the id offset is corrected (~11% of E04 ids are shifted: `resolution_id` is not a join key with classification v10_v4). NOTES: [`STEPT_graph_a3`](proofs/multi-template-registry/STEPT_graph_a3-appointment-hinge.md).
+- **Reason:** The appointment is one act in two formulas that co-occur. One node with wordings keeps the track visible across 200 years of spelling change. Before 1700 the welcome alone was ordinary diplomacy, so it needs a sign of admission. The cue rests on a 40-row sample (2/3 y kept, 0/33 n let through): revisit it with a larger sample if pre-1700 appointments matter.
+
 ## 2026-12-02: STEPT_graph_a2 — `waar_op` = deliberation; `na voorgaende deliberatie` a wording; print capitals = layout
 
 - **Context:** In 1780, 32% of `waar_op` hits (750/2,373) were the lead-in of *WAAR op geen resolutie is gevallen*: the bare surface `WAAR op` plus casefolded matching. *IS na voorgaande deliberatie goedgevonden* is the same deliberation formula in other words and was not matched. Sentence-initial capitals (*WAAR*, *IS*, *OP*) occur only in print.
